@@ -275,6 +275,8 @@ ul, ol { padding: 0; list-style: none; }
 /* la maquette : le nom d'une famille de domaines, d'un domaine, d'une notion qu'on regarde */
 .lab.fam { font-family: var(--display); font-size: 11.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
 .lab.dom { font-size: 12px; font-weight: 600; color: var(--ink-2); }
+.lab.dom.spe { font-weight: 700; color: var(--ink); }
+.lab.dom.alen { color: var(--ink); }
 .lab.not { font-size: 12.5px; font-weight: 600; color: var(--ink); }
 .lab.fam.dim, .lab.dom.dim { opacity: .34; }
 /* dans l'en-tête d'une fiche, le nom du domaine est un lien vers sa fiche : il garde l'allure de l'en-tête */

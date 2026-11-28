@@ -17,6 +17,7 @@ C’est un jouet. Il ne dit pas si le modèle est vrai du cerveau. Il dit si ses
 | Une pensée ne relie pas deux notions : elle en articule beaucoup entre elles | Oui : une pensée tient de 3 à 16 notions, d’un à quatre domaines, par une toile d’articulations. Toutes sont traitées dans le même pas. Deux limites : la toile est donnée par le monde, et tenir beaucoup de notions à la fois ne coûte rien en soi |
 | Deux domaines dont les notions se supposent sont liés d’emblée : avoir ces notions, c’est déjà avoir le lien | Oui, depuis cette version : le monde est bâti sur une carte des liens entre domaines, écrite notion par notion. La chimie tient à la physique par « molécule » et « masse », le calendrier au travail par « semaine » et « réunion ». Ces liens de base sont des routes dès le départ, et le restent : faute d’usage, une telle route rétrécit jusqu’à un sentier, mais ne se ferme pas. Chaque domaine est organisé autour de sa notion centrale. Une limite : la carte est écrite à la main, et le moteur ne comprend pas le sens des mots |
 | Certaines notions sont centrales : les pensées s’articulent autour d’elles et y reviennent souvent | Oui : dans chaque domaine les notions ont un rang. Une pensée prend plus volontiers les plus centrales, et tisse sa toile autour d’elles. Le réseau de départ est organisé autour de la plus centrale de chaque domaine ; la section 5.8 mesure ce qui se passe quand il ne l’est pas. Une limite : le rang d’une notion est écrit dans la carte, et ne change pas |
+| Un esprit n’articule pas tout également : un boulanger, un bûcheron, un physicien reviennent chacun à d’autres notions | Oui, depuis cette version : on choisit qui pense. Un généraliste a des besoins dans tous les domaines, comme une intelligence à qui l’on demande de tout. Un spécialiste en a surtout dans sa spécialité, deux ou trois domaines, et dans ses alentours, que la carte lui donne. Le monde, le réseau de départ et le nombre de pensées sont les mêmes. Deux limites : un spécialiste n’a pas plus de notions dans sa spécialité qu’un autre, et la liste des profils est écrite à la main |
 | L’activité libre forme des notions nouvelles, qui font le pont et s’articulent avec les autres | Oui. Une idée naît de plusieurs notions d’une pensée, et plusieurs s’y relient. Elle ne vaut pourtant ici que par les articulations qu’elle raccourcit ou qu’elle décharge |
 | Les notions sont séparées : une seule notion ne peut pas les relier toutes | Oui : chaque notion est portée par quelques unités, et ne se relie qu’à celles qui en partagent |
 | Un carrefour a des limites pour traiter l’information et pour la distribuer | Oui : une capacité de traitement et une capacité de distribution, pour toute notion. Les notions centrales butent sur la seconde |
@@ -52,6 +53,12 @@ Pour une explication pas à pas, avec des schémas : onglet « Maquette » de la
 | Rang | La place d’une notion dans son domaine, de la plus centrale (rang 1) à la moins centrale (rang 12). Son poids vaut 1 divisé par son rang. |
 | Besoin | Une pensée que le monde demande régulièrement. Il naît, dure, décline et disparaît. |
 | Demande | Ce qui arrive à un pas donné : une pensée à faire, celle d’un besoin ou une pensée inédite. |
+| Profil | Celui qui pense : un généraliste, ou un spécialiste. La carte en propose dix, dont un boulanger, un bûcheron et un physicien. |
+| Généraliste | Ses besoins naissent dans tous les domaines, autant dans l’un que dans l’autre. C’est le réglage de départ. |
+| Spécialité | Les deux ou trois domaines où les pensées d’un spécialiste reviennent le plus : pour un boulanger, Boulangerie et Pâtisserie. |
+| Alentours | Les domaines qu’un lien de la carte réunit à la spécialité. Ils ne sont pas choisis : ils viennent de la carte. |
+| Degré de spécialisation | La part des besoins d’un spécialiste qui tiennent à sa spécialité : 70 % au réglage. Les autres naissent n’importe où. |
+| Question | Une pensée nouvelle, posée au système pour relever ce qu’elle lui coûterait, sans qu’il apprenne. |
 | Notion de passage | Une notion par laquelle une articulation passe, sans faire partie de la pensée. |
 | Carrefour | Toute notion par laquelle des articulations passent sans s’y arrêter. Au départ, ce sont la notion centrale de chaque domaine, d’où partent ses routes, et les notions qui portent un lien de base vers un autre domaine. |
 | Route, voie, liaison | Une association entre deux notions. |
@@ -119,6 +126,10 @@ Dans le monde de départ : 960 notions en 80 domaines, bâtis sur la carte. Tous
 - **Juger chaque route sur ce qu’elle rapporte reste la meilleure règle d’entretien.** Les quatre autres coûtent de 8 à 20 % de plus. Sous un plafond serré, la même largeur pour toutes coûte 40 % de plus et l’élagage dur 21 %.
 - **Plus l’univers est vaste, plus l’activité libre compte.** S’en priver coûte 6 % à 288 notions, 13 % à 480 notions, 17 % à 960 notions, 20 % à 1 920 (carte tirée au hasard).
 - **Les ordres de grandeur ne tiennent pas au détail de la carte.** Avec une carte tirée au hasard, de même densité, une articulation coûte 0,953 au lieu de 0,956 ; sur les mêmes 100 tours, la création vaut 2,8 % au lieu de 5,0 %, l’activité libre 13,7 % au lieu de 16,5 % (section 5.8).
+- **Un spécialiste dépense 12 % de moins qu’un généraliste, pour autant de pensées.** Mesuré sur dix profils, dont un boulanger, un bûcheron et un physicien : de 10 à 14 % selon le profil. Son réseau se resserre sur sa spécialité, et le reste s’étiole : 116 liens de base sur 207 ne sont plus que des sentiers, contre 56 (section 5.12).
+- **Une question de sa spécialité lui coûte 21 % de moins qu’au généraliste. Une question quelconque lui coûte le double.** 1,66 par articulation contre 0,81, et plus qu’avant toute expérience (0,98) : il a fermé ce qui ne lui servait pas. Se spécialiser, c’est aussi défaire le reste.
+- **Plus on se spécialise, plus l’écart se creuse.** De 40 % à 90 % de spécialisation, la dépense baisse de 6 à 20 %, et une question quelconque passe de 1,08 à 2,43 par articulation.
+- **L’activité libre et les chantiers comptent davantage pour un spécialiste.** Sans aucune activité libre, +27 % contre +17 % ; sans projection ni chantiers, +14 % contre +9 %. La création de notions rapporte autant aux deux, et la divagation coûte autant aux deux.
 
 ## 2. Le monde
 
@@ -173,6 +184,25 @@ Un domaine a ainsi de 4 à 15 liens. Deux exemples :
 - *Sa toile* : quelles notions s’articulent avec quelles autres. Chaque notion s’articule d’abord avec une de celles qui la précèdent : la précédente une fois sur quatre, sinon une autre, de son domaine si possible, choisie d’autant plus volontiers qu’elle est centrale. Cela tient la pensée d’un seul tenant : c’est un arbre. Puis des articulations s’ajoutent entre notions qui n’étaient pas encore articulées, quatre pour dix notions en moyenne, de nouveau vers les plus centrales.
 - *Ses charnières* : quand la pensée passe d’un domaine à un domaine lié, elle prend, quatre fois sur cinq, les deux notions du lien, et c’est par elles qu’elle s’articule : « pain, pâte, farine, blé, récolte, moisson », avec « farine–blé » pour charnière. Un peu plus d’un quart des articulations entre deux domaines sont des charnières (27 %) ; les autres réunissent deux notions que rien, dans la carte, ne rapproche.
 
+**Qui pense.** Au réglage de départ, un généraliste : ses besoins sont répartis également entre les 80 domaines. On peut mettre à sa place un spécialiste. Son profil nomme sa spécialité ; ses alentours sont les domaines qu’un lien de la carte réunit à elle.
+
+| Profil | Sa spécialité | Ses alentours |
+|---|---|---|
+| Un boulanger | Boulangerie, Pâtisserie | 9 : Cuisine, Fromagerie, Agriculture, Nutrition, Commerce, Insectes, Cinq sens, Chaleur, Traditions |
+| Un bûcheron | Forêt, Menuiserie | 15 : Faune, Oiseaux, Insectes, Jardinage, Bâtiment, Navigation, Métaux, Maison, Cuisine, Climats, Chimie, Chaleur, Rail, Peinture, Musique |
+| Un physicien | Physique, Matière, Algèbre | 18 : Astronomie, Chimie, Électricité, Optique, Chaleur, Calendrier, Météo, Énergie, Automobile, Calcul, Géométrie, Programmation, Génétique, Aviation, Bâtiment, Finance, Danse, Musique |
+| Un agriculteur | Agriculture, Élevage | 16 : Jardinage, Oiseaux, Faune, Boulangerie, Fromagerie, Vignoble, Climats, Montagne, Automobile, Moyen Âge, Cuisine, Météo, Génétique, Commerce, Traditions, Préhistoire |
+| Un marin | Navigation, Océan | 12 : Météo, Cours d’eau, Géologie, Vie marine, Astronomie, Métaux, Menuiserie, Découvertes, Cuisine, Aviation, Bâtiment, Couture |
+| Un médecin | Médecine, Anatomie, Pharmacie | 12 : Génétique, Sport, Nutrition, Cinq sens, Chimie, Chaleur, Préhistoire, Âges de la vie, Insectes, Robotique, Commerce, Mythes |
+| Un programmeur | Programmation, Internet | 13 : Algèbre, Calcul, Télécoms, Robotique, Électricité, Jeux, Génétique, Presse, Commerce, Travail, Photographie, Cinéma, Langue |
+| Un commerçant | Commerce, Finance | 17 : Travail, Politique, Ville, Presse, Calcul, Boulangerie, Découvertes, Agriculture, Algèbre, Internet, Jeux, Énergie, Pharmacie, Potager, Couture, Vignoble, Moyen Âge |
+| Un historien | Antiquité, Moyen Âge, Écriture | 18 : Mythes, Conflits, Élevage, Métaux, Politique, École, Presse, Langue, Littérature, Musique, Préhistoire, Oiseaux, Cours d’eau, Calcul, Bâtiment, Sport, Finance, Peinture |
+| Un musicien | Musique, Danse | 10 : Théâtre, Cinq sens, Moyen Âge, Traditions, Physique, Oiseaux, Menuiserie, Métaux, Sport, Maison |
+
+Chez un spécialiste, un besoin tient à la spécialité 70 fois sur 100. Il naît alors dans un de ses domaines 55 fois sur 100, sinon dans ses alentours, où un domaine lié par un lien de base est pris deux fois plus qu’un domaine lié par un rapprochement. Les 30 autres fois, il naît n’importe où, comme chez un généraliste. Le foyer et les pensées inédites suivent la même règle. Une pensée à plusieurs domaines s’étend ensuite comme toujours : le plus souvent vers un domaine lié.
+
+Rien d’autre ne change : ni les notions, ni la carte, ni le réseau de départ, ni le trafic. Un spécialiste pense autant qu’un généraliste, mais pas aux mêmes choses. Et personne ne naît boulanger : il part du même réseau que tout le monde, et c’est l’usage qui le façonne.
+
 **Le reste du monde.**
 
 - **Une demande** présente une pensée. Le système fait chacune de ses articulations par le chemin le moins coûteux parmi les liaisons qu’il connaît, toutes dans le même pas.
@@ -195,7 +225,7 @@ Quatre conventions sont à connaître.
 
 **La carte est de moi.** J’ai choisi les domaines, leurs notions et leur ordre, et jugé ce qui va de soi (un lien de base) et ce qui n’est qu’un rapprochement possible. Ma règle pour un lien de base : on ne pense pas l’une des deux notions sans l’autre. Soit l’une est une sorte de l’autre ou en est faite (un insecte est un animal, un glacier est fait de glace), soit l’une sert d’abord à l’autre (le four à la cuisson, la semaine aux réunions), soit un domaine fait partie de l’autre (l’optique, de la physique). J’ai relu aussi les liens absents. Dans une même famille, 109 paires de domaines sur 280 ont un lien de base, 15 un rapprochement seulement, et 156 n’ont aucun lien direct : la musique et la peinture, la médecine et la nutrition, la politique et le travail. J’ai jugé qu’aucune notion de l’un ne suppose une notion de l’autre ; un autre en jugerait autrement. Le moteur ne comprend pas le sens des mots : il reçoit la carte, et elle décide de ce qui est relié au départ, de ce qui peut l’être, et des pensées qui se présentent. Pour savoir si les mesures tiennent au détail de ces choix, la section 5.8 remplace la carte écrite par une carte tirée au hasard, de même densité.
 
-**Le reste aussi, ce sont des choix de ma part, pas des mesures.** Ce qui est construit au départ, le fait qu’un lien de base ne se ferme jamais, le nombre d’unités échangées, la part des pensées lointaines et celle des charnières, l’ampleur des pensées, la densité de leur toile et le poids des notions centrales, les capacités des carrefours, les prix, les poids et les références de la jauge. Plusieurs de ces choix décident du résultat ; les sections 5.2 et 5.5 à 5.9 les font varier.
+**Le reste aussi, ce sont des choix de ma part, pas des mesures.** Ce qui est construit au départ, le fait qu’un lien de base ne se ferme jamais, la liste des profils et la part des besoins d’un spécialiste qui tiennent à sa spécialité, le nombre d’unités échangées, la part des pensées lointaines et celle des charnières, l’ampleur des pensées, la densité de leur toile et le poids des notions centrales, les capacités des carrefours, les prix, les poids et les références de la jauge. Plusieurs de ces choix décident du résultat ; les sections 5.2, 5.5 à 5.9 et 5.12 les font varier.
 
 ## 3. Les règles, telles qu’elles sont programmées
 
@@ -312,7 +342,7 @@ La charge d’une notion est le nombre de passages par tour qui la traversent sa
 ## 4. Protocole
 
 <!-- AUTO:PROTOCOLE -->
-Tous les mondes ont 960 notions en 80 domaines, sauf dans le tableau des tailles. Tableau des variantes : 6 mondes, 150 tours par monde. Autres tableaux : 3 mondes, 100 tours. Tous les tours sont comptés, y compris ceux du début, où le réseau se construit. Monde de départ : la carte écrite, soit 207 liens de base et 142 rapprochements entre 80 domaines ; tous les liens de base sont des routes dès le départ, et aucune ne se ferme ensuite (faute d’usage, elle rétrécit jusqu’à un sentier) ; dans chaque domaine les routes partent de la notion la plus centrale ; chaque notion est portée par 6 unités à elle, et deux notions qu’un lien réunit portent en plus 1 unité l’une de l’autre ; une pensée réunit de 3 à 16 notions (7 en moyenne au réglage, un peu moins en pratique parce qu’un domaine n’en compte que 12), d’un à 4 domaines, tenues par une toile d’articulations ; quand elle prend un domaine de plus, il est lié au précédent 65 % du temps, à deux pas 25 % du temps, quelconque sinon, et 80 % du temps elle passe de l’un à l’autre par les deux notions du lien ; dans chaque domaine les notions ont un rang, et une pensée prend ses notions et tisse sa toile d’autant plus volontiers autour d’une notion qu’elle est centrale (poids 1 / rang) ; le monde demande 2,1 articulations par notion et par tour ; le foyer prend 40 % des demandes. Système de départ : pour chaque articulation, il a 3,0 % de chances de partir en plus pour une marche libre et 0,7 % d’essayer une liaison au hasard ; il tâtonne une fois sur deux quand une articulation qui revient fait un détour, et un rapprochement impossible donne naissance à une notion 30 % du temps ; ces quatre parts sont ensuite réglées par le système lui-même, et la pondération tient sa jauge d’ébullition à 50 ± 15. Une unité de largeur coûte 0,133 d’effort par tour, chaque route un forfait de 0,133, et la largeur totale est plafonnée à 6 par notion. Une notion traite 60 passages par tour sans peine, et ne peut entretenir plus de 30 de largeur de voies. Dans un même monde, toutes les variantes vivent exactement la même suite de pensées et d’indices. Les écarts sont des moyennes de différences appariées, suivies de leur erreur type. Dans chaque tableau, la ligne en gras est le réglage de départ.
+Tous les mondes ont 960 notions en 80 domaines, sauf dans le tableau des tailles. Tableau des variantes : 6 mondes, 150 tours par monde. Autres tableaux : 3 mondes, 100 tours. Tous les tours sont comptés, y compris ceux du début, où le réseau se construit. Monde de départ : la carte écrite, soit 207 liens de base et 142 rapprochements entre 80 domaines ; tous les liens de base sont des routes dès le départ, et aucune ne se ferme ensuite (faute d’usage, elle rétrécit jusqu’à un sentier) ; dans chaque domaine les routes partent de la notion la plus centrale ; chaque notion est portée par 6 unités à elle, et deux notions qu’un lien réunit portent en plus 1 unité l’une de l’autre ; une pensée réunit de 3 à 16 notions (7 en moyenne au réglage, un peu moins en pratique parce qu’un domaine n’en compte que 12), d’un à 4 domaines, tenues par une toile d’articulations ; quand elle prend un domaine de plus, il est lié au précédent 65 % du temps, à deux pas 25 % du temps, quelconque sinon, et 80 % du temps elle passe de l’un à l’autre par les deux notions du lien ; dans chaque domaine les notions ont un rang, et une pensée prend ses notions et tisse sa toile d’autant plus volontiers autour d’une notion qu’elle est centrale (poids 1 / rang) ; le monde demande 2,1 articulations par notion et par tour ; le foyer prend 40 % des demandes. Système de départ : pour chaque articulation, il a 3,0 % de chances de partir en plus pour une marche libre et 0,7 % d’essayer une liaison au hasard ; il tâtonne une fois sur deux quand une articulation qui revient fait un détour, et un rapprochement impossible donne naissance à une notion 30 % du temps ; ces quatre parts sont ensuite réglées par le système lui-même, et la pondération tient sa jauge d’ébullition à 50 ± 15. Une unité de largeur coûte 0,133 d’effort par tour, chaque route un forfait de 0,133, et la largeur totale est plafonnée à 6 par notion. Une notion traite 60 passages par tour sans peine, et ne peut entretenir plus de 30 de largeur de voies. Dans un même monde, toutes les variantes vivent exactement la même suite de pensées et d’indices. Les écarts sont des moyennes de différences appariées, suivies de leur erreur type. Dans chaque tableau, la ligne en gras est le réglage de départ. Tableaux des profils : 10 spécialistes et un généraliste, 3 mondes et 100 tours chacun, dans le même monde et au même trafic ; chez un spécialiste, 70 % des besoins tiennent à la spécialité (55 % naissent dans ses domaines mêmes, les autres dans ses alentours), et le reste naît n’importe où ; une question est une pensée nouvelle, posée sans que le système apprenne (300 par jeu) ; l’écart à un généraliste est pris monde par monde.
 <!-- /AUTO:PROTOCOLE -->
 
 La dépense par pas additionne quatre postes : l’effort de la pensée demandée, l’activité libre (essais, marches, notions créées), les chantiers (construction et projections) et l’entretien. Moins, c’est mieux. Un pas étant une pensée entière, c’est la dépense rapportée à une articulation qui se compare d’une version à l’autre, ou d’un monde à l’autre quand les pensées n’y ont pas la même taille : 1,16 quand une demande était une file de quatre notions, 1,11 avec des toiles sans notion centrale, 1,01 avec des notions centrales dans un monde bâti sur la géométrie, 0,93 maintenant.
@@ -743,6 +773,124 @@ Aux prix de départ, sous deux plafonds. À chaque plafond, la référence est l
 
 Deux politiques sont donc à écarter : donner la même largeur à toutes les routes, et supprimer d’un coup les moins utilisées quand la place manque. Le tableau de la section 5.1 donne les mêmes règles sur 6 mondes et 150 tours, sous le plafond de départ : +18 %, +10 %, +20 %, +8 %.
 
+### 5.12 Qui pense : un généraliste ou un spécialiste
+
+Dans tout ce qui précède, celui qui pense est un généraliste : ses besoins naissent dans les 80 domaines, autant dans l’un que dans l’autre. C’est le cas d’une intelligence à qui l’on demande de tout. Ici, le même monde est donné à dix spécialistes. Les notions, la carte, le réseau de départ et le trafic sont les mêmes : un spécialiste pense autant, mais pas aux mêmes choses. Chez lui, 70 % des besoins tiennent à sa spécialité (section 2).
+
+<!-- AUTO:PROFILS -->
+| Qui pense | Dépense par pas | Dépense par articulation | Écart au généraliste | Routes | Largeur gardée | dont dans la spécialité | Notions de la spécialité à leur limite | Liens de base réduits à un sentier | Idées reliées | Pensées passant par une idée |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **Un généraliste** | 6,861 | 0,956 | référence | 1388 | 3580 | — | — | 56 sur 207 | 27 | 11,7 % |
+| Un boulanger (Boulangerie, Pâtisserie) | 5,979 | 0,819 | −14,3 % ± 2,3 | 1250 | 2713 | 10 % | 39 % | 123 sur 207 | 23 | 10,6 % |
+| Un bûcheron (Forêt, Menuiserie) | 6,344 | 0,844 | −11,7 % ± 1,3 | 1283 | 2899 | 10 % | 36 % | 109 sur 207 | 26 | 13,0 % |
+| Un physicien (Physique, Matière, Algèbre) | 6,295 | 0,859 | −10,2 % ± 0,7 | 1281 | 2890 | 13 % | 31 % | 102 sur 207 | 23 | 11,8 % |
+| Un agriculteur (Agriculture, Élevage) | 6,283 | 0,832 | −12,9 % ± 1,4 | 1276 | 2845 | 10 % | 39 % | 115 sur 207 | 25 | 11,2 % |
+| Un marin (Navigation, Océan) | 6,264 | 0,849 | −11,2 % ± 2,1 | 1273 | 2822 | 9 % | 39 % | 112 sur 207 | 24 | 11,2 % |
+| Un médecin (Médecine, Anatomie, Pharmacie) | 6,158 | 0,845 | −11,7 % ± 1,0 | 1281 | 2861 | 13 % | 25 % | 115 sur 207 | 25 | 11,5 % |
+| Un programmeur (Programmation, Internet) | 6,164 | 0,827 | −13,5 % ± 0,5 | 1274 | 2823 | 10 % | 35 % | 120 sur 207 | 22 | 11,8 % |
+| Un commerçant (Commerce, Finance) | 6,215 | 0,842 | −11,9 % ± 1,4 | 1293 | 2892 | 10 % | 44 % | 119 sur 207 | 26 | 9,6 % |
+| Un historien (Antiquité, Moyen Âge, Écriture) | 6,367 | 0,850 | −11,1 % ± 1,2 | 1319 | 3048 | 13 % | 34 % | 119 sur 207 | 25 | 13,1 % |
+| Un musicien (Musique, Danse) | 6,264 | 0,834 | −12,7 % ± 2,2 | 1298 | 2926 | 10 % | 38 % | 124 sur 207 | 27 | 12,3 % |
+| Moyenne des 10 spécialistes | 6,233 | 0,840 | −12,1 % ± 0,4 | 1283 | 2872 | 11 % | 36 % | 116 sur 207 | 25 | 11,6 % |
+<!-- /AUTO:PROFILS -->
+
+**Un spécialiste dépense 12 % de moins.** −12,1 % (± 0,4) par articulation en moyenne, et de 10 à 14 % de moins selon le profil : aucun ne fait exception. Il garde moins de routes (1 283 contre 1 388) et surtout moins de largeur (2 872 contre 3 580). L’entretien passe de 2,28 à 1,90 par pas, l’effort des pensées de 4,44 à 4,19. Les mêmes routes servent à beaucoup de pensées : il en faut moins, et chacune vaut d’être plus large.
+
+**Son réseau se resserre sur sa spécialité.** 11 % de la largeur de ses routes s’y trouve, pour deux ou trois domaines sur 80. Une notion de sa spécialité porte 11 de largeur de routes ; une notion d’ailleurs, 2,2. 36 % des notions de sa spécialité ont atteint ce qu’un carrefour peut distribuer (30) : la limite de la règle R10 est celle qui borne un spécialiste.
+
+**Le reste s’étiole, sans se défaire tout à fait.** 116 liens de base sur 207 ne sont plus que des sentiers, contre 56 chez le généraliste. Ils restent ouverts : ce qui va de soi reste relié. Si on les laisse se fermer, la dépense baisse de 0,6 % (± 0,1), autant que chez le généraliste : cette prémisse ne coûte pas plus cher à un spécialiste.
+
+Où vont ses pensées, et ce qu’une articulation lui coûte selon l’endroit :
+
+<!-- AUTO:PROFILS_ZONES -->
+| Qui pense | Pensées qui restent dans la spécialité | qui vont jusqu’aux alentours | qui vont ailleurs | Une articulation coûte : dans la spécialité | dans les alentours | ailleurs | Paires de notions d’un même domaine reliées par une route : dans la spécialité | ailleurs |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **Un généraliste** | — | — | 100 % | — | — | 0,62 | — | 18 % |
+| Un boulanger (Boulangerie, Pâtisserie) | 26 % | 34 % | 40 % | 0,40 | 0,48 | 0,72 | 54 % | 9 % |
+| Un bûcheron (Forêt, Menuiserie) | 27 % | 34 % | 39 % | 0,41 | 0,52 | 0,72 | 56 % | 9 % |
+| Un physicien (Physique, Matière, Algèbre) | 24 % | 39 % | 37 % | 0,42 | 0,54 | 0,72 | 51 % | 9 % |
+| Un agriculteur (Agriculture, Élevage) | 27 % | 39 % | 34 % | 0,41 | 0,53 | 0,72 | 54 % | 9 % |
+| Un marin (Navigation, Océan) | 24 % | 38 % | 39 % | 0,42 | 0,50 | 0,73 | 55 % | 9 % |
+| Un médecin (Médecine, Anatomie, Pharmacie) | 27 % | 37 % | 36 % | 0,41 | 0,51 | 0,73 | 49 % | 8 % |
+| Un programmeur (Programmation, Internet) | 23 % | 39 % | 38 % | 0,41 | 0,51 | 0,68 | 55 % | 10 % |
+| Un commerçant (Commerce, Finance) | 26 % | 35 % | 39 % | 0,40 | 0,53 | 0,69 | 55 % | 10 % |
+| Un historien (Antiquité, Moyen Âge, Écriture) | 24 % | 38 % | 37 % | 0,41 | 0,53 | 0,69 | 51 % | 9 % |
+| Un musicien (Musique, Danse) | 24 % | 34 % | 42 % | 0,40 | 0,47 | 0,70 | 58 % | 10 % |
+| Moyenne des 10 spécialistes | 25 % | 37 % | 38 % | 0,41 | 0,51 | 0,71 | 54 % | 9 % |
+<!-- /AUTO:PROFILS_ZONES -->
+
+**25 % de ses pensées ne sortent pas de sa spécialité.** 37 % vont jusqu’à ses alentours, 38 % vont ailleurs : parce que 30 % de ses besoins naissent n’importe où, et parce qu’une pensée née dans les alentours s’étend souvent au-delà. Une articulation lui coûte 0,41 dans sa spécialité, 0,51 dans ses alentours, 0,71 ailleurs ; chez le généraliste, 0,62 partout.
+
+**Dans sa spécialité, presque tout est relié directement.** 54 % des paires de notions d’un même domaine y ont une route, contre 9 % ailleurs. Chez le généraliste : 18 %. Ailleurs, le spécialiste a donc moins de routes que le généraliste : il les a fermées.
+
+Ce que coûterait une question, c’est-à-dire une pensée nouvelle, posée sans que le système apprenne :
+
+<!-- AUTO:PROFILS_QUESTIONS -->
+| Qui répond | Question de sa spécialité : au départ | après 100 tours | le généraliste, mêmes questions | écart | Question quelconque : au départ | après 100 tours | le généraliste | écart |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Un boulanger (Boulangerie, Pâtisserie) | 0,97 | 0,61 | 0,77 | −20,2 % ± 5,5 | 0,98 | 1,81 | 0,81 | +122,5 % ± 8,6 |
+| Un bûcheron (Forêt, Menuiserie) | 0,94 | 0,63 | 0,71 | −11,4 % ± 1,1 | 0,98 | 1,67 | 0,81 | +106,2 % ± 2,3 |
+| Un physicien (Physique, Matière, Algèbre) | 0,91 | 0,63 | 0,80 | −19,9 % ± 5,4 | 0,98 | 1,68 | 0,81 | +107,4 % ± 4,6 |
+| Un agriculteur (Agriculture, Élevage) | 0,96 | 0,66 | 0,82 | −19,3 % ± 5,5 | 0,98 | 1,70 | 0,81 | +109,7 % ± 9,8 |
+| Un marin (Navigation, Océan) | 0,95 | 0,61 | 0,81 | −24,5 % ± 3,5 | 0,98 | 1,78 | 0,81 | +119,9 % ± 3,5 |
+| Un médecin (Médecine, Anatomie, Pharmacie) | 0,95 | 0,65 | 0,88 | −25,5 % ± 7,6 | 0,98 | 1,72 | 0,81 | +112,1 % ± 7,7 |
+| Un programmeur (Programmation, Internet) | 0,99 | 0,62 | 0,78 | −20,3 % ± 1,2 | 0,98 | 1,72 | 0,81 | +112,6 % ± 6,5 |
+| Un commerçant (Commerce, Finance) | 0,97 | 0,62 | 0,78 | −20,2 % ± 1,4 | 0,98 | 1,55 | 0,81 | +91,1 % ± 2,1 |
+| Un historien (Antiquité, Moyen Âge, Écriture) | 1,03 | 0,64 | 0,85 | −24,9 % ± 4,0 | 0,98 | 1,45 | 0,81 | +78,6 % ± 6,8 |
+| Un musicien (Musique, Danse) | 1,03 | 0,65 | 0,83 | −21,2 % ± 4,3 | 0,98 | 1,53 | 0,81 | +88,2 % ± 0,6 |
+| **Moyenne des 10 spécialistes** | 0,97 | 0,63 | 0,80 | −20,7 % ± 1,3 | 0,98 | 1,66 | 0,81 | +104,8 % ± 4,5 |
+<!-- /AUTO:PROFILS_QUESTIONS -->
+
+**Une question de sa spécialité lui coûte 21 % de moins qu’au généraliste** (−20,7 % ± 1,3) : 0,63 par articulation contre 0,80. Avant toute expérience, elle coûtait 0,97 à l’un comme à l’autre. Le généraliste a progressé aussi sur ces questions, moins.
+
+**Une question quelconque lui coûte le double** (+104,8 % ± 4,5) : 1,66 contre 0,81. Et surtout plus qu’au départ (0,98). Le spécialiste n’a pas seulement moins appris hors de sa spécialité : il y a défait une part du réseau de départ, parce que ces routes lui coûtaient plus qu’elles ne lui servaient (règle R4). Les liaisons restent connues ; il faut les improviser. Le généraliste, lui, est passé de 0,98 à 0,81.
+
+C’est le prix de la dépense plus basse : les 12 % économisés ne se voient que tant qu’on lui demande ce dont il a l’habitude.
+
+Ce que rapporte chaque mécanisme, selon qui pense :
+
+<!-- AUTO:PROFILS_MECANISMES -->
+| Qui pense | Sans création | Sans tâtonnement | Sans divagation | Sans exploration au hasard | Sans aucune activité libre | Sans projection ni chantiers | Si les liens de base peuvent se fermer | Projections faites | Chantiers ouverts | Ce que donnent les routes construites, pour 1 attendu | Jauge d’ébullition |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **Un généraliste** | +5,0 % ± 1,1 | +14,6 % ± 1,6 | −1,0 % ± 0,2 | +0,1 % ± 0,3 | +16,5 % ± 1,7 | +8,9 % ± 0,6 | −0,6 % ± 0,3 | 38141 | 509 | 1,07 | 51 |
+| Un boulanger (Boulangerie, Pâtisserie) | +6,4 % ± 2,9 | +13,1 % ± 2,1 | −0,8 % ± 0,3 | +0,2 % ± 0,2 | +27,8 % ± 3,2 | +13,9 % ± 1,5 | −0,7 % ± 0,3 | 38925 | 396 | 0,81 | 47 |
+| Un bûcheron (Forêt, Menuiserie) | +5,6 % ± 0,7 | +14,0 % ± 0,7 | −0,9 % ± 0,3 | +0,3 % ± 0,3 | +24,2 % ± 1,9 | +15,0 % ± 0,7 | −0,5 % ± 0,2 | 40218 | 466 | 1,43 | 49 |
+| Un physicien (Physique, Matière, Algèbre) | +4,0 % ± 0,8 | +12,1 % ± 1,1 | −0,8 % ± 0,2 | +0,3 % ± 0,3 | +23,5 % ± 2,2 | +13,2 % ± 1,6 | −0,1 % ± 0,3 | 37697 | 467 | 1,03 | 48 |
+| Un agriculteur (Agriculture, Élevage) | +5,1 % ± 1,0 | +15,8 % ± 3,1 | −0,6 % ± 0,2 | +0,4 % ± 0,3 | +28,5 % ± 3,1 | +15,1 % ± 0,1 | −0,9 % ± 0,3 | 38719 | 437 | 1,02 | 46 |
+| Un marin (Navigation, Océan) | +3,0 % ± 1,4 | +11,4 % ± 0,3 | −1,2 % ± 0,8 | −0,1 % ± 0,6 | +24,2 % ± 0,8 | +13,6 % ± 0,2 | −0,5 % ± 0,4 | 39521 | 435 | 0,88 | 47 |
+| Un médecin (Médecine, Anatomie, Pharmacie) | +4,5 % ± 0,4 | +16,0 % ± 2,4 | −0,9 % ± 0,2 | −0,2 % ± 0,1 | +28,9 % ± 2,4 | +13,8 % ± 0,7 | −0,7 % ± 0,1 | 37704 | 453 | 0,96 | 47 |
+| Un programmeur (Programmation, Internet) | +5,6 % ± 1,5 | +12,6 % ± 1,3 | −0,6 % ± 0,1 | +0,3 % ± 0,3 | +28,4 % ± 1,1 | +15,3 % ± 1,3 | −0,8 % ± 0,2 | 37083 | 457 | 0,74 | 46 |
+| Un commerçant (Commerce, Finance) | +3,1 % ± 0,5 | +13,3 % ± 2,2 | −1,1 % ± 0,2 | −0,1 % ± 0,3 | +27,8 % ± 2,6 | +12,5 % ± 0,9 | −0,9 % ± 0,1 | 38370 | 438 | 0,91 | 49 |
+| Un historien (Antiquité, Moyen Âge, Écriture) | +4,3 % ± 1,1 | +15,9 % ± 1,4 | −1,0 % ± 0,3 | −0,2 % ± 0,2 | +27,3 % ± 1,6 | +15,5 % ± 1,8 | −0,6 % ± 0,3 | 36780 | 502 | 0,89 | 49 |
+| Un musicien (Musique, Danse) | +4,8 % ± 1,0 | +14,4 % ± 1,0 | −0,8 % ± 0,3 | +0,3 % ± 0,4 | +29,5 % ± 2,2 | +15,2 % ± 1,1 | −0,4 % ± 0,2 | 37490 | 483 | 1,03 | 47 |
+| Moyenne des 10 spécialistes | +4,7 % ± 0,3 | +13,9 % ± 0,5 | −0,9 % ± 0,1 | +0,1 % ± 0,1 | +27,0 % ± 0,7 | +14,3 % ± 0,3 | −0,6 % ± 0,1 | 38251 | 453 | 0,97 | 48 |
+<!-- /AUTO:PROFILS_MECANISMES -->
+
+**L’activité libre compte davantage pour un spécialiste** : s’en priver tout à fait lui coûte 27,0 % (± 0,7), contre 16,5 % (± 1,7) au généraliste. Pourtant le tâtonnement seul rapporte autant aux deux (+13,9 % ± 0,5 et +14,6 % ± 1,6). Les formes d’activité libre se remplacent donc mieux chez un spécialiste : quand le tâtonnement manque, les autres rattrapent une part de ce qu’il faisait. Je n’ai pas isolé laquelle.
+
+**La divagation coûte autant à l’un qu’à l’autre** (−0,9 % ± 0,1 sans elle chez les spécialistes, −1,0 % ± 0,2 chez le généraliste), et l’exploration au hasard ne rapporte rien de mesurable ni à l’un ni à l’autre (+0,1 % ± 0,1 et +0,1 % ± 0,3). Les deux résultats qui contredisent le modèle (section 5.1) tiennent donc aussi pour un spécialiste.
+
+**Construire avant le trafic lui rapporte plus** : 14,3 % (± 0,3) contre 8,9 % (± 0,6). Il fait à peu près autant de projections (38 251 contre 38 141 en 100 tours) et ouvre un peu moins de chantiers (453 contre 509) ; chacun sert à plus de pensées. Les routes construites donnent 0,97 fois ce que leur projection en attendait, 1,07 fois chez le généraliste : d’un profil à l’autre, ce chiffre va de 0,74 à 1,43, et je n’en tire rien.
+
+**La création de notions rapporte autant** : 4,7 % (± 0,3) contre 5,0 % (± 1,1). Le spécialiste garde autant d’idées reliées (25 contre 27), et 11,6 % de ses pensées passent par l’une d’elles (11,7 %). Mais 17 % seulement de ses idées ne relient que des notions de sa spécialité ou de ses alentours : les autres naissent hors de son territoire, là où les détours sont longs. Dans sa spécialité, presque tout est déjà relié directement, et il n’y a rien à inventer.
+
+Selon le degré de spécialisation (moyenne des dix profils) :
+
+<!-- AUTO:PROFILS_DEGRES -->
+| Degré de spécialisation | Pensées qui restent dans la spécialité ou ses alentours | Dépense par articulation | Écart au généraliste | Routes | Largeur dans la spécialité | Notions de la spécialité à leur limite | Liens de base réduits à un sentier | Idées reliées | dont dans la spécialité ou ses alentours | Question de la spécialité | Question quelconque |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Aucune : un généraliste | — | 0,956 | référence | 1388 | — | — | 56 | 27 | — | 0,80 | 0,81 |
+| 40 % des besoins tiennent à la spécialité | 40 % | 0,897 | −6,2 % ± 0,3 | 1375 | 8 % | 26 % | 87 | 28 | 11 % | 0,62 | 1,08 |
+| **70 % des besoins tiennent à la spécialité** | 62 % | 0,840 | −12,1 % ± 0,4 | 1283 | 11 % | 36 % | 116 | 25 | 17 % | 0,63 | 1,66 |
+| 90 % des besoins tiennent à la spécialité | 77 % | 0,768 | −19,6 % ± 0,5 | 1110 | 14 % | 42 % | 143 | 21 | 26 % | 0,69 | 2,43 |
+<!-- /AUTO:PROFILS_DEGRES -->
+
+**Plus on se spécialise, moins on dépense, et plus le reste coûte.** À 40 %, 6 % de dépense en moins, et une question quelconque à 1,08. À 70 %, 12 % de dépense en moins, et une question quelconque à 1,66. À 90 %, 20 % de dépense en moins, et une question quelconque à 2,43. Chez le généraliste : 0,81.
+
+**Le gain dans la spécialité est acquis tôt.** Une question de la spécialité coûte 0,62 à 40 %, 0,63 à 70 %, 0,69 à 90 %, contre 0,80 pour le généraliste. Au plus haut degré, elle coûte de nouveau un peu plus : 42 % des notions de la spécialité y ont atteint leur limite, contre 26 % au plus bas, et les alentours des alentours se sont vidés. Explication probable, que je n’ai pas isolée.
+
+Ces lignes reposent sur 3 mondes et 100 tours par profil et par degré. La liste des profils, la part des besoins qui tiennent à la spécialité et sa répartition entre la spécialité et ses alentours sont des choix de ma part. Et un spécialiste n’a ici pas plus de notions dans sa spécialité qu’un autre : la section 7 dit ce que cela change.
+
 ## 6. Ce que la maquette a changé dans le modèle
 
 Programmer les règles a fait apparaître plusieurs défauts des rédactions successives. Tous sont corrigés dans `MODELE.md`.
@@ -755,12 +903,13 @@ Programmer les règles a fait apparaître plusieurs défauts des rédactions suc
 6. **Les limites des carrefours.** Rien ne bornait ce qu’une notion peut traiter ni distribuer. La règle R10 a été ajoutée au modèle.
 7. **La création en tâtonnant.** Le modèle la décrivait déjà : « à force de relier » deux notions, une notion nouvelle se forme. Elle est maintenant en service au départ.
 
-Quatre ajouts sont venus dans l’autre sens : de l’auteur du modèle vers la maquette.
+Cinq ajouts sont venus dans l’autre sens : de l’auteur du modèle vers la maquette.
 
 8. **Une pensée articule bien plus que deux notions.** Les versions précédentes traitaient une demande comme une paire, puis comme une file de notions parcourues l’une après l’autre, ce qui restait une suite de paires. La fonction **Assemblage** et la règle R1 du modèle disent maintenant qu’une pensée tient plusieurs notions à la fois et les articule en toile.
 9. **L’ébullition intellectuelle se mesure et se pondère.** La fonction **Jauge d’ébullition** et la règle R11 ont été ajoutées au modèle, puis programmées.
 10. **Certaines notions sont centrales.** Dans la version précédente, une toile était régulière : neuf notions sur dix n’y tenaient qu’à une, deux ou trois autres, et toutes revenaient aussi souvent. La règle R1 dit maintenant que les pensées s’organisent autour de quelques notions centrales, auxquelles on revient sans cesse. La maquette a été refaite sur cette base, et ses mesures aussi.
 11. **Deux domaines dont les notions se supposent sont liés d’emblée.** Jusque-là, l’architecture du monde venait de la géométrie : un domaine était relié à son plus proche voisin sur la sphère, par une notion quelconque, et les routes d’un domaine partaient d’une notion quelconque. Une fois les notions nommées, l’incohérence se voyait : la chimie n’était pas reliée à la physique, le calendrier l’était à la physique mais pas au travail. Le monde est maintenant bâti sur une carte des liens entre domaines, écrite notion par notion, et chaque domaine est organisé autour de sa notion centrale. Ce qui va de soi reste relié : la route d’un lien de base peut rétrécir jusqu’à un sentier, pas se fermer (une première rédaction la laissait se fermer faute d’usage, et la chimie se retrouvait de nouveau sans route vers la physique). Une relecture des liens absents a ensuite ajouté six liens de base oubliés : l’optique et la physique, l’insecte et l’animal, le glacier et la glace, le microscope et la lentille, l’enzyme et le catalyseur, la caténaire et le courant. Les fonctions **Représentations** et **Connexions** du modèle le disent, et la règle R4. Toutes les mesures ont été refaites, et plusieurs conclusions ont changé : la création de notions et l’activité libre comptent bien moins dans un monde cohérent que dans le monde précédent (section 1).
+12. **Un esprit n’articule pas tout également.** La maquette ne connaissait qu’un généraliste, dont les besoins couvraient tous les domaines : elle articulait des notions sans rapport, comme une intelligence à qui l’on demande de tout. Un boulanger, un bûcheron, un physicien reviennent chacun à d’autres notions. On choisit maintenant qui pense, et la section 5.12 mesure ce que la spécialisation change. Le modèle n’a pas eu besoin d’une règle de plus : la spécialisation est ce que donnent les mêmes règles quand la demande se concentre. La règle R4 le dit maintenant.
 
 ## 7. Ce que la maquette ne dit pas
 
@@ -772,6 +921,9 @@ Quatre ajouts sont venus dans l’autre sens : de l’auteur du modèle vers la 
 - **Revenir à une notion ne la charge pas.** Seule une notion qu’on traverse compte dans la charge d’un carrefour. Une notion centrale où mille pensées s’arrêtent n’est limitée que par le nombre de routes qu’elle peut entretenir.
 - **La carte est écrite à la main.** Quels domaines existent, lesquels sont liés, par quelles notions, ce qui va de soi et ce qui n’est qu’un rapprochement : ces choix sont de moi, et un autre les ferait autrement. Le moteur ne comprend pas le sens des mots. Il ne peut ni juger qu’un lien manque, ni en proposer un qui ne soit pas dans la carte : ce qu’il « découvre » y était déjà inscrit comme possible. Et le nom d’une idée (« miroir × équation ») dit d’où elle vient, pas ce qu’elle signifie.
 - **Un lien de base ne se ferme jamais : c’est une décision, pas un résultat.** Elle traduit la prémisse « avoir ces notions, c’est déjà avoir le lien ». La maquette ne peut pas dire si un esprit garde ouvert ce qui ne lui sert plus. Elle mesure seulement ce que ce choix coûte, et ce que le système ferait sans lui (section 5.1).
+- **Un spécialiste n’a pas plus de notions qu’un autre.** Chaque domaine en compte douze, pour tout le monde. Dans un esprit, se spécialiser, c’est aussi découper plus fin : un boulanger distingue vingt pâtes là où un autre n’en voit qu’une. La maquette ne fait que ramener les pensées sur les mêmes douze notions. C’est pourquoi les notions d’une spécialité butent si vite sur leur limite. La maquette ne peut pas dire ce qu’un découpage plus fin y changerait.
+- **Personne ne change de profil en route.** Le profil est donné au départ. La maquette ne dit pas ce que coûte un changement de métier, ni combien de temps il faut à un spécialiste pour réapprendre ce qu’il a laissé se défaire.
+- **Une question mesure un coût immédiat.** Elle dit ce que coûterait une pensée nouvelle au réseau tel qu’il est. Elle ne dit pas à quelle vitesse le système s’y ferait si elle revenait.
 - **Les unités ne sont qu’un critère.** Elles disent ce qui peut être relié ; elles ne calculent rien. Les routes relient des notions, pas des unités. Ce n’est pas un réseau de neurones.
 - **Les notions ne fusionnent pas et ne se redécoupent pas**, alors que le modèle le prévoit.
 - **La divagation suit les routes existantes.** Elle rapproche donc des notions déjà proches.
@@ -790,7 +942,7 @@ Quatre ajouts sont venus dans l’autre sens : de l’auteur du modèle vers la 
 ```
 node source/experiences.mjs                    toutes les expériences (une demi-heure environ, sur douze processus)
 node source/experiences.mjs --rapide           mondes plus petits et moins nombreux, pour un essai
-node source/experiences.mjs --partie=pensees   une seule partie : variantes, pensees, ebullition, mondes, architecture, carrefours, prix, forfait, plafond, regles ou taille
+node source/experiences.mjs --partie=pensees   une seule partie : variantes, pensees, ebullition, mondes, architecture, carrefours, prix, forfait, plafond, regles, taille ou profils
 node source/experiences.mjs --remplir          réécrit seulement les tableaux de ce document
 node source/build.mjs                          régénère la page, avec les résultats de référence
 ```
@@ -798,6 +950,7 @@ node source/build.mjs                          régénère la page, avec les ré
 ```
 node source/check-vocabulaire.mjs               vérifie la carte : 960 noms différents, des liens entre notions qui existent, un monde d’un seul tenant à chaque taille
 node source/check-vocabulaire.mjs --liens       affiche, domaine par domaine, ses liens de base et ses rapprochements
+node source/check-vocabulaire.mjs --profils     affiche chaque profil : sa spécialité et ses alentours
 ```
 
 Les phrases chiffrées des sections 1 et 5, et celles des règles dans `MODELE.md`, sont écrites par un script à partir des mesures. Il vérifie d’abord que les mesures confirment encore chaque phrase qui en dépend (« le tâtonnement est ce qui rapporte le plus », l’ordre des règles d’entretien), et s’arrête sinon, en nommant la phrase à réécrire. Après de nouvelles mesures, dans cet ordre :
@@ -812,4 +965,4 @@ node source/build.mjs                           régénère la page
 
 Les chiffres de la carte cités dans le lexique et dans la section 2 (nombre de liens, unités par notion, paires reliables, domaines qu’une pensée réunit) sont, eux, recopiés à la main : `node source/lectures/stats-carte.cjs` les recalcule après une retouche de la carte.
 
-Tout est déterministe : la même graine donne le même monde et la même histoire. Dans la page, l’onglet « Maquette » permet de changer en cours de route les parts de départ de l’activité libre, les régulateurs, le niveau d’ébullition visé et les poids de la jauge, les limites des carrefours, la règle d’entretien, les prix, le plafond, et le monde lui-même, y compris l’ampleur des pensées, la densité de leur toile et le poids des notions centrales.
+Tout est déterministe : la même graine donne le même monde et la même histoire. Dans la page, l’onglet « Maquette » permet de changer en cours de route les parts de départ de l’activité libre, les régulateurs, le niveau d’ébullition visé et les poids de la jauge, les limites des carrefours, la règle d’entretien, les prix, le plafond, celui qui pense (un généraliste ou un spécialiste), et le monde lui-même, y compris l’ampleur des pensées, la densité de leur toile et le poids des notions centrales.

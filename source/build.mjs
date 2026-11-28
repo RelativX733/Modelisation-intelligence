@@ -64,6 +64,18 @@ if (existsSync(join(ici, "resultats.json"))) {
       prix: (R.prix || []).map((x) => ({ prix: a(x.prix, 4), depart: !!x.depart, largeur: a(x.largeur, 0), routes: a(x.routes, 0), total: a(x.total, 4), entretien: a(x.entretien, 4) })),
       forfait: (R.forfait || []).map((x) => ({ forfait: a(x.forfait, 4), depart: !!x.depart, largeur: a(x.largeur, 0), routes: a(x.routes, 0), total: a(x.total, 4), entretien: a(x.entretien, 4) })),
       plafond: (R.plafond || []).filter((x, i, l) => l.findIndex((y) => y.plafond === x.plafond) === i).map((x) => ({ plafond: x.plafond, depart: !!x.depart, total: a(x.total, 4), ecart: a(x.ecart), parNotion: a(x.largeur / x.notions, 1) })),
+      // qui pense : un généraliste, ou un spécialiste (dix profils, au degré de départ ; puis la moyenne des dix à chaque degré)
+      profils: R.profils ? (() => {
+        const Q = R.profils, e = (x) => (x ? { ecart: a(x.ecart), err: a(x.err) } : null), q = (x) => ({ avant: a(x.avant, 4), apres: a(x.apres, 4), generaliste: a(x.generaliste, 4), ecart: e(x.ecart) });
+        const vr = (x) => { const o = {}; for (const k of Object.keys(x.variantes || {})) o[k] = e(x.variantes[k]); return o; };
+        const ligne = (x) => ({ total: a(x.total, 4), parArticulation: a(x.parArticulation, 5), routes: a(x.routes, 0), largeur: a(x.largeur, 0), ideesReliees: a(x.ideesReliees, 1), parIdee: a(x.parIdee, 5), ebullition: a(x.ebullition, 2),
+          partSpecialite: a(x.partSpecialite, 4), partAlentours: a(x.partAlentours, 4), partAilleurs: a(x.partAilleurs, 4), coutSpecialite: a(x.coutSpecialite, 4), coutAlentours: a(x.coutAlentours, 4), coutAilleurs: a(x.coutAilleurs, 4),
+          largeurSpecialite: a(x.largeurSpecialite, 4), pleinsSpecialite: a(x.pleinsSpecialite, 4), densiteSpecialite: a(x.densiteSpecialite, 4), densiteAilleurs: a(x.densiteAilleurs, 4), baseSentiers: a(x.baseSentiers, 1), baseRoutes: a(x.baseRoutes, 0), ideesTerritoire: a(x.ideesTerritoire, 4),
+          ecartG: e(x.ecartGeneraliste), variantes: vr(x), question: x.question ? q(x.question) : null, quelconque: x.quelconque ? (x.quelconque.ecart ? q(x.quelconque) : { avant: a(x.quelconque.avant, 4), apres: a(x.quelconque.apres, 4) }) : null });
+        return { specialisation: Q.specialisation, partSpecialite: Q.partSpecialite, degres: Q.degres, nbQuestions: Q.nbQuestions, mondes: Q.mondes, tours: Q.tours, generaliste: ligne(Q.generaliste),
+          lignes: Q.lignes.map((l) => Object.assign({ id: l.id, nom: l.nom, un: l.un, specialite: l.specialite, alentours: l.alentours, questionGeneraliste: a(l.generaliste.question, 4) }, ligne(l.degres.find((d) => d.depart)))),
+          moyennes: Q.moyennes.map((d) => Object.assign({ specialisation: d.specialisation, depart: !!d.depart }, ligne(d))) };
+      })() : null,
       regles: R.regles ? { plafonds: R.regles.plafonds, lignes: R.regles.lignes.map((l) => ({ id: l.id, nom: l.nom, cas: l.cas.map((c) => ({ plafond: c.plafond, total: a(c.total, 4), ecart: a(c.ecart), err: a(c.ecartErr), routes: a(c.routes, 0), parNotion: a(c.largeur / c.notions, 1) })) })) } : null });
   }
 }

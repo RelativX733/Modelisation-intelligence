@@ -4,6 +4,7 @@
 //   - à chaque taille de monde, les liens de base suffisent à tout relier.
 //   node source/check-vocabulaire.mjs            affiche le bilan
 //   node source/check-vocabulaire.mjs --liens    affiche aussi, domaine par domaine, ses liens
+//   node source/check-vocabulaire.mjs --profils  affiche chaque profil : sa spécialité et ses alentours
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 
@@ -71,6 +72,16 @@ export function validerVocabulaire(V) {
     const seuls = presents.filter((x) => degre.get(x) < 2);
     if (seuls.length) err.push("monde de " + taille + " familles : moins de deux liens de base pour " + seuls.join(", "));
   }
+  // ---- les profils : une spécialité nomme des domaines qui existent ----
+  const ids = new Set();
+  for (const p of V.profils || []) {
+    if (!p.id || !p.nom || !p.un) err.push("profil mal écrit : " + JSON.stringify(p));
+    if (ids.has(p.id)) err.push("deux profils portent l’identifiant « " + p.id + " »");
+    ids.add(p.id);
+    if (!Array.isArray(p.specialite) || p.specialite.length < 1 || p.specialite.length > 4) err.push("profil " + p.nom + " : une spécialité compte d’un à quatre domaines");
+    else for (const d of p.specialite) if (!domaines.has(d)) err.push("profil " + p.nom + " : domaine inconnu « " + d + " »");
+    if (new Set(p.specialite || []).size !== (p.specialite || []).length) err.push("profil " + p.nom + " : un domaine figure deux fois");
+  }
   const charge = [...parNotion].sort((a, b) => b[1] - a[1]);
   if (charge.length && charge[0][1] > 4) err.push("une notion porte plus de quatre liens : " + charge.filter((x) => x[1] > 4).map((x) => x[0] + " (" + x[1] + ")").join(", "));
   const nbBase = liens.filter((l) => l.base).length, degres = [...domaines.values()].map((x) => x.base.length + x.rapp.length);
@@ -84,6 +95,13 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if (process.argv.includes("--liens")) for (const f of V.familles) {
     console.log("\n" + f.nom.toUpperCase());
     for (const d of f.domaines) { const x = domaines.get(d.nom); console.log("  " + d.nom + " — de base : " + (x.base.map((l) => l.ici + " ~ " + l.la + " (" + l.dom + ")").join(" ; ") || "aucun") + (x.rapp.length ? "\n      à découvrir : " + x.rapp.map((l) => l.ici + " ~ " + l.la + " (" + l.dom + ")").join(" ; ") : "")); }
+  }
+  // les profils : la spécialité de chacun, et ses alentours (les domaines qu'un lien de la carte réunit à la spécialité)
+  if (process.argv.includes("--profils")) for (const p of V.profils || []) {
+    const dedans = new Set(p.specialite), base = new Set(), rapp = new Set();
+    for (const d of p.specialite) { const x = domaines.get(d); if (!x) continue; for (const l of x.base) if (!dedans.has(l.dom)) base.add(l.dom); for (const l of x.rapp) if (!dedans.has(l.dom)) rapp.add(l.dom); }
+    for (const d of base) rapp.delete(d);
+    console.log("\n" + p.nom + " — sa spécialité : " + p.specialite.join(", ") + "\n   alentours, par un lien de base (" + base.size + ") : " + [...base].join(", ") + "\n   alentours, par un rapprochement (" + rapp.size + ") : " + ([...rapp].join(", ") || "aucun"));
   }
   if (err.length) { console.error("\nCarte invalide :\n - " + err.join("\n - ")); process.exit(1); }
   console.log("carte valide");

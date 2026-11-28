@@ -22,6 +22,8 @@ Le modèle part d’une image : les connaissances forment un réseau de routes. 
 
 Un monde simulé de 960 notions, rangées en 80 domaines qui portent des noms : Boulangerie, Physique, Calendrier. Une carte écrite à la main dit quels domaines sont liés, et par quelles notions : la chimie tient à la physique par « molécule » et « masse ». Le monde demande des pensées ; le système les articule par le chemin le moins coûteux, entretient ses routes, et consacre une part de son activité à tâtonner, explorer, divaguer et créer des notions.
 
+On choisit aussi qui pense : un généraliste, à qui l’on demande de tout, ou un spécialiste, par exemple un boulanger, un bûcheron ou un physicien, dont les pensées reviennent sans cesse aux mêmes domaines.
+
 On retire ensuite un mécanisme à la fois, et on compare la dépense. La section 1 de [`MAQUETTE.md`](MAQUETTE.md) résume ce que cela donne.
 
 **C’est un jouet.** Il ne dit pas si le modèle est vrai du cerveau. Il dit si ses règles tiennent debout une fois programmées, et dans quelles conditions chacune paie. Plusieurs mesures contredisent d’ailleurs le modèle, et le document le dit (sections 1 et 7). La carte du monde est écrite à la main : un autre la ferait autrement.

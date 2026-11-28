@@ -37,6 +37,9 @@
   "domainesMax": 4,
   "unitesParNotion": 6,
   "unitesParDomaine": 16,
+  "specialisation": 0.7,
+  "partSpecialite": 0.55,
+  "profils": 10,
   "ponderation": true,
   "niveauEbullition": 50,
   "toleranceEbullition": 15,
@@ -5278,5 +5281,3221 @@
    "sansCarrefoursErr": 1.062094393097842
   }
  ],
- "secondes": 1843
+ "secondes": 3064,
+ "profils": {
+  "specialisation": 0.7,
+  "partSpecialite": 0.55,
+  "degres": [
+   0.4,
+   0.7,
+   0.9
+  ],
+  "nbQuestions": 300,
+  "mondes": 3,
+  "tours": 100,
+  "generaliste": {
+   "total": 6.860842714893649,
+   "taches": 4.436121463941889,
+   "libre": 0.10697474694218434,
+   "construction": 0.04227962752283851,
+   "entretien": 2.2754668764867367,
+   "parArticulation": 0.9564918593893353,
+   "effortParArticulation": 0.6184563867400343,
+   "routes": 1388.4994548313418,
+   "largeur": 3580.3251914723696,
+   "ideesReliees": 26.88832650437857,
+   "gardees": 52.333333333333336,
+   "creations": 1004.3333333333334,
+   "parIdee": 0.11730881795957719,
+   "satures": 0.979788589333058,
+   "pleins": 46.37317081568708,
+   "ebullition": 51.38830653607107,
+   "temperance": 0.9759352658593884,
+   "coutInterne": 0.4913504139004102,
+   "coutCroisee": 1.2460392159520313,
+   "trouvees": 319.6666666666667,
+   "projections": 38141.333333333336,
+   "calibrations": 398,
+   "calib": 1.0746887824328077,
+   "chantiers": 508.6666666666667,
+   "fermetures": 1508,
+   "improvisations": 150.33333333333334,
+   "partSpecialite": 0,
+   "partAlentours": 0,
+   "partAilleurs": 1,
+   "coutSpecialite": null,
+   "coutAlentours": null,
+   "coutAilleurs": 0.6184563867400343,
+   "largeurSpecialite": 0,
+   "largeurAlentours": 0,
+   "largeurAilleurs": 1,
+   "largeurParNotionSpecialite": null,
+   "largeurParNotionAilleurs": 3.8703763625916845,
+   "pleinsSpecialite": null,
+   "densiteSpecialite": null,
+   "densiteAilleurs": 0.17954545454545454,
+   "baseSentiers": 56,
+   "baseRoutes": 207,
+   "ideesTerritoire": 0,
+   "notionsParDemande": 6.4364218572461525,
+   "trajetsParDemande": 7.174132607972087,
+   "tour": 290.4255319148936,
+   "besoins": 273,
+   "parArticulationErr": 0.011592585299100348,
+   "variantes": {
+    "sans-creation": {
+     "ecart": 4.9755606049745476,
+     "err": 1.1386083346345506
+    },
+    "sans-tatonnement": {
+     "ecart": 14.604139119717312,
+     "err": 1.5509109168054331
+    },
+    "sans-divagation": {
+     "ecart": -0.9954139403487953,
+     "err": 0.21774390835167962
+    },
+    "sans-exploration": {
+     "ecart": 0.09896431618915345,
+     "err": 0.3269158316090991
+    },
+    "habitudes": {
+     "ecart": 16.502192023533073,
+     "err": 1.7070933377990876
+    },
+    "sans-projection": {
+     "ecart": 8.860650529193174,
+     "err": 0.6241856984409068
+    },
+    "base-fermable": {
+     "ecart": -0.6213337461975379,
+     "err": 0.2521288247359657
+    }
+   },
+   "quelconque": {
+    "avant": 0.9800555948390643,
+    "apres": 0.8112378583955523
+   }
+  },
+  "lignes": [
+   {
+    "id": "boulanger",
+    "nom": "Boulanger",
+    "un": "un boulanger",
+    "specialite": [
+     "Boulangerie",
+     "Pâtisserie"
+    ],
+    "alentours": 9,
+    "generaliste": {
+     "question": 0.7679930816333668,
+     "questionAvant": 0.9668739752744394
+    },
+    "degres": [
+     {
+      "total": 6.551355237982371,
+      "taches": 4.288244700713545,
+      "libre": 0.09778687804626424,
+      "construction": 0.04186445802010497,
+      "entretien": 2.1234592012024573,
+      "parArticulation": 0.8917498314325331,
+      "effortParArticulation": 0.5837334859746356,
+      "routes": 1373.3077735312008,
+      "largeur": 3263.58521901613,
+      "ideesReliees": 30.50606571864706,
+      "gardees": 59.333333333333336,
+      "creations": 867.3333333333334,
+      "parIdee": 0.14184714618554098,
+      "satures": 0.6207692042833041,
+      "pleins": 35.31436146403609,
+      "ebullition": 49.45056525927411,
+      "temperance": 0.8322385819332765,
+      "coutInterne": 0.46020283269177525,
+      "coutCroisee": 1.2063251264980952,
+      "trouvees": 305.6666666666667,
+      "projections": 35359,
+      "calibrations": 405,
+      "calib": 1.204674536488039,
+      "chantiers": 515.6666666666666,
+      "fermetures": 1646.3333333333333,
+      "improvisations": 311.6666666666667,
+      "partSpecialite": 0.16456059406167867,
+      "partAlentours": 0.233355140079652,
+      "partAilleurs": 0.6020842658586693,
+      "coutSpecialite": 0.4046264207440702,
+      "coutAlentours": 0.489028838138114,
+      "coutAilleurs": 0.6666019983788974,
+      "largeurSpecialite": 0.06998708326288432,
+      "largeurAlentours": 0.1843650907979543,
+      "largeurAilleurs": 0.7456478259391615,
+      "largeurParNotionSpecialite": 10.009106526366038,
+      "largeurParNotionAilleurs": 3.1051265979977614,
+      "pleinsSpecialite": 0.2777777777777778,
+      "densiteSpecialite": 0.4696969696969697,
+      "densiteAilleurs": 0.13855950812472553,
+      "baseSentiers": 86,
+      "baseRoutes": 207,
+      "ideesTerritoire": 0.03594276094276094,
+      "notionsParDemande": 6.527252694280894,
+      "trajetsParDemande": 7.346968288399959,
+      "tour": 290.4255319148936,
+      "besoins": 273,
+      "parArticulationErr": 0.005666798269094122,
+      "variantes": {},
+      "specialisation": 0.4,
+      "depart": false,
+      "ecartGeneraliste": {
+       "ecart": -6.755202779396403,
+       "err": 0.5703548751985643
+      },
+      "question": {
+       "avant": 0.9668739752744394,
+       "apres": 0.6025568286071263,
+       "generaliste": 0.7679930816333668,
+       "ecart": {
+        "ecart": -21.20579909479871,
+        "err": 3.8286219875825016
+       }
+      },
+      "quelconque": {
+       "avant": 0.9800555948390643,
+       "apres": 1.1142581558796574,
+       "generaliste": 0.8112378583955523,
+       "ecart": {
+        "ecart": 37.384797879042196,
+        "err": 4.283626175791674
+       }
+      }
+     },
+     {
+      "total": 5.978931684495844,
+      "taches": 4.02560734359065,
+      "libre": 0.09730253466224696,
+      "construction": 0.04111877390674605,
+      "entretien": 1.8149030323362012,
+      "parArticulation": 0.8191619033202953,
+      "effortParArticulation": 0.5515182097541272,
+      "routes": 1250.4765921794121,
+      "largeur": 2712.6375321829214,
+      "ideesReliees": 22.593671452673618,
+      "gardees": 40.333333333333336,
+      "creations": 736.6666666666666,
+      "parIdee": 0.10582010582010581,
+      "satures": 0.6451124195158902,
+      "pleins": 28.092311400337433,
+      "ebullition": 46.541485057731116,
+      "temperance": 0.8979719216564752,
+      "coutInterne": 0.4389145448667007,
+      "coutCroisee": 1.1305902082113786,
+      "trouvees": 307.3333333333333,
+      "projections": 38925.333333333336,
+      "calibrations": 346,
+      "calib": 0.8099483474249102,
+      "chantiers": 395.6666666666667,
+      "fermetures": 1945,
+      "improvisations": 531.6666666666666,
+      "partSpecialite": 0.25994789335353324,
+      "partAlentours": 0.3439153439153439,
+      "partAilleurs": 0.3961367627311228,
+      "coutSpecialite": 0.39920068262058045,
+      "coutAlentours": 0.47858135388937795,
+      "coutAilleurs": 0.7153356525290481,
+      "largeurSpecialite": 0.1029761469513689,
+      "largeurAlentours": 0.2752179317572861,
+      "largeurAilleurs": 0.621805921291345,
+      "largeurParNotionSpecialite": 11.341659501390533,
+      "largeurParNotionAilleurs": 1.9966972379434846,
+      "pleinsSpecialite": 0.3888888888888889,
+      "densiteSpecialite": 0.5404040404040404,
+      "densiteAilleurs": 0.0855658029571073,
+      "baseSentiers": 122.66666666666667,
+      "baseRoutes": 207,
+      "ideesTerritoire": 0.10356241234221598,
+      "notionsParDemande": 6.509302298890151,
+      "trajetsParDemande": 7.302448094205144,
+      "tour": 290.4255319148936,
+      "besoins": 273,
+      "parArticulationErr": 0.012803360752638392,
+      "variantes": {
+       "sans-creation": {
+        "ecart": 6.3756267414465455,
+        "err": 2.905933349451899
+       },
+       "sans-tatonnement": {
+        "ecart": 13.088763703433647,
+        "err": 2.1286313779340316
+       },
+       "sans-divagation": {
+        "ecart": -0.7859646873870559,
+        "err": 0.29805063003533894
+       },
+       "sans-exploration": {
+        "ecart": 0.2397067384165584,
+        "err": 0.2326835577202236
+       },
+       "habitudes": {
+        "ecart": 27.805442049420776,
+        "err": 3.2483249310487334
+       },
+       "sans-projection": {
+        "ecart": 13.891923191959572,
+        "err": 1.5172007582114622
+       },
+       "base-fermable": {
+        "ecart": -0.7420874506829636,
+        "err": 0.3323940059730433
+       }
+      },
+      "specialisation": 0.7,
+      "depart": true,
+      "ecartGeneraliste": {
+       "ecart": -14.303584842490437,
+       "err": 2.3286882955522876
+      },
+      "question": {
+       "avant": 0.9668739752744394,
+       "apres": 0.609420573060238,
+       "generaliste": 0.7679930816333668,
+       "ecart": {
+        "ecart": -20.151880576855515,
+        "err": 5.546523226929112
+       }
+      },
+      "quelconque": {
+       "avant": 0.9800555948390643,
+       "apres": 1.8059661387617514,
+       "generaliste": 0.8112378583955523,
+       "ecart": {
+        "ecart": 122.49838260362685,
+        "err": 8.601466153658516
+       }
+      }
+     },
+     {
+      "total": 5.724592121131072,
+      "taches": 4.050948751422996,
+      "libre": 0.1021266998830787,
+      "construction": 0.04125943688646278,
+      "entretien": 1.5302572329385347,
+      "parArticulation": 0.7545133577972939,
+      "effortParArticulation": 0.5333614964538212,
+      "routes": 1075.5072937827817,
+      "largeur": 2266.0398554111325,
+      "ideesReliees": 18.975300990485373,
+      "gardees": 34.333333333333336,
+      "creations": 681,
+      "parIdee": 0.1322980867449414,
+      "satures": 0.7367007540543332,
+      "pleins": 26.29559618496712,
+      "ebullition": 44.18593111403845,
+      "temperance": 0.9742907256123049,
+      "coutInterne": 0.42144439853763016,
+      "coutCroisee": 1.0194826533248518,
+      "trouvees": 293,
+      "projections": 39626,
+      "calibrations": 322.6666666666667,
+      "calib": 1.4645374577299572,
+      "chantiers": 373.6666666666667,
+      "fermetures": 2023,
+      "improvisations": 473,
+      "partSpecialite": 0.3010249170769778,
+      "partAlentours": 0.4182763488620321,
+      "partAilleurs": 0.28069873406099005,
+      "coutSpecialite": 0.4079782027655665,
+      "coutAlentours": 0.49220969130490383,
+      "coutAilleurs": 0.7004872272504975,
+      "largeurSpecialite": 0.13702811702241433,
+      "largeurAlentours": 0.3433843140714526,
+      "largeurAilleurs": 0.519587568906133,
+      "largeurParNotionSpecialite": 12.33337230696254,
+      "largeurParNotionAilleurs": 1.3575060358250992,
+      "pleinsSpecialite": 0.47222222222222215,
+      "densiteSpecialite": 0.5833333333333334,
+      "densiteAilleurs": 0.0508710291318987,
+      "baseSentiers": 143.66666666666666,
+      "baseRoutes": 207,
+      "ideesTerritoire": 0.12948717948717947,
+      "notionsParDemande": 6.705769605986526,
+      "trajetsParDemande": 7.593258272217057,
+      "tour": 290.4255319148936,
+      "besoins": 273,
+      "parArticulationErr": 0.007984913190441036,
+      "variantes": {},
+      "specialisation": 0.9,
+      "depart": false,
+      "ecartGeneraliste": {
+       "ecart": -21.08005969816401,
+       "err": 1.6298480086885812
+      },
+      "question": {
+       "avant": 0.9668739752744394,
+       "apres": 0.6766110860669231,
+       "generaliste": 0.7679930816333668,
+       "ecart": {
+        "ecart": -11.519778351628974,
+        "err": 4.214495979617722
+       }
+      },
+      "quelconque": {
+       "avant": 0.9800555948390643,
+       "apres": 2.5306324430106533,
+       "generaliste": 0.8112378583955523,
+       "ecart": {
+        "ecart": 211.8201271926072,
+        "err": 7.494538022681991
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "bucheron",
+    "nom": "Bûcheron",
+    "un": "un bûcheron",
+    "specialite": [
+     "Forêt",
+     "Menuiserie"
+    ],
+    "alentours": 15,
+    "generaliste": {
+     "question": 0.7116640420721531,
+     "questionAvant": 0.935984803330034
+    },
+    "degres": [
+     {
+      "total": 6.691050042557759,
+      "taches": 4.427704438576034,
+      "libre": 0.10697451750484148,
+      "construction": 0.042468119422170686,
+      "entretien": 2.113902967054713,
+      "parArticulation": 0.9098738170268953,
+      "effortParArticulation": 0.6016516725131339,
+      "routes": 1370.0909226549138,
+      "largeur": 3245.9345933100144,
+      "ideesReliees": 30.162609464127907,
+      "gardees": 60,
+      "creations": 931,
+      "parIdee": 0.13289490295997888,
+      "satures": 0.9298970492029061,
+      "pleins": 38.521984643459696,
+      "ebullition": 50.104258444001964,
+      "temperance": 0.900880382616708,
+      "coutInterne": 0.4679014600171061,
+      "coutCroisee": 1.2330899839625806,
+      "trouvees": 313,
+      "projections": 37523,
+      "calibrations": 384,
+      "calib": 1.0232201240174388,
+      "chantiers": 499,
+      "fermetures": 1680.6666666666667,
+      "improvisations": 323.6666666666667,
+      "partSpecialite": 0.16045174396584375,
+      "partAlentours": 0.23723444547739558,
+      "partAilleurs": 0.6023138105567607,
+      "coutSpecialite": 0.4070981110240761,
+      "coutAlentours": 0.5529972215029804,
+      "coutAilleurs": 0.6691568921955887,
+      "largeurSpecialite": 0.0716651413793721,
+      "largeurAlentours": 0.24844139712687704,
+      "largeurAilleurs": 0.6798934614937507,
+      "largeurParNotionSpecialite": 9.96437149214448,
+      "largeurParNotionAilleurs": 3.0020088899503654,
+      "pleinsSpecialite": 0.3055555555555555,
+      "densiteSpecialite": 0.44949494949494956,
+      "densiteAilleurs": 0.13572230238896907,
+      "baseSentiers": 83.33333333333333,
+      "baseRoutes": 207,
+      "ideesTerritoire": 0.1661697475650964,
+      "notionsParDemande": 6.506662534862101,
+      "trajetsParDemande": 7.359581769560077,
+      "tour": 290.4255319148936,
+      "besoins": 273,
+      "parArticulationErr": 0.012994903575313984,
+      "variantes": {},
+      "specialisation": 0.4,
+      "depart": false,
+      "ecartGeneraliste": {
+       "ecart": -4.812410966525895,
+       "err": 2.535657618102015
+      },
+      "question": {
+       "avant": 0.935984803330034,
+       "apres": 0.6175389658139081,
+       "generaliste": 0.7116640420721531,
+       "ecart": {
+        "ecart": -13.115920763718753,
+        "err": 3.4930524937492344
+       }
+      },
+      "quelconque": {
+       "avant": 0.9800555948390643,
+       "apres": 1.0905648583378043,
+       "generaliste": 0.8112378583955523,
+       "ecart": {
+        "ecart": 34.38693638197222,
+        "err": 2.814555912484329
+       }
+      }
+     },
+     {
+      "total": 6.344032881738822,
+      "taches": 4.283589843031573,
+      "libre": 0.10117551697307799,
+      "construction": 0.04418961719052202,
+      "entretien": 1.915077904543649,
+      "parArticulation": 0.8441841486656229,
+      "effortParArticulation": 0.5696278451626596,
+      "routes": 1283.1461396320399,
+      "largeur": 2898.714906123942,
+      "ideesReliees": 26.289409955353552,
+      "gardees": 51.333333333333336,
+      "creations": 895,
+      "parIdee": 0.12983048124045957,
+      "satures": 0.6273800915883345,
+      "pleins": 30.830423854285026,
+      "ebullition": 48.66663109450243,
+      "temperance": 0.9202375723026915,
+      "coutInterne": 0.4502776851699211,
+      "coutCroisee": 1.1563353265394936,
+      "trouvees": 306,
+      "projections": 40218.333333333336,
+      "calibrations": 389,
+      "calib": 1.4274599405529358,
+      "chantiers": 465.6666666666667,
+      "fermetures": 1878.6666666666667,
+      "improvisations": 468,
+      "partSpecialite": 0.2675343456254519,
+      "partAlentours": 0.3414936473504803,
+      "partAilleurs": 0.3909720070240678,
+      "coutSpecialite": 0.4128458388468892,
+      "coutAlentours": 0.5234395985444665,
+      "coutAilleurs": 0.7184964898491257,
+      "largeurSpecialite": 0.09511246468469158,
+      "largeurAlentours": 0.3353656042436441,
+      "largeurAilleurs": 0.5695219310716643,
+      "largeurParNotionSpecialite": 11.645446920388423,
+      "largeurParNotionAilleurs": 2.211543691555009,
+      "pleinsSpecialite": 0.3611111111111111,
+      "densiteSpecialite": 0.5580808080808081,
+      "densiteAilleurs": 0.09235209235209235,
+      "baseSentiers": 108.66666666666667,
+      "baseRoutes": 207,
+      "ideesTerritoire": 0.17398589065255732,
+      "notionsParDemande": 6.64458446671028,
+      "trajetsParDemande": 7.516303412181937,
+      "tour": 290.4255319148936,
+      "besoins": 273,
+      "parArticulationErr": 0.0037550222048895986,
+      "variantes": {
+       "sans-creation": {
+        "ecart": 5.617982626248433,
+        "err": 0.7223647968249003
+       },
+       "sans-tatonnement": {
+        "ecart": 14.040771203232255,
+        "err": 0.6512675684324534
+       },
+       "sans-divagation": {
+        "ecart": -0.9053358527465534,
+        "err": 0.33295983588806505
+       },
+       "sans-exploration": {
+        "ecart": 0.3453226255022092,
+        "err": 0.2830473672423458
+       },
+       "habitudes": {
+        "ecart": 24.19341237249884,
+        "err": 1.9269559514898789
+       },
+       "sans-projection": {
+        "ecart": 14.987699309754959,
+        "err": 0.6699094021596742
+       },
+       "base-fermable": {
+        "ecart": -0.4741774663896043,
+        "err": 0.1718289847719259
+       }
+      },
+      "specialisation": 0.7,
+      "depart": true,
+      "ecartGeneraliste": {
+       "ecart": -11.711253413051594,
+       "err": 1.2985176139571448
+      },
+      "question": {
+       "avant": 0.935984803330034,
+       "apres": 0.6300765062640761,
+       "generaliste": 0.7116640420721531,
+       "ecart": {
+        "ecart": -11.410976102557797,
+        "err": 1.105665406143677
+       }
+      },
+      "quelconque": {
+       "avant": 0.9800555948390643,
+       "apres": 1.672529834652711,
+       "generaliste": 0.8112378583955523,
+       "ecart": {
+        "ecart": 106.20479805620975,
+        "err": 2.3025460412453134
+       }
+      }
+     },
+     {
+      "total": 5.660931401211471,
+      "taches": 3.9238809201911677,
+      "libre": 0.09755935901948933,
+      "construction": 0.03901915739965354,
+      "entretien": 1.6004719646011598,
+      "parArticulation": 0.7734827913197145,
+      "effortParArticulation": 0.5359199001867246,
+      "routes": 1113.2864603059832,
+      "largeur": 2381.5851309282903,
+      "ideesReliees": 22.16003856350928,
+      "gardees": 40,
+      "creations": 718,
+      "parIdee": 0.10419033846365733,
+      "satures": 0.4467858003649761,
+      "pleins": 26.525221223702786,
+      "ebullition": 44.807975136940435,
+      "temperance": 0.8359813710326122,
+      "coutInterne": 0.43131238480256995,
+      "coutCroisee": 1.1091403908337754,
+      "trouvees": 266.3333333333333,
+      "projections": 35997.333333333336,
+      "calibrations": 343.3333333333333,
+      "calib": 1.0966170931277393,
+      "chantiers": 389.3333333333333,
+      "fermetures": 1932,
+      "improvisations": 403.6666666666667,
+      "partSpecialite": 0.3223151878249492,
+      "partAlentours": 0.4376613986158455,
+      "partAilleurs": 0.2400234135592053,
+      "coutSpecialite": 0.4039124995799808,
+      "coutAlentours": 0.528430773531094,
+      "coutAilleurs": 0.7175392272720239,
+      "largeurSpecialite": 0.1255798797121017,
+      "largeurAlentours": 0.4404320932469899,
+      "largeurAilleurs": 0.43398802704090844,
+      "largeurParNotionSpecialite": 11.855214662465352,
+      "largeurParNotionAilleurs": 1.3008133299576592,
+      "pleinsSpecialite": 0.40277777777777773,
+      "densiteSpecialite": 0.5505050505050505,
+      "densiteAilleurs": 0.04777938111271444,
+      "baseSentiers": 145.66666666666666,
+      "baseRoutes": 207,
+      "ideesTerritoire": 0.18434343434343434,
+      "notionsParDemande": 6.520366353338154,
+      "trajetsParDemande": 7.32030667171665,
+      "tour": 290.4255319148936,
+      "besoins": 273,
+      "parArticulationErr": 0.003831816864294899,
+      "variantes": {},
+      "specialisation": 0.9,
+      "depart": false,
+      "ecartGeneraliste": {
+       "ecart": -19.10308916190217,
+       "err": 1.2833316887183446
+      },
+      "question": {
+       "avant": 0.935984803330034,
+       "apres": 0.6733452601831766,
+       "generaliste": 0.7116640420721531,
+       "ecart": {
+        "ecart": -5.270739855801305,
+        "err": 2.06455396449329
+       }
+      },
+      "quelconque": {
+       "avant": 0.9800555948390643,
+       "apres": 2.5564928200107118,
+       "generaliste": 0.8112378583955523,
+       "ecart": {
+        "ecart": 215.11489721106682,
+        "err": 10.44534695210943
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "physicien",
+    "nom": "Physicien",
+    "un": "un physicien",
+    "specialite": [
+     "Physique",
+     "Matière",
+     "Algèbre"
+    ],
+    "alentours": 18,
+    "generaliste": {
+     "question": 0.7992914840381345,
+     "questionAvant": 0.9120288948969971
+    },
+    "degres": [
+     {
+      "total": 6.910877644400941,
+      "taches": 4.575396312460989,
+      "libre": 0.1051055184297658,
+      "construction": 0.04390413000360862,
+      "entretien": 2.186471683506577,
+      "parArticulation": 0.904460179776395,
+      "effortParArticulation": 0.5986746779986836,
+      "routes": 1389.5710039137373,
+      "largeur": 3384.919234426521,
+      "ideesReliees": 28.623994307291486,
+      "gardees": 53.666666666666664,
+      "creations": 930,
+      "parIdee": 0.13237842738927338,
+      "satures": 1.118961539785835,
+      "pleins": 38.74451675102434,
+      "ebullition": 49.949620195679806,
+      "temperance": 0.8426005855883701,
+      "coutInterne": 0.47548936780248313,
+      "coutCroisee": 1.2378364813021983,
+      "trouvees": 309.6666666666667,
+      "projections": 38084.333333333336,
+      "calibrations": 437.3333333333333,
+      "calib": 1.127883742978755,
+      "chantiers": 549.6666666666666,
+      "fermetures": 1640.6666666666667,
+      "improvisations": 273.3333333333333,
+      "partSpecialite": 0.1441196386966452,
+      "partAlentours": 0.2590985779705953,
+      "partAilleurs": 0.5967817833327594,
+      "coutSpecialite": 0.42117446606576553,
+      "coutAlentours": 0.5567996439443668,
+      "coutAilleurs": 0.6582809319045396,
+      "largeurSpecialite": 0.07896373485509799,
+      "largeurAlentours": 0.2675729954923212,
+      "largeurAilleurs": 0.6534632696525807,
+      "largeurParNotionSpecialite": 7.768396163554979,
+      "largeurParNotionAilleurs": 3.2745494184203547,
+      "pleinsSpecialite": 0.16666666666666666,
+      "densiteSpecialite": 0.398989898989899,
+      "densiteAilleurs": 0.1482622838555042,
+      "baseSentiers": 76.33333333333333,
+      "baseRoutes": 207,
+      "ideesTerritoire": 0.09656319290465631,
+      "notionsParDemande": 6.720988419469982,
+      "trajetsParDemande": 7.641347886467192,
+      "tour": 290.4255319148936,
+      "besoins": 273,
+      "parArticulationErr": 0.006896087350098102,
+      "variantes": {},
+      "specialisation": 0.4,
+      "depart": false,
+      "ecartGeneraliste": {
+       "ecart": -5.425960408822594,
+       "err": 0.713345529997589
+      },
+      "question": {
+       "avant": 0.9120288948969971,
+       "apres": 0.6284137324154039,
+       "generaliste": 0.7992914840381345,
+       "ecart": {
+        "ecart": -20.539600801567737,
+        "err": 5.600526716062019
+       }
+      },
+      "quelconque": {
+       "avant": 0.9800555948390643,
+       "apres": 1.0380940910228185,
+       "generaliste": 0.8112378583955523,
+       "ecart": {
+        "ecart": 27.968641834519733,
+        "err": 1.721222983672291
+       }
+      }
+     },
+     {
+      "total": 6.294900783837499,
+      "taches": 4.240789075246066,
+      "libre": 0.10184789970809392,
+      "construction": 0.042321490791980554,
+      "entretien": 1.9099423180913586,
+      "parArticulation": 0.8585981505850434,
+      "effortParArticulation": 0.5781267958003222,
+      "routes": 1281.000378748752,
+      "largeur": 2889.6463404876945,
+      "ideesReliees": 23.203904555314534,
+      "gardees": 46,
+      "creations": 826.6666666666666,
+      "parIdee": 0.11774495288595073,
+      "satures": 0.7253382914988121,
+      "pleins": 31.002961126605374,
+      "ebullition": 48.239063272133514,
+      "temperance": 0.8341556901020395,
+      "coutInterne": 0.45565011413523515,
+      "coutCroisee": 1.1742264185126972,
+      "trouvees": 291,
+      "projections": 37697.333333333336,
+      "calibrations": 374.3333333333333,
+      "calib": 1.0307303046766556,
+      "chantiers": 466.6666666666667,
+      "fermetures": 1805,
+      "improvisations": 419,
+      "partSpecialite": 0.2397250054516866,
+      "partAlentours": 0.38930780796290554,
+      "partAilleurs": 0.37096718658540784,
+      "coutSpecialite": 0.4213182907642916,
+      "coutAlentours": 0.537313387278993,
+      "coutAilleurs": 0.7234998546154086,
+      "largeurSpecialite": 0.12898899312165665,
+      "largeurAlentours": 0.36628308199477627,
+      "largeurAilleurs": 0.5047279248835671,
+      "largeurParNotionSpecialite": 10.622345148532077,
+      "largeurParNotionAilleurs": 2.117571202129455,
+      "pleinsSpecialite": 0.3148148148148148,
+      "densiteSpecialite": 0.5067340067340068,
+      "densiteAilleurs": 0.09176510871426126,
+      "baseSentiers": 102.33333333333333,
+      "baseRoutes": 207,
+      "ideesTerritoire": 0.2782796913231696,
+      "notionsParDemande": 6.507500373010134,
+      "trajetsParDemande": 7.330418115667574,
+      "tour": 290.4255319148936,
+      "besoins": 273,
+      "parArticulationErr": 0.007477014913976819,
+      "variantes": {
+       "sans-creation": {
+        "ecart": 4.013769804175922,
+        "err": 0.8240291836836221
+       },
+       "sans-tatonnement": {
+        "ecart": 12.133344007955985,
+        "err": 1.1461828059209105
+       },
+       "sans-divagation": {
+        "ecart": -0.8313411635829082,
+        "err": 0.16053567529937515
+       },
+       "sans-exploration": {
+        "ecart": 0.2932799049604971,
+        "err": 0.30051334209381114
+       },
+       "habitudes": {
+        "ecart": 23.510723744915243,
+        "err": 2.2260209926150547
+       },
+       "sans-projection": {
+        "ecart": 13.154873890319822,
+        "err": 1.6384522544744582
+       },
+       "base-fermable": {
+        "ecart": -0.0650015391618593,
+        "err": 0.30062634549197
+       }
+      },
+      "specialisation": 0.7,
+      "depart": true,
+      "ecartGeneraliste": {
+       "ecart": -10.222469529384817,
+       "err": 0.7141742660292314
+      },
+      "question": {
+       "avant": 0.9120288948969971,
+       "apres": 0.6334711641956744,
+       "generaliste": 0.7992914840381345,
+       "ecart": {
+        "ecart": -19.916728726769374,
+        "err": 5.426383409069424
+       }
+      },
+      "quelconque": {
+       "avant": 0.9800555948390643,
+       "apres": 1.6814824769340737,
+       "generaliste": 0.8112378583955523,
+       "ecart": {
+        "ecart": 107.35284245351606,
+        "err": 4.584820116216276
+       }
+      }
+     },
+     {
+      "total": 5.8508110357046474,
+      "taches": 4.00836426825557,
+      "libre": 0.10578872614640335,
+      "construction": 0.04171735138641747,
+      "entretien": 1.6949406899162558,
+      "parArticulation": 0.7898356049074428,
+      "effortParArticulation": 0.5410722723531269,
+      "routes": 1146.1911763018054,
+      "largeur": 2554.9671051502387,
+      "ideesReliees": 22.89084001882266,
+      "gardees": 41.333333333333336,
+      "creations": 715.6666666666666,
+      "parIdee": 0.12167016722331257,
+      "satures": 0.41376579554453735,
+      "pleins": 28.933512378197843,
+      "ebullition": 46.14966389873191,
+      "temperance": 1.115050806262109,
+      "coutInterne": 0.43389315625880687,
+      "coutCroisee": 1.0849535989222552,
+      "trouvees": 296.6666666666667,
+      "projections": 37543.333333333336,
+      "calibrations": 356.3333333333333,
+      "calib": 0.9896322071813634,
+      "chantiers": 425.6666666666667,
+      "fermetures": 1908,
+      "improvisations": 375.6666666666667,
+      "partSpecialite": 0.3166110020773795,
+      "partAlentours": 0.4733900308737619,
+      "partAilleurs": 0.2099989670488586,
+      "coutSpecialite": 0.4146912831684961,
+      "coutAlentours": 0.5414113065946696,
+      "coutAilleurs": 0.7272054701308831,
+      "largeurSpecialite": 0.17021703301914845,
+      "largeurAlentours": 0.47224479713416084,
+      "largeurAilleurs": 0.3575381698466906,
+      "largeurParNotionSpecialite": 11.771519764805811,
+      "largeurParNotionAilleurs": 1.2647287115107322,
+      "pleinsSpecialite": 0.2962962962962963,
+      "densiteSpecialite": 0.5235690235690236,
+      "densiteAilleurs": 0.05016264338298237,
+      "baseSentiers": 141.33333333333334,
+      "baseRoutes": 207,
+      "ideesTerritoire": 0.40547008547008545,
+      "notionsParDemande": 6.563004281008619,
+      "trajetsParDemande": 7.404675825500121,
+      "tour": 290.4255319148936,
+      "besoins": 273,
+      "parArticulationErr": 0.013813430030359663,
+      "variantes": {},
+      "specialisation": 0.9,
+      "depart": false,
+      "ecartGeneraliste": {
+       "ecart": -17.41679246363401,
+       "err": 1.275214760335324
+      },
+      "question": {
+       "avant": 0.9120288948969971,
+       "apres": 0.675471116693941,
+       "generaliste": 0.7992914840381345,
+       "ecart": {
+        "ecart": -14.420825466196808,
+        "err": 7.036178666142668
+       }
+      },
+      "quelconque": {
+       "avant": 0.9800555948390643,
+       "apres": 2.3403090580857104,
+       "generaliste": 0.8112378583955523,
+       "ecart": {
+        "ecart": 188.50306469783482,
+        "err": 1.646642663321497
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "agriculteur",
+    "nom": "Agriculteur",
+    "un": "un agriculteur",
+    "specialite": [
+     "Agriculture",
+     "Élevage"
+    ],
+    "alentours": 16,
+    "generaliste": {
+     "question": 0.8222743214758608,
+     "questionAvant": 0.9619414920626913
+    },
+    "degres": [
+     {
+      "total": 6.564559205240236,
+      "taches": 4.302627173488311,
+      "libre": 0.10158006904356665,
+      "construction": 0.041810741921698515,
+      "entretien": 2.118541220786659,
+      "parArticulation": 0.8808371821647153,
+      "effortParArticulation": 0.5771570470049122,
+      "routes": 1361.897393519953,
+      "largeur": 3264.256448063467,
+      "ideesReliees": 23.582251603943575,
+      "gardees": 43,
+      "creations": 704.3333333333334,
+      "parIdee": 0.11936324300749464,
+      "satures": 0.6617429328926074,
+      "pleins": 36.15115518369314,
+      "ebullition": 47.98707743790257,
+      "temperance": 0.9173869331016151,
+      "coutInterne": 0.46761565378046566,
+      "coutCroisee": 1.1913863204519968,
+      "trouvees": 321,
+      "projections": 37685,
+      "calibrations": 376,
+      "calib": 1.034956050928652,
+      "chantiers": 467,
+      "fermetures": 1670.6666666666667,
+      "improvisations": 321.6666666666667,
+      "partSpecialite": 0.1645835485314878,
+      "partAlentours": 0.2578246048961884,
+      "partAilleurs": 0.5775918465723238,
+      "coutSpecialite": 0.4130163272375727,
+      "coutAlentours": 0.5024436945303079,
+      "coutAilleurs": 0.6587716199987602,
+      "largeurSpecialite": 0.07342170107709281,
+      "largeurAlentours": 0.2554170904327115,
+      "largeurAilleurs": 0.6711612084901958,
+      "largeurParNotionSpecialite": 10.28505958193581,
+      "largeurParNotionAilleurs": 3.0317079289481286,
+      "pleinsSpecialite": 0.3194444444444444,
+      "densiteSpecialite": 0.5176767676767676,
+      "densiteAilleurs": 0.13823721081785598,
+      "baseSentiers": 79.66666666666667,
+      "baseRoutes": 207,
+      "ideesTerritoire": 0.07412486938349007,
+      "notionsParDemande": 6.603495965751931,
+      "trajetsParDemande": 7.4504240838297235,
+      "tour": 290.4255319148936,
+      "besoins": 273,
+      "parArticulationErr": 0.006734900002593107,
+      "variantes": {},
+      "specialisation": 0.4,
+      "depart": false,
+      "ecartGeneraliste": {
+       "ecart": -7.899251674255251,
+       "err": 0.4429531146031139
+      },
+      "question": {
+       "avant": 0.9619414920626913,
+       "apres": 0.6465586106984477,
+       "generaliste": 0.8222743214758608,
+       "ecart": {
+        "ecart": -20.680603890148618,
+        "err": 5.443595937326105
+       }
+      },
+      "quelconque": {
+       "avant": 0.9800555948390643,
+       "apres": 1.11513900579567,
+       "generaliste": 0.8112378583955523,
+       "ecart": {
+        "ecart": 37.53397528643533,
+        "err": 5.0776046024548585
+       }
+      }
+     },
+     {
+      "total": 6.282878126877679,
+      "taches": 4.258388364158343,
+      "libre": 0.09530349351115534,
+      "construction": 0.041627189082935334,
+      "entretien": 1.8875590801252453,
+      "parArticulation": 0.8324753586065917,
+      "effortParArticulation": 0.5641985604186456,
+      "routes": 1276.2889393887226,
+      "largeur": 2845.48060847709,
+      "ideesReliees": 24.592064639786983,
+      "gardees": 45,
+      "creations": 743.6666666666666,
+      "parIdee": 0.11237360695061345,
+      "satures": 0.6785111730881795,
+      "pleins": 30.429914265055263,
+      "ebullition": 45.9272201658869,
+      "temperance": 0.7276720668705788,
+      "coutInterne": 0.447620360722991,
+      "coutCroisee": 1.1478365017451928,
+      "trouvees": 276,
+      "projections": 38719.333333333336,
+      "calibrations": 385,
+      "calib": 1.0206307825730294,
+      "chantiers": 437,
+      "fermetures": 1867.6666666666667,
+      "improvisations": 476,
+      "partSpecialite": 0.26776389032354325,
+      "partAlentours": 0.3924410930918523,
+      "partAilleurs": 0.3397950165846044,
+      "coutSpecialite": 0.4063568173498217,
+      "coutAlentours": 0.5274551327156035,
+      "coutAilleurs": 0.7209193025928741,
+      "largeurSpecialite": 0.10168786414589587,
+      "largeurAlentours": 0.3523004882323842,
+      "largeurAilleurs": 0.5460116476217198,
+      "largeurParNotionSpecialite": 11.657359104728974,
+      "largeurParNotionAilleurs": 2.018944329112329,
+      "pleinsSpecialite": 0.38888888888888884,
+      "densiteSpecialite": 0.5429292929292929,
+      "densiteAilleurs": 0.0878950798305637,
+      "baseSentiers": 114.66666666666667,
+      "baseRoutes": 207,
+      "ideesTerritoire": 0.2288401253918495,
+      "notionsParDemande": 6.651861033639776,
+      "trajetsParDemande": 7.547027970021463,
+      "tour": 290.4255319148936,
+      "besoins": 273,
+      "parArticulationErr": 0.003779463664626422,
+      "variantes": {
+       "sans-creation": {
+        "ecart": 5.134231847623625,
+        "err": 0.9720619845016909
+       },
+       "sans-tatonnement": {
+        "ecart": 15.761763037420849,
+        "err": 3.063653281902134
+       },
+       "sans-divagation": {
+        "ecart": -0.6126917397428341,
+        "err": 0.19454733861025428
+       },
+       "sans-exploration": {
+        "ecart": 0.3664226160147989,
+        "err": 0.27233033568571224
+       },
+       "habitudes": {
+        "ecart": 28.537644740474718,
+        "err": 3.140117037385804
+       },
+       "sans-projection": {
+        "ecart": 15.11388389751305,
+        "err": 0.12670969230386228
+       },
+       "base-fermable": {
+        "ecart": -0.8502625428999241,
+        "err": 0.2580198210578958
+       }
+      },
+      "specialisation": 0.7,
+      "depart": true,
+      "ecartGeneraliste": {
+       "ecart": -12.93220073911347,
+       "err": 1.4027386203746994
+      },
+      "question": {
+       "avant": 0.9619414920626913,
+       "apres": 0.6577417269709208,
+       "generaliste": 0.8222743214758608,
+       "ecart": {
+        "ecart": -19.326499391415766,
+        "err": 5.513605927960047
+       }
+      },
+      "quelconque": {
+       "avant": 0.9800555948390643,
+       "apres": 1.7000177322348236,
+       "generaliste": 0.8112378583955523,
+       "ecart": {
+        "ecart": 109.72424135863953,
+        "err": 9.761009703985966
+       }
+      }
+     },
+     {
+      "total": 5.665833444918785,
+      "taches": 3.896890715676243,
+      "libre": 0.10246875010021066,
+      "construction": 0.04228332043542116,
+      "entretien": 1.6241906587069102,
+      "parArticulation": 0.7689797481309464,
+      "effortParArticulation": 0.5289092982465874,
+      "routes": 1122.3920049581657,
+      "largeur": 2424.272927268576,
+      "ideesReliees": 22.9502347094538,
+      "gardees": 46.333333333333336,
+      "creations": 801.6666666666666,
+      "parIdee": 0.11759574883219133,
+      "satures": 0.34052955961849674,
+      "pleins": 27.35581723651138,
+      "ebullition": 46.27986516368858,
+      "temperance": 0.9865348852236601,
+      "coutInterne": 0.43014260694792233,
+      "coutCroisee": 1.0491498976945464,
+      "trouvees": 302.6666666666667,
+      "projections": 38915.666666666664,
+      "calibrations": 356.6666666666667,
+      "calib": 1.6064954280751238,
+      "chantiers": 434.3333333333333,
+      "fermetures": 1973.3333333333333,
+      "improvisations": 409,
+      "partSpecialite": 0.32482870226904936,
+      "partAlentours": 0.4621193861974773,
+      "partAilleurs": 0.21305191153347336,
+      "coutSpecialite": 0.40722204948864377,
+      "coutAlentours": 0.5260090309955626,
+      "coutAilleurs": 0.7094795274395468,
+      "largeurSpecialite": 0.1297335799583515,
+      "largeurAlentours": 0.4397129361368062,
+      "largeurAilleurs": 0.4305534839048423,
+      "largeurParNotionSpecialite": 12.854801690258762,
+      "largeurParNotionAilleurs": 1.3809362276040698,
+      "pleinsSpecialite": 0.5138888888888888,
+      "densiteSpecialite": 0.5757575757575758,
+      "densiteAilleurs": 0.052948843271423914,
+      "baseSentiers": 140.33333333333334,
+      "baseRoutes": 207,
+      "ideesTerritoire": 0.26937724014336917,
+      "notionsParDemande": 6.55956111053725,
+      "trajetsParDemande": 7.368499581080926,
+      "tour": 290.4255319148936,
+      "besoins": 273,
+      "parArticulationErr": 0.007956391687712012,
+      "variantes": {},
+      "specialisation": 0.9,
+      "depart": false,
+      "ecartGeneraliste": {
+       "ecart": -19.567446346369895,
+       "err": 1.6491312785541157
+      },
+      "question": {
+       "avant": 0.9619414920626913,
+       "apres": 0.7161512125530622,
+       "generaliste": 0.8222743214758608,
+       "ecart": {
+        "ecart": -12.300212754581835,
+        "err": 4.8684451752354825
+       }
+      },
+      "quelconque": {
+       "avant": 0.9800555948390643,
+       "apres": 2.389894978319824,
+       "generaliste": 0.8112378583955523,
+       "ecart": {
+        "ecart": 194.58687581933884,
+        "err": 7.897479610292282
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "marin",
+    "nom": "Marin",
+    "un": "un marin",
+    "specialite": [
+     "Navigation",
+     "Océan"
+    ],
+    "alentours": 12,
+    "generaliste": {
+     "question": 0.8127597347618262,
+     "questionAvant": 0.9492791248661536
+    },
+    "degres": [
+     {
+      "total": 6.664815382120302,
+      "taches": 4.402076421911533,
+      "libre": 0.10499195498847363,
+      "construction": 0.04310588362575341,
+      "entretien": 2.114641121594541,
+      "parArticulation": 0.8960655496648955,
+      "effortParArticulation": 0.5915195497510269,
+      "routes": 1363.9238255919383,
+      "largeur": 3253.7135619884816,
+      "ideesReliees": 27.341310011592004,
+      "gardees": 53,
+      "creations": 949.6666666666666,
+      "parIdee": 0.1293369601395632,
+      "satures": 0.9671177219984161,
+      "pleins": 37.63467961298764,
+      "ebullition": 50.0419031183366,
+      "temperance": 0.8736752995846399,
+      "coutInterne": 0.4643219588152115,
+      "coutCroisee": 1.2031981508254843,
+      "trouvees": 340.3333333333333,
+      "projections": 38416.333333333336,
+      "calibrations": 406.3333333333333,
+      "calib": 1.106583453082757,
+      "chantiers": 497.6666666666667,
+      "fermetures": 1688,
+      "improvisations": 305,
+      "partSpecialite": 0.1432129371391844,
+      "partAlentours": 0.22370278552491132,
+      "partAilleurs": 0.6330842773359042,
+      "coutSpecialite": 0.430417471374609,
+      "coutAlentours": 0.5066768736122909,
+      "coutAilleurs": 0.653268708167687,
+      "largeurSpecialite": 0.0670735433762284,
+      "largeurAlentours": 0.20862482373927702,
+      "largeurAilleurs": 0.7243016328844947,
+      "largeurParNotionSpecialite": 9.394796265405533,
+      "largeurParNotionAilleurs": 3.0707291293354886,
+      "pleinsSpecialite": 0.25,
+      "densiteSpecialite": 0.45454545454545453,
+      "densiteAilleurs": 0.13636363636363635,
+      "baseSentiers": 88.33333333333333,
+      "baseRoutes": 207,
+      "ideesTerritoire": 0.0646494708994709,
+      "notionsParDemande": 6.597975415762835,
+      "trajetsParDemande": 7.438889462750634,
+      "tour": 290.4255319148936,
+      "besoins": 273,
+      "parArticulationErr": 0.0025216047655698477,
+      "variantes": {},
+      "specialisation": 0.4,
+      "depart": false,
+      "ecartGeneraliste": {
+       "ecart": -6.283288437331251,
+       "err": 1.411909197573753
+      },
+      "question": {
+       "avant": 0.9492791248661536,
+       "apres": 0.6186137946556772,
+       "generaliste": 0.8127597347618262,
+       "ecart": {
+        "ecart": -23.513463252102227,
+        "err": 3.3576310862897696
+       }
+      },
+      "quelconque": {
+       "avant": 0.9800555948390643,
+       "apres": 1.1101187708645361,
+       "generaliste": 0.8112378583955523,
+       "ecart": {
+        "ecart": 36.921477282391294,
+        "err": 4.555106307866964
+       }
+      }
+     },
+     {
+      "total": 6.264008834997564,
+      "taches": 4.246507620478119,
+      "libre": 0.09920341910846807,
+      "construction": 0.0431480683268366,
+      "entretien": 1.8751497270841402,
+      "parArticulation": 0.8492424944085379,
+      "effortParArticulation": 0.5756855724196436,
+      "routes": 1272.9298052313236,
+      "largeur": 2821.742051223367,
+      "ideesReliees": 23.909559388952015,
+      "gardees": 42.666666666666664,
+      "creations": 816.3333333333334,
+      "parIdee": 0.11199485819876276,
+      "satures": 0.6059980029611266,
+      "pleins": 27.857693764418276,
+      "ebullition": 47.27379659087518,
+      "temperance": 1.0401610743203615,
+      "coutInterne": 0.4507110234225638,
+      "coutCroisee": 1.1891656319052473,
+      "trouvees": 289,
+      "projections": 39520.666666666664,
+      "calibrations": 386,
+      "calib": 0.8754155294064413,
+      "chantiers": 435,
+      "fermetures": 1882.6666666666667,
+      "improvisations": 481.3333333333333,
+      "partSpecialite": 0.23617853986617546,
+      "partAlentours": 0.3764303503999817,
+      "partAilleurs": 0.38739110973384294,
+      "coutSpecialite": 0.41726091200877774,
+      "coutAlentours": 0.5041561089102965,
+      "coutAilleurs": 0.7299689805987288,
+      "largeurSpecialite": 0.09327638834348966,
+      "largeurAlentours": 0.3049292738512583,
+      "largeurAilleurs": 0.601794337805252,
+      "largeurParNotionSpecialite": 10.922482109384141,
+      "largeurParNotionAilleurs": 2.1387734073594236,
+      "pleinsSpecialite": 0.3888888888888889,
+      "densiteSpecialite": 0.5454545454545455,
+      "densiteAilleurs": 0.0921334557698194,
+      "baseSentiers": 112.33333333333333,
+      "baseRoutes": 207,
+      "ideesTerritoire": 0.09311253464177001,
+      "notionsParDemande": 6.554430786534908,
+      "trajetsParDemande": 7.378530684387517,
+      "tour": 290.4255319148936,
+      "besoins": 273,
+      "parArticulationErr": 0.010857785747943728,
+      "variantes": {
+       "sans-creation": {
+        "ecart": 3.040989628266651,
+        "err": 1.3895175283650871
+       },
+       "sans-tatonnement": {
+        "ecart": 11.353633195490104,
+        "err": 0.28078268900523085
+       },
+       "sans-divagation": {
+        "ecart": -1.2106501152386429,
+        "err": 0.8274280842670833
+       },
+       "sans-exploration": {
+        "ecart": -0.06254390005127879,
+        "err": 0.6077096640234293
+       },
+       "habitudes": {
+        "ecart": 24.159040845401524,
+        "err": 0.8121251296322511
+       },
+       "sans-projection": {
+        "ecart": 13.645250952491763,
+        "err": 0.23743094966405395
+       },
+       "base-fermable": {
+        "ecart": -0.48684694207357976,
+        "err": 0.39287048482398873
+       }
+      },
+      "specialisation": 0.7,
+      "depart": true,
+      "ecartGeneraliste": {
+       "ecart": -11.16569307965814,
+       "err": 2.088866279815611
+      },
+      "question": {
+       "avant": 0.9492791248661536,
+       "apres": 0.6107839643436291,
+       "generaliste": 0.8127597347618262,
+       "ecart": {
+        "ecart": -24.45276303979999,
+        "err": 3.5423327327266776
+       }
+      },
+      "quelconque": {
+       "avant": 0.9800555948390643,
+       "apres": 1.7843258596834304,
+       "generaliste": 0.8112378583955523,
+       "ecart": {
+        "ecart": 119.90799558989612,
+        "err": 3.531957840435392
+       }
+      }
+     },
+     {
+      "total": 5.663620190115637,
+      "taches": 3.9908871399763073,
+      "libre": 0.10944902331928279,
+      "construction": 0.04106353447536512,
+      "entretien": 1.5222204923446823,
+      "parArticulation": 0.7608156970229459,
+      "effortParArticulation": 0.536075206762597,
+      "routes": 1058.005210664647,
+      "largeur": 2265.992504981632,
+      "ideesReliees": 19.362485509990933,
+      "gardees": 38.666666666666664,
+      "creations": 709,
+      "parIdee": 0.09792376820576387,
+      "satures": 0.42712529697345314,
+      "pleins": 26.39751403091967,
+      "ebullition": 44.79718417247881,
+      "temperance": 1.0340255733215178,
+      "coutInterne": 0.42950106177826947,
+      "coutCroisee": 1.0823106324823117,
+      "trouvees": 285,
+      "projections": 39095.666666666664,
+      "calibrations": 320.3333333333333,
+      "calib": 1.0357831034545704,
+      "chantiers": 378.6666666666667,
+      "fermetures": 2006.3333333333333,
+      "improvisations": 449.3333333333333,
+      "partSpecialite": 0.3280423280423281,
+      "partAlentours": 0.45491168267740933,
+      "partAilleurs": 0.2170459892802626,
+      "coutSpecialite": 0.41342051134305285,
+      "coutAlentours": 0.5140441611599481,
+      "coutAilleurs": 0.7453042185504337,
+      "largeurSpecialite": 0.1313991579353341,
+      "largeurAlentours": 0.4298766175095672,
+      "largeurAilleurs": 0.4387242245550987,
+      "largeurParNotionSpecialite": 11.966086459225139,
+      "largeurParNotionAilleurs": 1.213773990239843,
+      "pleinsSpecialite": 0.4305555555555556,
+      "densiteSpecialite": 0.5833333333333334,
+      "densiteAilleurs": 0.04514845423936333,
+      "baseSentiers": 143.66666666666666,
+      "baseRoutes": 207,
+      "ideesTerritoire": 0.26101130107215303,
+      "notionsParDemande": 6.577752527860988,
+      "trajetsParDemande": 7.4462348930895566,
+      "tour": 290.4255319148936,
+      "besoins": 273,
+      "parArticulationErr": 0.010872467297727376,
+      "variantes": {},
+      "specialisation": 0.9,
+      "depart": false,
+      "ecartGeneraliste": {
+       "ecart": -20.40625735218651,
+       "err": 2.1220284485840715
+      },
+      "question": {
+       "avant": 0.9492791248661536,
+       "apres": 0.6606039068950036,
+       "generaliste": 0.8127597347618262,
+       "ecart": {
+        "ecart": -18.259117972999466,
+        "err": 4.2484955704648355
+       }
+      },
+      "quelconque": {
+       "avant": 0.9800555948390643,
+       "apres": 2.709587918048191,
+       "generaliste": 0.8112378583955523,
+       "ecart": {
+        "ecart": 233.847182995402,
+        "err": 9.657408902087834
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "medecin",
+    "nom": "Médecin",
+    "un": "un médecin",
+    "specialite": [
+     "Médecine",
+     "Anatomie",
+     "Pharmacie"
+    ],
+    "alentours": 12,
+    "generaliste": {
+     "question": 0.8844710794180717,
+     "questionAvant": 0.9492020658003891
+    },
+    "degres": [
+     {
+      "total": 6.567464232661739,
+      "taches": 4.295152508707648,
+      "libre": 0.09660806724267207,
+      "construction": 0.04174001994614931,
+      "entretien": 2.13396363676527,
+      "parArticulation": 0.8863814903120361,
+      "effortParArticulation": 0.5796922210083113,
+      "routes": 1372.4422408153425,
+      "largeur": 3287.3887689183885,
+      "ideesReliees": 26.767540084242906,
+      "gardees": 50.333333333333336,
+      "creations": 872.3333333333334,
+      "parIdee": 0.13943692685558196,
+      "satures": 0.7453086802327583,
+      "pleins": 35.547464104947835,
+      "ebullition": 49.009206210764226,
+      "temperance": 0.9280670841760092,
+      "coutInterne": 0.4632792488811159,
+      "coutCroisee": 1.1378453425811554,
+      "trouvees": 294,
+      "projections": 36744.333333333336,
+      "calibrations": 403.3333333333333,
+      "calib": 0.903656358831201,
+      "chantiers": 483.6666666666667,
+      "fermetures": 1622,
+      "improvisations": 290.3333333333333,
+      "partSpecialite": 0.17075830091014474,
+      "partAlentours": 0.22417335215599854,
+      "partAilleurs": 0.6050683469338566,
+      "coutSpecialite": 0.4254495628394072,
+      "coutAlentours": 0.5130630275650279,
+      "coutAilleurs": 0.6392093817546818,
+      "largeurSpecialite": 0.09222951487417964,
+      "largeurAlentours": 0.2235845692262083,
+      "largeurAilleurs": 0.684185915899612,
+      "largeurParNotionSpecialite": 8.585822850549187,
+      "largeurParNotionAilleurs": 2.9359700910199096,
+      "pleinsSpecialite": 0.24074074074074073,
+      "densiteSpecialite": 0.4057239057239057,
+      "densiteAilleurs": 0.1358974358974359,
+      "baseSentiers": 86.33333333333333,
+      "baseRoutes": 207,
+      "ideesTerritoire": 0.12354390681003584,
+      "notionsParDemande": 6.5613286047125525,
+      "trajetsParDemande": 7.411344098979673,
+      "tour": 290.4255319148936,
+      "besoins": 273,
+      "parArticulationErr": 0.010268309985678317,
+      "variantes": {},
+      "specialisation": 0.4,
+      "depart": false,
+      "ecartGeneraliste": {
+       "ecart": -7.311394327155393,
+       "err": 1.2609861487057732
+      },
+      "question": {
+       "avant": 0.9492020658003891,
+       "apres": 0.6143079561242479,
+       "generaliste": 0.8844710794180717,
+       "ecart": {
+        "ecart": -29.976739683517366,
+        "err": 4.155307756336645
+       }
+      },
+      "quelconque": {
+       "avant": 0.9800555948390643,
+       "apres": 1.0764778933093822,
+       "generaliste": 0.8112378583955523,
+       "ecart": {
+        "ecart": 32.650487937821374,
+        "err": 2.7297893768704293
+       }
+      }
+     },
+     {
+      "total": 6.158154483110437,
+      "taches": 4.114748562754777,
+      "libre": 0.10370028315338582,
+      "construction": 0.04261345985507428,
+      "entretien": 1.8970921773471991,
+      "parArticulation": 0.844554371241212,
+      "effortParArticulation": 0.5641932735734015,
+      "routes": 1281.2581230130036,
+      "largeur": 2861.3283784730447,
+      "ideesReliees": 25.44701534506307,
+      "gardees": 48.333333333333336,
+      "creations": 850.6666666666666,
+      "parIdee": 0.1145772360522903,
+      "satures": 0.5430224150397686,
+      "pleins": 27.84433426298936,
+      "ebullition": 47.44975378802902,
+      "temperance": 0.869007584505748,
+      "coutInterne": 0.44085947873818965,
+      "coutCroisee": 1.196372209136833,
+      "trouvees": 278,
+      "projections": 37704.333333333336,
+      "calibrations": 394.6666666666667,
+      "calib": 0.9618408137165478,
+      "chantiers": 453.3333333333333,
+      "fermetures": 1923,
+      "improvisations": 518.3333333333334,
+      "partSpecialite": 0.26777536755844783,
+      "partAlentours": 0.369876849269474,
+      "partAilleurs": 0.3623477831720782,
+      "coutSpecialite": 0.41253321554151495,
+      "coutAlentours": 0.5077762324624433,
+      "coutAilleurs": 0.7280413580025525,
+      "largeurSpecialite": 0.1327583517045768,
+      "largeurAlentours": 0.3004715166844877,
+      "largeurAilleurs": 0.5667701316109356,
+      "largeurParNotionSpecialite": 10.274239477131587,
+      "largeurParNotionAilleurs": 2.0342774477584054,
+      "pleinsSpecialite": 0.25,
+      "densiteSpecialite": 0.494949494949495,
+      "densiteAilleurs": 0.0839160839160839,
+      "baseSentiers": 115,
+      "baseRoutes": 207,
+      "ideesTerritoire": 0.17721454173067075,
+      "notionsParDemande": 6.441253773140975,
+      "trajetsParDemande": 7.291579152750519,
+      "tour": 290.4255319148936,
+      "besoins": 273,
+      "parArticulationErr": 0.005490557901635098,
+      "variantes": {
+       "sans-creation": {
+        "ecart": 4.529206055548506,
+        "err": 0.39831768331251416
+       },
+       "sans-tatonnement": {
+        "ecart": 16.034158664198987,
+        "err": 2.3948904087468805
+       },
+       "sans-divagation": {
+        "ecart": -0.9248179631804555,
+        "err": 0.23606305022465188
+       },
+       "sans-exploration": {
+        "ecart": -0.24256131889786534,
+        "err": 0.05780840572518911
+       },
+       "habitudes": {
+        "ecart": 28.85688911964866,
+        "err": 2.3960034019871954
+       },
+       "sans-projection": {
+        "ecart": 13.787893150722505,
+        "err": 0.7493660349593215
+       },
+       "base-fermable": {
+        "ecart": -0.7216760588381823,
+        "err": 0.10024559345079877
+       }
+      },
+      "specialisation": 0.7,
+      "depart": true,
+      "ecartGeneraliste": {
+       "ecart": -11.682233433105145,
+       "err": 1.002995956972039
+      },
+      "question": {
+       "avant": 0.9492020658003891,
+       "apres": 0.6500615816171443,
+       "generaliste": 0.8844710794180717,
+       "ecart": {
+        "ecart": -25.474377353524726,
+        "err": 7.610762028723627
+       }
+      },
+      "quelconque": {
+       "avant": 0.9800555948390643,
+       "apres": 1.7217099421886723,
+       "generaliste": 0.8112378583955523,
+       "ecart": {
+        "ecart": 112.0998682280058,
+        "err": 7.686252385483675
+       }
+      }
+     },
+     {
+      "total": 5.498302490524971,
+      "taches": 3.8020635245676697,
+      "libre": 0.10831427651798352,
+      "construction": 0.03728292219060116,
+      "entretien": 1.550641767248716,
+      "parArticulation": 0.7547041988087896,
+      "effortParArticulation": 0.5216880260338899,
+      "routes": 1085.9315727254989,
+      "largeur": 2300.128277369654,
+      "ideesReliees": 19.294700960644562,
+      "gardees": 36,
+      "creations": 705.6666666666666,
+      "parIdee": 0.07258203353648039,
+      "satures": 0.3304066384326688,
+      "pleins": 25.18675756636711,
+      "ebullition": 44.767154537206835,
+      "temperance": 1.1657099044630848,
+      "coutInterne": 0.42450634049474173,
+      "coutCroisee": 1.0648291012192195,
+      "trouvees": 259.6666666666667,
+      "projections": 33938.333333333336,
+      "calibrations": 319.3333333333333,
+      "calib": 1.078019303678855,
+      "chantiers": 374.6666666666667,
+      "fermetures": 1975.3333333333333,
+      "improvisations": 437,
+      "partSpecialite": 0.36071801581562973,
+      "partAlentours": 0.42589723283866454,
+      "partAilleurs": 0.2133847513457058,
+      "coutSpecialite": 0.41437730624344854,
+      "coutAlentours": 0.5001774296661649,
+      "coutAilleurs": 0.753545179155039,
+      "largeurSpecialite": 0.18265284535253543,
+      "largeurAlentours": 0.3897281587604237,
+      "largeurAilleurs": 0.42761899588704094,
+      "largeurParNotionSpecialite": 11.143985379002183,
+      "largeurParNotionAilleurs": 1.2043715604902985,
+      "pleinsSpecialite": 0.35185185185185186,
+      "densiteSpecialite": 0.563973063973064,
+      "densiteAilleurs": 0.042035742035742035,
+      "baseSentiers": 136.66666666666666,
+      "baseRoutes": 207,
+      "ideesTerritoire": 0.22677063027940222,
+      "notionsParDemande": 6.491661788841832,
+      "trajetsParDemande": 7.2930482388183036,
+      "tour": 290.4255319148936,
+      "besoins": 273,
+      "parArticulationErr": 0.016764019340200435,
+      "variantes": {},
+      "specialisation": 0.9,
+      "depart": false,
+      "ecartGeneraliste": {
+       "ecart": -21.041275271376495,
+       "err": 2.550626891952625
+      },
+      "question": {
+       "avant": 0.9492020658003891,
+       "apres": 0.7349240269276196,
+       "generaliste": 0.8844710794180717,
+       "ecart": {
+        "ecart": -16.0749091728536,
+        "err": 6.119373133224472
+       }
+      },
+      "quelconque": {
+       "avant": 0.9800555948390643,
+       "apres": 2.462377134688374,
+       "generaliste": 0.8112378583955523,
+       "ecart": {
+        "ecart": 203.5684620876101,
+        "err": 2.3443009058824593
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "programmeur",
+    "nom": "Programmeur",
+    "un": "un programmeur",
+    "specialite": [
+     "Programmation",
+     "Internet"
+    ],
+    "alentours": 13,
+    "generaliste": {
+     "question": 0.7840151100004205,
+     "questionAvant": 0.9942446423385739
+    },
+    "degres": [
+     {
+      "total": 6.718985992885888,
+      "taches": 4.403305475915673,
+      "libre": 0.10693508724628552,
+      "construction": 0.04517329238014562,
+      "entretien": 2.1635721373437837,
+      "parArticulation": 0.8958848341607272,
+      "effortParArticulation": 0.5867920252470913,
+      "routes": 1383.7409014220293,
+      "largeur": 3340.7447288359594,
+      "ideesReliees": 30.29610118330292,
+      "gardees": 57.666666666666664,
+      "creations": 873.6666666666666,
+      "parIdee": 0.15012223255173363,
+      "satures": 0.8480528870984402,
+      "pleins": 36.0869400544021,
+      "ebullition": 49.43375741842044,
+      "temperance": 0.8758231197080208,
+      "coutInterne": 0.46279386843469944,
+      "coutCroisee": 1.1993747993418211,
+      "trouvees": 304.3333333333333,
+      "projections": 38125.666666666664,
+      "calibrations": 433,
+      "calib": 1.2861922314505174,
+      "chantiers": 553.3333333333334,
+      "fermetures": 1681.6666666666667,
+      "improvisations": 298,
+      "partSpecialite": 0.14577236052290282,
+      "partAlentours": 0.2557816570831755,
+      "partAilleurs": 0.5984459823939217,
+      "coutSpecialite": 0.4037720595826059,
+      "coutAlentours": 0.5127132997841296,
+      "coutAilleurs": 0.6546232322976521,
+      "largeurSpecialite": 0.06907046154766422,
+      "largeurAlentours": 0.22176284269567784,
+      "largeurAilleurs": 0.7091666957566579,
+      "largeurParNotionSpecialite": 10.061057480186316,
+      "largeurParNotionAilleurs": 3.176602041904973,
+      "pleinsSpecialite": 0.22222222222222224,
+      "densiteSpecialite": 0.47979797979797983,
+      "densiteAilleurs": 0.14055944055944056,
+      "baseSentiers": 87,
+      "baseRoutes": 207,
+      "ideesTerritoire": 0.10954735223027906,
+      "notionsParDemande": 6.616419332254473,
+      "trajetsParDemande": 7.497916881864821,
+      "tour": 290.4255319148936,
+      "besoins": 273,
+      "parArticulationErr": 0.006127694902267096,
+      "variantes": {},
+      "specialisation": 0.4,
+      "depart": false,
+      "ecartGeneraliste": {
+       "ecart": -6.317295239016431,
+       "err": 0.9463161870529414
+      },
+      "question": {
+       "avant": 0.9942446423385739,
+       "apres": 0.601318986197963,
+       "generaliste": 0.7840151100004205,
+       "ecart": {
+        "ecart": -23.224219219037746,
+        "err": 1.2512007173524007
+       }
+      },
+      "quelconque": {
+       "avant": 0.9800555948390643,
+       "apres": 1.0531714052090875,
+       "generaliste": 0.8112378583955523,
+       "ecart": {
+        "ecart": 29.86015164886751,
+        "err": 4.0283827738038775
+       }
+      }
+     },
+     {
+      "total": 6.164074777824041,
+      "taches": 4.147203021362845,
+      "libre": 0.0985608079107267,
+      "construction": 0.04227808300435102,
+      "entretien": 1.8760328655461178,
+      "parArticulation": 0.8268292294008527,
+      "effortParArticulation": 0.5563057932812759,
+      "routes": 1274.051613125366,
+      "largeur": 2822.5487091757655,
+      "ideesReliees": 22.246255552112384,
+      "gardees": 40,
+      "creations": 694.6666666666666,
+      "parIdee": 0.11813517887270597,
+      "satures": 0.6225940846331303,
+      "pleins": 28.768722239438077,
+      "ebullition": 46.386510448945934,
+      "temperance": 0.9449564437616808,
+      "coutInterne": 0.44761002347498957,
+      "coutCroisee": 1.086533842087773,
+      "trouvees": 278.6666666666667,
+      "projections": 37083,
+      "calibrations": 390.6666666666667,
+      "calib": 0.741077118726679,
+      "chantiers": 457.3333333333333,
+      "fermetures": 1911.6666666666667,
+      "improvisations": 494.6666666666667,
+      "partSpecialite": 0.2280411803188376,
+      "partAlentours": 0.38717304227065613,
+      "partAilleurs": 0.3847857774105063,
+      "coutSpecialite": 0.40711218776719793,
+      "coutAlentours": 0.5096561185689925,
+      "coutAilleurs": 0.6815771918681323,
+      "largeurSpecialite": 0.09785652598088677,
+      "largeurAlentours": 0.3125256910103393,
+      "largeurAilleurs": 0.5896177830087739,
+      "largeurParNotionSpecialite": 11.653787177007656,
+      "largeurParNotionAilleurs": 2.1649743314125733,
+      "pleinsSpecialite": 0.34722222222222215,
+      "densiteSpecialite": 0.5530303030303031,
+      "densiteAilleurs": 0.09549339549339549,
+      "baseSentiers": 120,
+      "baseRoutes": 207,
+      "ideesTerritoire": 0.16540404040404041,
+      "notionsParDemande": 6.635299383672486,
+      "trajetsParDemande": 7.455956111053726,
+      "tour": 290.4255319148936,
+      "besoins": 273,
+      "parArticulationErr": 0.006260314040211978,
+      "variantes": {
+       "sans-creation": {
+        "ecart": 5.615604625805094,
+        "err": 1.5156972010895924
+       },
+       "sans-tatonnement": {
+        "ecart": 12.648032018711055,
+        "err": 1.2767597041842809
+       },
+       "sans-divagation": {
+        "ecart": -0.5624525213936723,
+        "err": 0.11174487118627678
+       },
+       "sans-exploration": {
+        "ecart": 0.3372340677716099,
+        "err": 0.3223052863219624
+       },
+       "habitudes": {
+        "ecart": 28.361252556398963,
+        "err": 1.1422316736140332
+       },
+       "sans-projection": {
+        "ecart": 15.29490761196404,
+        "err": 1.2591971320704851
+       },
+       "base-fermable": {
+        "ecart": -0.7871316186215923,
+        "err": 0.16345526921539758
+       }
+      },
+      "specialisation": 0.7,
+      "depart": true,
+      "ecartGeneraliste": {
+       "ecart": -13.545486720349624,
+       "err": 0.48878690026847776
+      },
+      "question": {
+       "avant": 0.9942446423385739,
+       "apres": 0.6240668948932202,
+       "generaliste": 0.7840151100004205,
+       "ecart": {
+        "ecart": -20.32826830593886,
+        "err": 1.2390167884983794
+       }
+      },
+      "quelconque": {
+       "avant": 0.9800555948390643,
+       "apres": 1.7236565646502218,
+       "generaliste": 0.8112378583955523,
+       "ecart": {
+        "ecart": 112.56880040582865,
+        "err": 6.469051211096529
+       }
+      }
+     },
+     {
+      "total": 5.59588877993314,
+      "taches": 3.861365141539995,
+      "libre": 0.10181145334416969,
+      "construction": 0.0400449042810396,
+      "entretien": 1.5926672807679347,
+      "parArticulation": 0.7631288683049892,
+      "effortParArticulation": 0.5264924768770224,
+      "routes": 1114.4911912222105,
+      "largeur": 2363.3376973528016,
+      "ideesReliees": 21.910110296227433,
+      "gardees": 40.333333333333336,
+      "creations": 694.6666666666666,
+      "parIdee": 0.11115702005072937,
+      "satures": 0.3610164239231484,
+      "pleins": 26.908893709327547,
+      "ebullition": 44.81066049349396,
+      "temperance": 1.0289238281551036,
+      "coutInterne": 0.4252194131546321,
+      "coutCroisee": 1.0708914461014127,
+      "trouvees": 269.3333333333333,
+      "projections": 36943,
+      "calibrations": 333.6666666666667,
+      "calib": 1.3356577327372878,
+      "chantiers": 396.3333333333333,
+      "fermetures": 1928.6666666666667,
+      "improvisations": 419.3333333333333,
+      "partSpecialite": 0.3057420606227548,
+      "partAlentours": 0.4519161243673174,
+      "partAilleurs": 0.2423418150099278,
+      "coutSpecialite": 0.4020175460608679,
+      "coutAlentours": 0.5025186731461179,
+      "coutAilleurs": 0.7349365880095139,
+      "largeurSpecialite": 0.13252616761131544,
+      "largeurAlentours": 0.3971901476197899,
+      "largeurAilleurs": 0.4702836847688947,
+      "largeurParNotionSpecialite": 12.733904653488723,
+      "largeurParNotionAilleurs": 1.3966219820837191,
+      "pleinsSpecialite": 0.4583333333333333,
+      "densiteSpecialite": 0.6035353535353535,
+      "densiteAilleurs": 0.05345765345765346,
+      "baseSentiers": 142.66666666666666,
+      "baseRoutes": 207,
+      "ideesTerritoire": 0.23777777777777778,
+      "notionsParDemande": 6.49530007230658,
+      "trajetsParDemande": 7.332702085413582,
+      "tour": 290.4255319148936,
+      "besoins": 273,
+      "parArticulationErr": 0.005700840303289632,
+      "variantes": {},
+      "specialisation": 0.9,
+      "depart": false,
+      "ecartGeneraliste": {
+       "ecart": -20.18815855085981,
+       "err": 1.2717664120663137
+      },
+      "question": {
+       "avant": 0.9942446423385739,
+       "apres": 0.6597595368940047,
+       "generaliste": 0.7840151100004205,
+       "ecart": {
+        "ecart": -15.61343548640731,
+        "err": 3.3997308781389988
+       }
+      },
+      "quelconque": {
+       "avant": 0.9800555948390643,
+       "apres": 2.3858796200360795,
+       "generaliste": 0.8112378583955523,
+       "ecart": {
+        "ecart": 194.01538222041395,
+        "err": 8.043120147058753
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "commercant",
+    "nom": "Commerçant",
+    "un": "un commerçant",
+    "specialite": [
+     "Commerce",
+     "Finance"
+    ],
+    "alentours": 17,
+    "generaliste": {
+     "question": 0.783495720116458,
+     "questionAvant": 0.969862264808708
+    },
+    "degres": [
+     {
+      "total": 6.798678662205894,
+      "taches": 4.485982513307589,
+      "libre": 0.09173131503718768,
+      "construction": 0.04366212243262873,
+      "entretien": 2.1773027114284895,
+      "parArticulation": 0.9036939112624321,
+      "effortParArticulation": 0.5959277253745808,
+      "routes": 1394.2813988453902,
+      "largeur": 3360.187007969409,
+      "ideesReliees": 29.117859725234997,
+      "gardees": 54.666666666666664,
+      "creations": 896.3333333333334,
+      "parIdee": 0.13890897404997188,
+      "satures": 1.0172158523568502,
+      "pleins": 37.24291567675515,
+      "ebullition": 49.41900642287013,
+      "temperance": 0.8627231795330607,
+      "coutInterne": 0.4642825643903134,
+      "coutCroisee": 1.242997757289939,
+      "trouvees": 296,
+      "projections": 36672,
+      "calibrations": 437,
+      "calib": 1.0790225562900142,
+      "chantiers": 542.6666666666666,
+      "fermetures": 1651.6666666666667,
+      "improvisations": 299,
+      "partSpecialite": 0.13512148653146483,
+      "partAlentours": 0.2632074280664302,
+      "partAilleurs": 0.601671085402105,
+      "coutSpecialite": 0.40230823132277943,
+      "coutAlentours": 0.5257204582737768,
+      "coutAilleurs": 0.666039748256984,
+      "largeurSpecialite": 0.06818856465006858,
+      "largeurAlentours": 0.2660221059876852,
+      "largeurAilleurs": 0.6657893293622461,
+      "largeurParNotionSpecialite": 9.958983418319066,
+      "largeurParNotionAilleurs": 3.186643023476629,
+      "pleinsSpecialite": 0.2777777777777778,
+      "densiteSpecialite": 0.4595959595959596,
+      "densiteAilleurs": 0.14290445437986424,
+      "baseSentiers": 94,
+      "baseRoutes": 207,
+      "ideesTerritoire": 0.10188082819661766,
+      "notionsParDemande": 6.653582618875461,
+      "trajetsParDemande": 7.524429294494371,
+      "tour": 290.4255319148936,
+      "besoins": 273,
+      "parArticulationErr": 0.004293203296937512,
+      "variantes": {},
+      "specialisation": 0.4,
+      "depart": false,
+      "ecartGeneraliste": {
+       "ecart": -5.481162811211192,
+       "err": 1.6040620567661275
+      },
+      "question": {
+       "avant": 0.969862264808708,
+       "apres": 0.629611466405758,
+       "generaliste": 0.783495720116458,
+       "ecart": {
+        "ecart": -19.579855966308088,
+        "err": 1.8568269003201048
+       }
+      },
+      "quelconque": {
+       "avant": 0.9800555948390643,
+       "apres": 1.0933405444290856,
+       "generaliste": 0.8112378583955523,
+       "ecart": {
+        "ecart": 34.83097244419532,
+        "err": 3.601367402957373
+       }
+      }
+     },
+     {
+      "total": 6.214637933145046,
+      "taches": 4.1434254769707985,
+      "libre": 0.1130025688917775,
+      "construction": 0.04140448112698361,
+      "entretien": 1.9168054061554862,
+      "parArticulation": 0.84196937145387,
+      "effortParArticulation": 0.5613150003627813,
+      "routes": 1293.1418471461855,
+      "largeur": 2892.491458568546,
+      "ideesReliees": 25.64957706389377,
+      "gardees": 49.666666666666664,
+      "creations": 924,
+      "parIdee": 0.09615627403046058,
+      "satures": 0.6129187756085804,
+      "pleins": 30.980993698998038,
+      "ebullition": 49.187752770687645,
+      "temperance": 1.0001237995819598,
+      "coutInterne": 0.44910859164091016,
+      "coutCroisee": 1.1172328794281803,
+      "trouvees": 296.3333333333333,
+      "projections": 38370,
+      "calibrations": 364.3333333333333,
+      "calib": 0.9106849352998502,
+      "chantiers": 438,
+      "fermetures": 1799,
+      "improvisations": 424.6666666666667,
+      "partSpecialite": 0.2642977653823641,
+      "partAlentours": 0.3453499982784148,
+      "partAilleurs": 0.3903522363392211,
+      "coutSpecialite": 0.399212854786356,
+      "coutAlentours": 0.5262889342053535,
+      "coutAilleurs": 0.6939431738000247,
+      "largeurSpecialite": 0.09584510269779008,
+      "largeurAlentours": 0.32002892725148047,
+      "largeurAilleurs": 0.5841259700507294,
+      "largeurParNotionSpecialite": 11.716576005162553,
+      "largeurParNotionAilleurs": 2.3400455378661373,
+      "pleinsSpecialite": 0.4444444444444444,
+      "densiteSpecialite": 0.5479797979797979,
+      "densiteAilleurs": 0.10084451068057626,
+      "baseSentiers": 119,
+      "baseRoutes": 207,
+      "ideesTerritoire": 0.22146274777853725,
+      "notionsParDemande": 6.542000941133263,
+      "trajetsParDemande": 7.3816065833419415,
+      "tour": 290.4255319148936,
+      "besoins": 273,
+      "parArticulationErr": 0.0075330789566171955,
+      "variantes": {
+       "sans-creation": {
+        "ecart": 3.128586619773397,
+        "err": 0.546064606333291
+       },
+       "sans-tatonnement": {
+        "ecart": 13.25695415604911,
+        "err": 2.1897938387938516
+       },
+       "sans-divagation": {
+        "ecart": -1.077754062923704,
+        "err": 0.23082872425685153
+       },
+       "sans-exploration": {
+        "ecart": -0.133141149868503,
+        "err": 0.26023666913138727
+       },
+       "habitudes": {
+        "ecart": 27.81384800729123,
+        "err": 2.5571536596020823
+       },
+       "sans-projection": {
+        "ecart": 12.456786410023662,
+        "err": 0.9092672221043139
+       },
+       "base-fermable": {
+        "ecart": -0.8902023975618943,
+        "err": 0.05250076751568262
+       }
+      },
+      "specialisation": 0.7,
+      "depart": true,
+      "ecartGeneraliste": {
+       "ecart": -11.944412865774439,
+       "err": 1.4112493121079883
+      },
+      "question": {
+       "avant": 0.969862264808708,
+       "apres": 0.6247214231105024,
+       "generaliste": 0.783495720116458,
+       "ecart": {
+        "ecart": -20.22632434649284,
+        "err": 1.4157020979153827
+       }
+      },
+      "quelconque": {
+       "avant": 0.9800555948390643,
+       "apres": 1.5505771012725447,
+       "generaliste": 0.8112378583955523,
+       "ecart": {
+        "ecart": 91.10719009295308,
+        "err": 2.0708005145087203
+       }
+      }
+     },
+     {
+      "total": 6.011248547826756,
+      "taches": 4.207936457431187,
+      "libre": 0.10895120739729154,
+      "construction": 0.040234222188802356,
+      "entretien": 1.6541266608094738,
+      "parArticulation": 0.7826522088816729,
+      "effortParArticulation": 0.5473940624789514,
+      "routes": 1134.226422890197,
+      "largeur": 2477.808278765457,
+      "ideesReliees": 20.836988832650437,
+      "gardees": 40,
+      "creations": 715.6666666666666,
+      "parIdee": 0.09906001446131597,
+      "satures": 0.738215749061736,
+      "pleins": 28.43325414041249,
+      "ebullition": 44.551314417412264,
+      "temperance": 1.0293671752067197,
+      "coutInterne": 0.4306790548597372,
+      "coutCroisee": 1.124602168564575,
+      "trouvees": 277,
+      "projections": 38307.666666666664,
+      "calibrations": 347.6666666666667,
+      "calib": 1.106146280422471,
+      "chantiers": 399.6666666666667,
+      "fermetures": 1910.6666666666667,
+      "improvisations": 400,
+      "partSpecialite": 0.34349068622387496,
+      "partAlentours": 0.4353315199302184,
+      "partAilleurs": 0.22117779384590666,
+      "coutSpecialite": 0.40529574734577345,
+      "coutAlentours": 0.5501229452111016,
+      "coutAilleurs": 0.7363036021055552,
+      "largeurSpecialite": 0.12471766130361871,
+      "largeurAlentours": 0.44444187144474806,
+      "largeurAilleurs": 0.4308404672516332,
+      "largeurParNotionSpecialite": 12.48174795850695,
+      "largeurParNotionAilleurs": 1.414098911980014,
+      "pleinsSpecialite": 0.5,
+      "densiteSpecialite": 0.585858585858586,
+      "densiteAilleurs": 0.055307170061268424,
+      "baseSentiers": 145.33333333333334,
+      "baseRoutes": 207,
+      "ideesTerritoire": 0.29555555555555557,
+      "notionsParDemande": 6.763752596724397,
+      "trajetsParDemande": 7.676674815503449,
+      "tour": 290.4255319148936,
+      "besoins": 273,
+      "parArticulationErr": 0.008518731167845251,
+      "variantes": {},
+      "specialisation": 0.9,
+      "depart": false,
+      "ecartGeneraliste": {
+       "ecart": -18.167996725082592,
+       "err": 0.5939248344462813
+      },
+      "question": {
+       "avant": 0.969862264808708,
+       "apres": 0.6841403258846931,
+       "generaliste": 0.783495720116458,
+       "ecart": {
+        "ecart": -12.575005349063119,
+        "err": 3.2152040938011903
+       }
+      },
+      "quelconque": {
+       "avant": 0.9800555948390643,
+       "apres": 2.371219379106439,
+       "generaliste": 0.8112378583955523,
+       "ecart": {
+        "ecart": 192.2811421048955,
+        "err": 3.0611044968100347
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "historien",
+    "nom": "Historien",
+    "un": "un historien",
+    "specialite": [
+     "Antiquité",
+     "Moyen Âge",
+     "Écriture"
+    ],
+    "alentours": 18,
+    "generaliste": {
+     "question": 0.853671159472175,
+     "questionAvant": 1.0332519548624293
+    },
+    "degres": [
+     {
+      "total": 6.571293278435024,
+      "taches": 4.271369495992038,
+      "libre": 0.10432556807250974,
+      "construction": 0.0429286303148237,
+      "entretien": 2.1526695840556522,
+      "parArticulation": 0.9028311540954473,
+      "effortParArticulation": 0.5868636448248905,
+      "routes": 1374.6251075990774,
+      "largeur": 3326.0531554563418,
+      "ideesReliees": 26.801547131265135,
+      "gardees": 51,
+      "creations": 874.3333333333334,
+      "parIdee": 0.1350067141824192,
+      "satures": 0.8068381365561409,
+      "pleins": 35.17608373790586,
+      "ebullition": 50.00441739006424,
+      "temperance": 0.9657025584711839,
+      "coutInterne": 0.46707610398498395,
+      "coutCroisee": 1.2085068794979206,
+      "trouvees": 318.3333333333333,
+      "projections": 37536,
+      "calibrations": 395,
+      "calib": 1.4176148618457696,
+      "chantiers": 520.6666666666666,
+      "fermetures": 1641.6666666666667,
+      "improvisations": 276,
+      "partSpecialite": 0.12787935130668318,
+      "partAlentours": 0.3039975209172606,
+      "partAilleurs": 0.5681231277760562,
+      "coutSpecialite": 0.4308688178183717,
+      "coutAlentours": 0.5240127389849781,
+      "coutAilleurs": 0.6563827889461002,
+      "largeurSpecialite": 0.09493279239445758,
+      "largeurAlentours": 0.2850587196718559,
+      "largeurAilleurs": 0.6200084879336866,
+      "largeurParNotionSpecialite": 9.167229481194248,
+      "largeurParNotionAilleurs": 3.046392447121484,
+      "pleinsSpecialite": 0.2222222222222222,
+      "densiteSpecialite": 0.4191919191919193,
+      "densiteAilleurs": 0.1372196541688067,
+      "baseSentiers": 87.66666666666667,
+      "baseRoutes": 207,
+      "ideesTerritoire": 0.23013784461152884,
+      "notionsParDemande": 6.47411309667275,
+      "trajetsParDemande": 7.279998622731811,
+      "tour": 290.4255319148936,
+      "besoins": 273,
+      "parArticulationErr": 0.0063663248286366155,
+      "variantes": {},
+      "specialisation": 0.4,
+      "depart": false,
+      "ecartGeneraliste": {
+       "ecart": -5.597791077555627,
+       "err": 0.5421338317333363
+      },
+      "question": {
+       "avant": 1.0332519548624293,
+       "apres": 0.6270736602942577,
+       "generaliste": 0.853671159472175,
+       "ecart": {
+        "ecart": -25.9997306306001,
+        "err": 5.632722222426213
+       }
+      },
+      "quelconque": {
+       "avant": 0.9800555948390643,
+       "apres": 1.0229510252363874,
+       "generaliste": 0.8112378583955523,
+       "ecart": {
+        "ecart": 26.149081890535598,
+        "err": 7.572454723116904
+       }
+      }
+     },
+     {
+      "total": 6.366949066262724,
+      "taches": 4.216072368097113,
+      "libre": 0.10770739345845588,
+      "construction": 0.043201463839126514,
+      "entretien": 1.9999678408680277,
+      "parArticulation": 0.8500293371411641,
+      "effortParArticulation": 0.5628650281507154,
+      "routes": 1319.4838113601672,
+      "largeur": 3047.7471961344504,
+      "ideesReliees": 25.232700937690094,
+      "gardees": 43.666666666666664,
+      "creations": 798.3333333333334,
+      "parIdee": 0.13051911533473357,
+      "satures": 0.7442757290913473,
+      "pleins": 31.125469131976725,
+      "ebullition": 48.59780914105426,
+      "temperance": 1.0006778343538947,
+      "coutInterne": 0.4473329303903153,
+      "coutCroisee": 1.1172913199116923,
+      "trouvees": 318.3333333333333,
+      "projections": 36780,
+      "calibrations": 433.6666666666667,
+      "calib": 0.8933716555947603,
+      "chantiers": 501.6666666666667,
+      "fermetures": 1865.6666666666667,
+      "improvisations": 409.6666666666667,
+      "partSpecialite": 0.2445224896417955,
+      "partAlentours": 0.38492350422936106,
+      "partAilleurs": 0.3705540061288434,
+      "coutSpecialite": 0.40802179420630663,
+      "coutAlentours": 0.5273466591565046,
+      "coutAilleurs": 0.6881588062191671,
+      "largeurSpecialite": 0.1260685613422865,
+      "largeurAlentours": 0.3539466099044226,
+      "largeurAilleurs": 0.5199848287532909,
+      "largeurParNotionSpecialite": 10.650584608984316,
+      "largeurParNotionAilleurs": 2.2379903488581205,
+      "pleinsSpecialite": 0.34259259259259256,
+      "densiteSpecialite": 0.5084175084175085,
+      "densiteAilleurs": 0.09493237459339154,
+      "baseSentiers": 119,
+      "baseRoutes": 207,
+      "ideesTerritoire": 0.18115798507955372,
+      "notionsParDemande": 6.654822160245153,
+      "trajetsParDemande": 7.490514065351376,
+      "tour": 290.4255319148936,
+      "besoins": 273,
+      "parArticulationErr": 0.002630252794175746,
+      "variantes": {
+       "sans-creation": {
+        "ecart": 4.2974364018736475,
+        "err": 1.1159531572515586
+       },
+       "sans-tatonnement": {
+        "ecart": 15.880431821163048,
+        "err": 1.3869065403401588
+       },
+       "sans-divagation": {
+        "ecart": -1.022656110688494,
+        "err": 0.3004201628728791
+       },
+       "sans-exploration": {
+        "ecart": -0.22266909010477962,
+        "err": 0.22568146703361833
+       },
+       "habitudes": {
+        "ecart": 27.336484263872183,
+        "err": 1.571522224769214
+       },
+       "sans-projection": {
+        "ecart": 15.538283868875949,
+        "err": 1.7798813988593791
+       },
+       "base-fermable": {
+        "ecart": -0.5819563948068227,
+        "err": 0.28304378934666574
+       }
+      },
+      "specialisation": 0.7,
+      "depart": true,
+      "ecartGeneraliste": {
+       "ecart": -11.102482867328476,
+       "err": 1.184588342914395
+      },
+      "question": {
+       "avant": 1.0332519548624293,
+       "apres": 0.6379316547803056,
+       "generaliste": 0.853671159472175,
+       "ecart": {
+        "ecart": -24.897292813775632,
+        "err": 4.026848623766006
+       }
+      },
+      "quelconque": {
+       "avant": 0.9800555948390643,
+       "apres": 1.4489677986502585,
+       "generaliste": 0.8112378583955523,
+       "ecart": {
+        "ecart": 78.64906639531696,
+        "err": 6.813394795970034
+       }
+      }
+     },
+     {
+      "total": 5.705112534574623,
+      "taches": 3.8699331084892066,
+      "libre": 0.09976801561191638,
+      "construction": 0.04210713895782801,
+      "entretien": 1.6933042715156728,
+      "parArticulation": 0.7861352738522273,
+      "effortParArticulation": 0.533217035623721,
+      "routes": 1149.8772968816354,
+      "largeur": 2547.7076185221313,
+      "ideesReliees": 24.234973430201194,
+      "gardees": 43.666666666666664,
+      "creations": 711.3333333333334,
+      "parIdee": 0.12890082521318966,
+      "satures": 0.3071308060462073,
+      "pleins": 28.73501360052336,
+      "ebullition": 45.930993920135535,
+      "temperance": 1.0376923313527182,
+      "coutInterne": 0.4304963061881817,
+      "coutCroisee": 1.0507363158077176,
+      "trouvees": 292.3333333333333,
+      "projections": 38316,
+      "calibrations": 351.3333333333333,
+      "calib": 1.2850665279697018,
+      "chantiers": 427.6666666666667,
+      "fermetures": 1918.6666666666667,
+      "improvisations": 388.3333333333333,
+      "partSpecialite": 0.3277898288744276,
+      "partAlentours": 0.44583318986789705,
+      "partAilleurs": 0.22637698125767539,
+      "coutSpecialite": 0.4132166665670563,
+      "coutAlentours": 0.5330814028824603,
+      "coutAilleurs": 0.6873031979578755,
+      "largeurSpecialite": 0.16103556082178191,
+      "largeurAlentours": 0.4298134882754557,
+      "largeurAilleurs": 0.4091509509027624,
+      "largeurParNotionSpecialite": 11.417809681174395,
+      "largeurParNotionAilleurs": 1.482185010913449,
+      "pleinsSpecialite": 0.34259259259259256,
+      "densiteSpecialite": 0.5303030303030303,
+      "densiteAilleurs": 0.056839582263311074,
+      "baseSentiers": 141.33333333333334,
+      "baseRoutes": 207,
+      "ideesTerritoire": 0.3431671261143621,
+      "notionsParDemande": 6.475214911223588,
+      "trajetsParDemande": 7.257445856144337,
+      "tour": 290.4255319148936,
+      "besoins": 273,
+      "parArticulationErr": 0.008527759534784239,
+      "variantes": {},
+      "specialisation": 0.9,
+      "depart": false,
+      "ecartGeneraliste": {
+       "ecart": -17.786393524591038,
+       "err": 1.327235466411617
+      },
+      "question": {
+       "avant": 1.0332519548624293,
+       "apres": 0.6909404378566277,
+       "generaliste": 0.853671159472175,
+       "ecart": {
+        "ecart": -18.601344546548578,
+        "err": 4.774584205641353
+       }
+      },
+      "quelconque": {
+       "avant": 0.9800555948390643,
+       "apres": 2.1428283152856538,
+       "generaliste": 0.8112378583955523,
+       "ecart": {
+        "ecart": 164.1003735032505,
+        "err": 6.81007572718839
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "musicien",
+    "nom": "Musicien",
+    "un": "un musicien",
+    "specialite": [
+     "Musique",
+     "Danse"
+    ],
+    "alentours": 10,
+    "generaliste": {
+     "question": 0.8295819346078505,
+     "questionAvant": 1.0294497030834948
+    },
+    "degres": [
+     {
+      "total": 6.612230468367097,
+      "taches": 4.343346160240732,
+      "libre": 0.09620048728972601,
+      "construction": 0.0430726440147375,
+      "entretien": 2.129611176821902,
+      "parArticulation": 0.8999299878064511,
+      "effortParArticulation": 0.5909914669565666,
+      "routes": 1368.9242158179252,
+      "largeur": 3281.402542079813,
+      "ideesReliees": 27.2447864660446,
+      "gardees": 49,
+      "creations": 744,
+      "parIdee": 0.14679383442940927,
+      "satures": 0.7698584856936267,
+      "pleins": 34.831456805426434,
+      "ebullition": 47.72755312394761,
+      "temperance": 0.6880966205029339,
+      "coutInterne": 0.46647262978491644,
+      "coutCroisee": 1.2089304618213186,
+      "trouvees": 292,
+      "projections": 38186,
+      "calibrations": 400,
+      "calib": 1.2218614660227158,
+      "chantiers": 492.3333333333333,
+      "fermetures": 1650.3333333333333,
+      "improvisations": 316.6666666666667,
+      "partSpecialite": 0.15928106600557793,
+      "partAlentours": 0.21227145955996282,
+      "partAilleurs": 0.6284474744344593,
+      "coutSpecialite": 0.4024367570708278,
+      "coutAlentours": 0.4923707401760254,
+      "coutAilleurs": 0.6714646503064498,
+      "largeurSpecialite": 0.07566093380209467,
+      "largeurAlentours": 0.20227559083744637,
+      "largeurAilleurs": 0.7220634753604589,
+      "largeurParNotionSpecialite": 10.534638676366377,
+      "largeurParNotionAilleurs": 2.9746626509492025,
+      "pleinsSpecialite": 0.2777777777777778,
+      "densiteSpecialite": 0.47474747474747475,
+      "densiteAilleurs": 0.13420974450386217,
+      "baseSentiers": 98.33333333333333,
+      "baseRoutes": 207,
+      "ideesTerritoire": 0.10797940797940797,
+      "notionsParDemande": 6.53385210435102,
+      "trajetsParDemande": 7.350526231220374,
+      "tour": 290.4255319148936,
+      "besoins": 273,
+      "parArticulationErr": 0.007990913501432759,
+      "variantes": {},
+      "specialisation": 0.4,
+      "depart": false,
+      "ecartGeneraliste": {
+       "ecart": -5.865212062731492,
+       "err": 1.9923460901092556
+      },
+      "question": {
+       "avant": 1.0294497030834948,
+       "apres": 0.6111864042156382,
+       "generaliste": 0.8295819346078505,
+       "ecart": {
+        "ecart": -25.8721050190084,
+        "err": 4.1373284513876545
+       }
+      },
+      "quelconque": {
+       "avant": 0.9800555948390643,
+       "apres": 1.0880110323194863,
+       "generaliste": 0.8112378583955523,
+       "ecart": {
+        "ecart": 34.01114800300979,
+        "err": 6.445303063306793
+       }
+      }
+     },
+     {
+      "total": 6.264050521263331,
+      "taches": 4.19063685056176,
+      "libre": 0.09591194363222703,
+      "construction": 0.043059744016160244,
+      "entretien": 1.9344419830531834,
+      "parArticulation": 0.8344712260287466,
+      "effortParArticulation": 0.5579454150520268,
+      "routes": 1298.0864006243617,
+      "largeur": 2926.059027095301,
+      "ideesReliees": 26.596885078446903,
+      "gardees": 49,
+      "creations": 759.3333333333334,
+      "parIdee": 0.12263425495529617,
+      "satures": 0.7120476534793237,
+      "pleins": 28.339083428020526,
+      "ebullition": 47.14632192880338,
+      "temperance": 0.8666483925733514,
+      "coutInterne": 0.43935661463267134,
+      "coutCroisee": 1.1684187045485661,
+      "trouvees": 297,
+      "projections": 37489.666666666664,
+      "calibrations": 398.6666666666667,
+      "calib": 1.034461545326222,
+      "chantiers": 483.3333333333333,
+      "fermetures": 1858,
+      "improvisations": 459,
+      "partSpecialite": 0.23764762593396002,
+      "partAlentours": 0.34039183279964197,
+      "partAilleurs": 0.4219605412663981,
+      "coutSpecialite": 0.40265497162130576,
+      "coutAlentours": 0.47358394272459453,
+      "coutAilleurs": 0.6986277757998031,
+      "largeurSpecialite": 0.10009740403007235,
+      "largeurAlentours": 0.25422374893442035,
+      "largeurAilleurs": 0.6456788470355073,
+      "largeurParNotionSpecialite": 12.141786673425761,
+      "largeurParNotionAilleurs": 2.307340506918193,
+      "pleinsSpecialite": 0.375,
+      "densiteSpecialite": 0.5757575757575758,
+      "densiteAilleurs": 0.10071301247771836,
+      "baseSentiers": 123.66666666666667,
+      "baseRoutes": 207,
+      "ideesTerritoire": 0.11147186147186146,
+      "notionsParDemande": 6.654879546419676,
+      "trajetsParDemande": 7.512148653146483,
+      "tour": 290.4255319148936,
+      "besoins": 273,
+      "parArticulationErr": 0.011999090599035474,
+      "variantes": {
+       "sans-creation": {
+        "ecart": 4.78112483052523,
+        "err": 1.0232365487917325
+       },
+       "sans-tatonnement": {
+        "ecart": 14.406181844813474,
+        "err": 0.9897762447679025
+       },
+       "sans-divagation": {
+        "ecart": -0.7909712484497842,
+        "err": 0.33220791731882576
+       },
+       "sans-exploration": {
+        "ecart": 0.25371967468388695,
+        "err": 0.37876601456704717
+       },
+       "habitudes": {
+        "ecart": 29.517465239073037,
+        "err": 2.184262734583006
+       },
+       "sans-projection": {
+        "ecart": 15.202948019773322,
+        "err": 1.1061769910244807
+       },
+       "base-fermable": {
+        "ecart": -0.44856935298526196,
+        "err": 0.1953767287669039
+       }
+      },
+      "specialisation": 0.7,
+      "depart": true,
+      "ecartGeneraliste": {
+       "ecart": -12.705301524830483,
+       "err": 2.232688830170438
+      },
+      "question": {
+       "avant": 1.0294497030834948,
+       "apres": 0.6502720645820603,
+       "generaliste": 0.8295819346078505,
+       "ecart": {
+        "ecart": -21.16105701507307,
+        "err": 4.333984951454865
+       }
+      },
+      "quelconque": {
+       "avant": 0.9800555948390643,
+       "apres": 1.5271354020849899,
+       "generaliste": 0.8112378583955523,
+       "ecart": {
+        "ecart": 88.23712435023282,
+        "err": 0.6089824521240372
+       }
+      }
+     },
+     {
+      "total": 5.580212226382376,
+      "taches": 3.855546063075319,
+      "libre": 0.09677905643605743,
+      "construction": 0.04030653962122249,
+      "entretien": 1.5875805672497767,
+      "parArticulation": 0.7498602343402924,
+      "effortParArticulation": 0.517973985892673,
+      "routes": 1100.9558126456175,
+      "largeur": 2365.7654708225455,
+      "ideesReliees": 22.03806998817845,
+      "gardees": 41.666666666666664,
+      "creations": 740.6666666666666,
+      "parIdee": 0.11034213637250513,
+      "satures": 0.2594428950177323,
+      "pleins": 24.12133732741108,
+      "ebullition": 44.94696551697128,
+      "temperance": 1.0061333426625154,
+      "coutInterne": 0.41756808653112554,
+      "coutCroisee": 1.098657887314472,
+      "trouvees": 281,
+      "projections": 37698.666666666664,
+      "calibrations": 343,
+      "calib": 1.1634016408003776,
+      "chantiers": 387.3333333333333,
+      "fermetures": 1960.6666666666667,
+      "improvisations": 424,
+      "partSpecialite": 0.33401049019270274,
+      "partAlentours": 0.4194929357619162,
+      "partAilleurs": 0.24649657404538097,
+      "coutSpecialite": 0.39789424476153834,
+      "coutAlentours": 0.4923885922569525,
+      "coutAilleurs": 0.7159181914155263,
+      "largeurSpecialite": 0.13421058910965633,
+      "largeurAlentours": 0.3708703753036457,
+      "largeurAilleurs": 0.4949190355866981,
+      "largeurParNotionSpecialite": 12.381723777141175,
+      "largeurParNotionAilleurs": 1.3423485084119255,
+      "pleinsSpecialite": 0.4305555555555556,
+      "densiteSpecialite": 0.5782828282828283,
+      "densiteAilleurs": 0.05117349970291146,
+      "baseSentiers": 152.33333333333334,
+      "baseRoutes": 207,
+      "ideesTerritoire": 0.20626432391138275,
+      "notionsParDemande": 6.602244947147334,
+      "trajetsParDemande": 7.443204903074751,
+      "tour": 290.4255319148936,
+      "besoins": 273,
+      "parArticulationErr": 0.0031079770805607005,
+      "variantes": {},
+      "specialisation": 0.9,
+      "depart": false,
+      "ecartGeneraliste": {
+       "ecart": -21.572463434671494,
+       "err": 1.2699704994113867
+      },
+      "question": {
+       "avant": 1.0294497030834948,
+       "apres": 0.7313337900450086,
+       "generaliste": 0.8295819346078505,
+       "ecart": {
+        "ecart": -11.092177589148713,
+        "err": 6.917268119273351
+       }
+      },
+      "quelconque": {
+       "avant": 0.9800555948390643,
+       "apres": 2.450776268489737,
+       "generaliste": 0.8112378583955523,
+       "ecart": {
+        "ecart": 202.1905227152051,
+        "err": 5.0357358309242874
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "moyennes": [
+   {
+    "specialisation": 0.4,
+    "depart": false,
+    "profils": 10,
+    "se": {
+     "total": 0.03741672821928475,
+     "taches": 0.031174190979631995,
+     "libre": 0.0016771753342576783,
+     "construction": 0.0003426625874948628,
+     "entretien": 0.0084655268260377,
+     "parArticulation": 0.0028129933982489947,
+     "effortParArticulation": 0.00252792223048992,
+     "routes": 3.374123111875952,
+     "largeur": 15.398413051996052,
+     "ideesReliees": 0.6776147147424024,
+     "gardees": 1.63620307230709,
+     "creations": 25.254822299567184,
+     "parIdee": 0.0028119226557207647,
+     "satures": 0.050290095473642,
+     "pleins": 0.44847316259946546,
+     "ebullition": 0.2676955004776581,
+     "temperance": 0.02382327239527741,
+     "coutInterne": 0.0013109701451982122,
+     "coutCroisee": 0.009447276322273766,
+     "trouvees": 4.646796321056336,
+     "projections": 295.8048750005214,
+     "calibrations": 6.824872811187684,
+     "calib": 0.046527754084539505,
+     "chantiers": 9.276580095682078,
+     "fermetures": 6.854474973365494,
+     "improvisations": 5.6080189499688675,
+     "partSpecialite": 0.004515905292920483,
+     "partAlentours": 0.008435017784189305,
+     "partAilleurs": 0.006195437671828397,
+     "coutSpecialite": 0.003723803069612915,
+     "coutAlentours": 0.007259443286931173,
+     "coutAilleurs": 0.00301021560634682,
+     "largeurSpecialite": 0.0031285716997705355,
+     "largeurAlentours": 0.010405934948702025,
+     "largeurAilleurs": 0.011981614658313228,
+     "largeurParNotionSpecialite": 0.2705927984056436,
+     "largeurParNotionAilleurs": 0.03344220682256333,
+     "pleinsSpecialite": 0.014311971672359975,
+     "densiteSpecialite": 0.011549995359390573,
+     "densiteAilleurs": 0.0013218339699662867,
+     "baseSentiers": 2.0033613728240485,
+     "baseRoutes": 0,
+     "ideesTerritoire": 0.017268918246329812,
+     "notionsParDemande": 0.023414799067051423,
+     "trajetsParDemande": 0.033285134135496275,
+     "tour": 1.8947806286936007e-14,
+     "besoins": 0,
+     "parArticulationErr": 0.0009309757405969078
+    },
+    "total": 6.665131014685725,
+    "taches": 4.379520520131409,
+    "libre": 0.10122394629012928,
+    "construction": 0.042973004208182106,
+    "entretien": 2.1414135440560047,
+    "parArticulation": 0.8971707937702529,
+    "effortParArticulation": 0.5893003516653832,
+    "routes": 1375.280478371151,
+    "largeur": 3300.818526006452,
+    "ideesReliees": 28.044406569569258,
+    "gardees": 53.16666666666667,
+    "creations": 864.3,
+    "parIdee": 0.1366089361750967,
+    "satures": 0.8485762490100883,
+    "pleins": 36.52515580346383,
+    "ebullition": 49.31273650212617,
+    "temperance": 0.8687194345215818,
+    "coutInterne": 0.46594356885830707,
+    "coutCroisee": 1.2069491303572508,
+    "trouvees": 309.43333333333334,
+    "projections": 37433.16666666667,
+    "calibrations": 407.7,
+    "calib": 1.1405665381935859,
+    "chantiers": 512.1666666666667,
+    "fermetures": 1657.3666666666663,
+    "improvisations": 301.53333333333336,
+    "partSpecialite": 0.15157410276716135,
+    "partAlentours": 0.24706469717315702,
+    "partAilleurs": 0.6013612000596815,
+    "coutSpecialite": 0.4141168225080086,
+    "coutAlentours": 0.5175826536511997,
+    "coutAilleurs": 0.659379995220734,
+    "largeurSpecialite": 0.07611934712191405,
+    "largeurAlentours": 0.23631252260080146,
+    "largeurAilleurs": 0.6875681302772845,
+    "largeurParNotionSpecialite": 9.572946193602203,
+    "largeurParNotionAilleurs": 3.08043922191243,
+    "pleinsSpecialite": 0.25601851851851853,
+    "densiteSpecialite": 0.45294612794612804,
+    "densiteAilleurs": 0.13879356710601007,
+    "baseSentiers": 86.7,
+    "baseRoutes": 207,
+    "ideesTerritoire": 0.11105393815233437,
+    "notionsParDemande": 6.579567078699401,
+    "trajetsParDemande": 7.430142662029863,
+    "tour": 290.42553191489367,
+    "besoins": 273,
+    "parArticulationErr": 0.006986074047762148,
+    "ecartGeneraliste": {
+     "ecart": -6.174896978400153,
+     "err": 0.2974204527978332
+    },
+    "variantes": {},
+    "question": {
+     "avant": 0.9702118921323912,
+     "apres": 0.6197180405428429,
+     "apresErr": 0.004332146291300908,
+     "generaliste": 0.8049217667596318,
+     "ecart": {
+      "ecart": -22.370803832080774,
+      "err": 1.438834541019193
+     }
+    },
+    "quelconque": {
+     "avant": 0.9800555948390646,
+     "apres": 1.0802126782403916,
+     "apresErr": 0.010226160064374358,
+     "generaliste": 0.8112378583955524,
+     "ecart": {
+      "ecart": 33.16976705887904,
+      "err": 1.2622822498960953
+     }
+    }
+   },
+   {
+    "specialisation": 0.7,
+    "depart": true,
+    "profils": 10,
+    "se": {
+     "total": 0.03555208957864323,
+     "taches": 0.02504844781242773,
+     "libre": 0.001754037908454432,
+     "construction": 0.0002989565918447309,
+     "entretien": 0.015023081764042075,
+     "parArticulation": 0.003754528632226407,
+     "effortParArticulation": 0.0026409221878063442,
+     "routes": 5.727972297892006,
+     "largeur": 27.170046195054827,
+     "ideesReliees": 0.48358182535768524,
+     "gardees": 1.2489995996796797,
+     "creations": 23.01610815424496,
+     "parIdee": 0.003303734222763828,
+     "satures": 0.019787487564787078,
+     "pleins": 0.459761286525678,
+     "ebullition": 0.34568177121396787,
+     "temperance": 0.029309350847453886,
+     "coutInterne": 0.0017175584501055365,
+     "coutCroisee": 0.011144484692585119,
+     "trouvees": 4.443347086750404,
+     "projections": 347.7508800390034,
+     "calibrations": 7.260590391938264,
+     "calib": 0.05926387002025342,
+     "chantiers": 9.276872876695593,
+     "fermetures": 14.797851862790306,
+     "improvisations": 13.039167018763498,
+     "partSpecialite": 0.004928031194767437,
+     "partAlentours": 0.006936474871256325,
+     "partAilleurs": 0.006993436478218113,
+     "coutSpecialite": 0.0023324418817558036,
+     "coutAlentours": 0.006770613349451083,
+     "coutAilleurs": 0.005575965865765597,
+     "largeurSpecialite": 0.004874174083614605,
+     "largeurAlentours": 0.01130839341562227,
+     "largeurAilleurs": 0.01378569755395315,
+     "largeurParNotionSpecialite": 0.192000392264101,
+     "largeurParNotionAilleurs": 0.03762529378645968,
+     "pleinsSpecialite": 0.016488531344682814,
+     "densiteSpecialite": 0.008125499932393148,
+     "densiteAilleurs": 0.0018122799132190264,
+     "baseSentiers": 2.0904249671322526,
+     "baseRoutes": 0,
+     "ideesTerritoire": 0.018761910727638824,
+     "notionsParDemande": 0.024765437907377053,
+     "trajetsParDemande": 0.03012781500340149,
+     "tour": 1.8947806286936007e-14,
+     "besoins": 0,
+     "parArticulationErr": 0.0011363557606418123
+    },
+    "total": 6.233261909355299,
+    "taches": 4.186696852625205,
+    "libre": 0.10137158610096153,
+    "construction": 0.042496237114071626,
+    "entretien": 1.902697233515061,
+    "parArticulation": 0.8401515590851936,
+    "effortParArticulation": 0.56417814939756,
+    "routes": 1282.9863650449333,
+    "largeur": 2871.839620794212,
+    "ideesReliees": 24.57610439692869,
+    "gardees": 45.60000000000001,
+    "creations": 804.5333333333333,
+    "parIdee": 0.11597860643413789,
+    "satures": 0.6517198636504494,
+    "pleins": 29.527190717212402,
+    "ebullition": 47.54163442586494,
+    "temperance": 0.9101612380028781,
+    "coutInterne": 0.4467441367194488,
+    "coutCroisee": 1.1484003042027053,
+    "trouvees": 293.7666666666667,
+    "projections": 38250.8,
+    "calibrations": 386.2333333333333,
+    "calib": 0.9705620973298033,
+    "chantiers": 453.3666666666667,
+    "fermetures": 1873.6333333333332,
+    "improvisations": 468.2333333333333,
+    "partSpecialite": 0.25134341034557955,
+    "partAlentours": 0.3671303469568112,
+    "partAilleurs": 0.38152624269760926,
+    "coutSpecialite": 0.40865175655130426,
+    "coutAlentours": 0.5115597468456625,
+    "coutAilleurs": 0.7098568585874865,
+    "largeurSpecialite": 0.10746678030027153,
+    "largeurAlentours": 0.3175292873864499,
+    "largeurAilleurs": 0.5750039323132785,
+    "largeurParNotionSpecialite": 11.262626672613603,
+    "largeurParNotionAilleurs": 2.1568158040913135,
+    "pleinsSpecialite": 0.3601851851851852,
+    "densiteSpecialite": 0.5373737373737375,
+    "densiteAilleurs": 0.09256109167850098,
+    "baseSentiers": 115.73333333333335,
+    "baseRoutes": 207,
+    "ideesTerritoire": 0.1734491830816226,
+    "notionsParDemande": 6.57959347633968,
+    "trajetsParDemande": 7.4206532842107675,
+    "tour": 290.42553191489367,
+    "besoins": 273,
+    "parArticulationErr": 0.007258594157575045,
+    "ecartGeneraliste": {
+     "ecart": -12.131511901508663,
+     "err": 0.39068581740053193
+    },
+    "variantes": {
+     "sans-creation": {
+      "ecart": 4.653455918128705,
+      "err": 0.3423127104842863
+     },
+     "sans-tatonnement": {
+      "ecart": 13.86040336524685,
+      "err": 0.521188343823726
+     },
+     "sans-divagation": {
+      "ecart": -0.8724635465334105,
+      "err": 0.06344692060907162
+     },
+     "sans-exploration": {
+      "ecart": 0.11747701684271336,
+      "err": 0.07938188217353413
+     },
+     "habitudes": {
+      "ecart": 27.009220293899517,
+      "err": 0.6956173685746546
+     },
+     "sans-projection": {
+      "ecart": 14.307445030339863,
+      "err": 0.33399123148953835
+     },
+     "base-fermable": {
+      "ecart": -0.6047911764021685,
+      "err": 0.07851018744689853
+     }
+    },
+    "question": {
+     "avant": 0.9702118921323912,
+     "apres": 0.632854755381777,
+     "apresErr": 0.005198643758145966,
+     "generaliste": 0.8049217667596318,
+     "ecart": {
+      "ecart": -20.73461676722036,
+      "err": 1.2655465996616138
+     }
+    },
+    "quelconque": {
+     "avant": 0.9800555948390646,
+     "apres": 1.6616368851113479,
+     "apresErr": 0.03666324058641752,
+     "generaliste": 0.8112378583955524,
+     "ecart": {
+      "ecart": 104.83503095342255,
+      "err": 4.513616655570134
+     }
+    }
+   },
+   {
+    "specialisation": 0.9,
+    "depart": false,
+    "profils": 10,
+    "se": {
+     "total": 0.045940675868382824,
+     "taches": 0.038045707413580744,
+     "libre": 0.0014656029872661775,
+     "construction": 0.000482895233754481,
+     "entretien": 0.019589806707785023,
+     "parArticulation": 0.004487963479585749,
+     "effortParArticulation": 0.002783083037227328,
+     "routes": 9.560142788386926,
+     "largeur": 33.48864606216233,
+     "ideesReliees": 0.5641618028483213,
+     "gardees": 1.093245253904715,
+     "creations": 10.380537344258991,
+     "parIdee": 0.005525027039349932,
+     "satures": 0.05334493737604019,
+     "pleins": 0.4884719790057487,
+     "ebullition": 0.22878225061909124,
+     "temperance": 0.027525491501514,
+     "coutInterne": 0.0016157187840255462,
+     "coutCroisee": 0.009885653872054536,
+     "trouvees": 4.4830132062495,
+     "projections": 532.2122922989224,
+     "calibrations": 4.59845653117824,
+     "calib": 0.06369993955869024,
+     "chantiers": 7.199588465605105,
+     "fermetures": 12.797569213634965,
+     "improvisations": 9.242521167455566,
+     "partSpecialite": 0.005495409977477457,
+     "partAlentours": 0.005830471844175002,
+     "partAilleurs": 0.006917102639023107,
+     "coutSpecialite": 0.0018396290660225446,
+     "coutAlentours": 0.006561165269794226,
+     "coutAilleurs": 0.006507355530694161,
+     "largeurSpecialite": 0.00650573748741093,
+     "largeurAlentours": 0.012413357684500026,
+     "largeurAilleurs": 0.014285096601398066,
+     "largeurParNotionSpecialite": 0.17688240500710575,
+     "largeurParNotionAilleurs": 0.02833310931747087,
+     "pleinsSpecialite": 0.022575741708793968,
+     "densiteSpecialite": 0.008120654036893982,
+     "densiteAilleurs": 0.001439061666527037,
+     "baseSentiers": 1.30189794976601,
+     "baseRoutes": 0,
+     "ideesTerritoire": 0.0250573253750776,
+     "notionsParDemande": 0.029832392152922643,
+     "trajetsParDemande": 0.042124892315163164,
+     "tour": 1.8947806286936007e-14,
+     "besoins": 0,
+     "parArticulationErr": 0.0013374365564690878
+    },
+    "total": 5.695655277232348,
+    "taches": 3.9467816090625654,
+    "libre": 0.10330165677758833,
+    "construction": 0.04053185278228137,
+    "entretien": 1.6050401586099117,
+    "parArticulation": 0.7684107983366314,
+    "effortParArticulation": 0.5322103760909116,
+    "routes": 1110.0864442378543,
+    "largeur": 2394.760486657246,
+    "ideesReliees": 21.46537433001641,
+    "gardees": 40.233333333333334,
+    "creations": 719.3333333333334,
+    "parIdee": 0.10957201391040869,
+    "satures": 0.43611197190372886,
+    "pleins": 26.88929173983404,
+    "ebullition": 45.1227708371098,
+    "temperance": 1.0213709943292344,
+    "coutInterne": 0.4274762809553617,
+    "coutCroisee": 1.0754754092265137,
+    "trouvees": 282.30000000000007,
+    "projections": 37638.16666666667,
+    "calibrations": 339.4333333333333,
+    "calib": 1.216135677517745,
+    "chantiers": 398.73333333333335,
+    "fermetures": 1953.6666666666667,
+    "improvisations": 417.9333333333334,
+    "partSpecialite": 0.3264573219020074,
+    "partAlentours": 0.44248298499925404,
+    "partAilleurs": 0.23105969309873867,
+    "coutSpecialite": 0.40800260573244246,
+    "coutAlentours": 0.5180394006748975,
+    "coutAilleurs": 0.7228022429286896,
+    "largeurSpecialite": 0.1429100591846258,
+    "largeurAlentours": 0.415769479950304,
+    "largeurAilleurs": 0.44132046086507026,
+    "largeurParNotionSpecialite": 12.094016633303102,
+    "largeurParNotionAilleurs": 1.335738426901681,
+    "pleinsSpecialite": 0.41990740740740745,
+    "densiteSpecialite": 0.5678451178451178,
+    "densiteAilleurs": 0.05057239986592692,
+    "baseSentiers": 143.29999999999998,
+    "baseRoutes": 207,
+    "ideesTerritoire": 0.2559224654154702,
+    "notionsParDemande": 6.575462819497526,
+    "trajetsParDemande": 7.413605114255873,
+    "tour": 290.42553191489367,
+    "besoins": 273,
+    "parArticulationErr": 0.008707834649721524,
+    "ecartGeneraliste": {
+     "ecart": -19.632993252883804,
+     "err": 0.46544764672685535
+    },
+    "variantes": {},
+    "question": {
+     "avant": 0.9702118921323912,
+     "apres": 0.6903280700000061,
+     "apresErr": 0.008750255831956322,
+     "generaliste": 0.8049217667596318,
+     "ecart": {
+      "ecart": -13.57275465452297,
+      "err": 1.2485519951222155
+     }
+    },
+    "quelconque": {
+     "avant": 0.9800555948390646,
+     "apres": 2.4339997935081374,
+     "apresErr": 0.047508934641449306,
+     "generaliste": 0.8112378583955524,
+     "ecart": {
+      "ecart": 200.00280305476247,
+      "err": 5.847127109060808
+     }
+    }
+   }
+  ]
+ }
 }

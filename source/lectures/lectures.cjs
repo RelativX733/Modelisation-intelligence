@@ -55,6 +55,15 @@ const ca = (id) => { const x = R.carrefours.find((y) => y.id === id); if (!x) th
 const nv = (id) => R.niveaux.find((y) => y.id === id), gf = (id) => R.gardefou.find((y) => y.id === id);
 const ta = R.taille, ecrite = ta.filter((x) => !x.hasard), hasard = ta.filter((x) => x.hasard);
 const rg = (id, k) => R.regles.lignes.find((l) => l.id === id).cas[k];
+// qui pense : un généraliste (QG), les spécialistes un par un au degré de départ (QL), leur moyenne à ce degré (QM) et à chaque degré (QD)
+if (!R.profils) throw new Error("les profils n’ont pas été mesurés : node source/experiences.mjs --partie=profils");
+const Q = R.profils, QG = Q.generaliste, QD = Q.moyennes.slice().sort((a, b) => a.specialisation - b.specialisation), QM = QD.find((x) => x.depart);
+const QL = Q.lignes.map((l) => Object.assign({ un: l.un, nom: l.nom, specialite: l.specialite }, l.degres.find((d) => d.depart)));
+const ecE = (e) => ec(e.ecart, e.err), ecpE = (e) => ecp(e.ecart, e.err), valE = (e) => val(e.ecart, e.err), mesE = (e) => mesurable(e.ecart, e.err);
+const qv = (x, id) => { if (!x.variantes[id]) throw new Error("profils : variante absente, " + id); return x.variantes[id]; };
+const deuxFois = (k) => (k >= 2.75 ? "le triple" : k >= 1.8 ? "le double" : k >= 1.4 ? "moitié plus" : fr(100 * (k - 1), 0) + " % de plus");
+// comparer ce que rapporte un mécanisme au généraliste et aux spécialistes : « autant », ou les deux chiffres
+const memeOuPas = (id, seuil) => { const g = qv(QG, id), m = qv(QM, id); return Math.abs(g.ecart - m.ecart) <= Math.max(seuil, 2 * Math.hypot(g.err, m.err)) ? "pareil" : m.ecart > g.ecart ? "plus" : "moins"; };
 
 /* ---- quelques grandeurs composées ---- */
 const reg = ["sans-metaapprentissage", "sans-metacognition", "sans-dosage", "sans-curiosite", "sans-metaplasticite", "sans-ponderation"];
@@ -117,6 +126,10 @@ Dans le monde de départ : ${mille(P.notions)} notions en ${P.domaines} domaines
 - **Juger chaque route sur ce qu’elle rapporte reste la meilleure règle d’entretien.** Les quatre autres coûtent ${etendue(regles.map((id) => V(id).ecart), 0)} % de plus. Sous un plafond serré, la même largeur pour toutes coûte ${fr(rg("egal", 1).ecart, 0)} % de plus et l’élagage dur ${fr(rg("elagage", 1).ecart, 0)} %.
 - **Plus l’univers est vaste, plus l’activité libre compte.** S’en priver coûte ${libreSelonTaille}${hasard.length > 1 ? ", " + fr(hasard[hasard.length - 1].sansLibre, 0) + " % à " + mille(hasard[hasard.length - 1].notions) + " (carte tirée au hasard)" : ""}.
 - **Les ordres de grandeur ne tiennent pas au détail de la carte.** Avec une carte tirée au hasard, de même densité, une articulation coûte ${fr(has.parArticulation, 3)} au lieu de ${fr(dep.parArticulation, 3)} ; sur les mêmes ${P.toursBalayages} tours, la création vaut ${fr(has.sansCreation)} % au lieu de ${fr(dep.sansCreation)} %, l’activité libre ${fr(has.sansLibre)} % au lieu de ${fr(dep.sansLibre)} % (section 5.8).
+- **Un spécialiste dépense ${fr(-QM.ecartGeneraliste.ecart, 0)} % de moins qu’un généraliste, pour autant de pensées.** Mesuré sur ${entier(Q.lignes.length)} profils, dont un boulanger, un bûcheron et un physicien : ${etendue(QL.map((x) => -x.ecartGeneraliste.ecart), 0)} % selon le profil. Son réseau se resserre sur sa spécialité, et le reste s’étiole : ${fr(QM.baseSentiers, 0)} liens de base sur ${fr(QM.baseRoutes, 0)} ne sont plus que des sentiers, contre ${fr(QG.baseSentiers, 0)} (section 5.12).
+- **Une question de sa spécialité lui coûte ${fr(-QM.question.ecart.ecart, 0)} % de moins qu’au généraliste. Une question quelconque lui coûte ${deuxFois(QM.quelconque.apres / QM.quelconque.generaliste)}.** ${fr(QM.quelconque.apres, 2)} par articulation contre ${fr(QM.quelconque.generaliste, 2)}, et plus qu’avant toute expérience (${fr(QM.quelconque.avant, 2)}) : il a fermé ce qui ne lui servait pas. Se spécialiser, c’est aussi défaire le reste.
+- **Plus on se spécialise, plus l’écart se creuse.** De ${pct(QD[0].specialisation)} à ${pct(QD[QD.length - 1].specialisation)} de spécialisation, la dépense baisse de ${fr(-QD[0].ecartGeneraliste.ecart, 0)} à ${fr(-QD[QD.length - 1].ecartGeneraliste.ecart, 0)} %, et une question quelconque passe de ${fr(QD[0].quelconque.apres, 2)} à ${fr(QD[QD.length - 1].quelconque.apres, 2)} par articulation.
+- **L’activité libre et les chantiers comptent davantage pour un spécialiste.** Sans aucune activité libre, +${fr(qv(QM, "habitudes").ecart, 0)} % contre +${fr(qv(QG, "habitudes").ecart, 0)} % ; sans projection ni chantiers, +${fr(qv(QM, "sans-projection").ecart, 0)} % contre +${fr(qv(QG, "sans-projection").ecart, 0)} %. La création de notions rapporte autant aux deux, et la divagation coûte autant aux deux.
 
 `;
 
@@ -348,6 +361,58 @@ ${AUTO("REGLES")}
 
 Deux politiques sont donc à écarter : donner la même largeur à toutes les routes, et supprimer d’un coup les moins utilisées quand la place manque. Le tableau de la section 5.1 donne les mêmes règles sur ${P.mondes} mondes et ${P.tours} tours, sous le plafond de départ : ${regles.map((id) => "+" + fr(V(id).ecart, 0) + " %").join(", ")}.
 
+### 5.12 Qui pense : un généraliste ou un spécialiste
+
+Dans tout ce qui précède, celui qui pense est un généraliste : ses besoins naissent dans les ${P.domaines} domaines, autant dans l’un que dans l’autre. C’est le cas d’une intelligence à qui l’on demande de tout. Ici, le même monde est donné à ${entier(Q.lignes.length)} spécialistes. Les notions, la carte, le réseau de départ et le trafic sont les mêmes : un spécialiste pense autant, mais pas aux mêmes choses. Chez lui, ${pct(Q.specialisation)} des besoins tiennent à sa spécialité (section 2).
+
+${AUTO("PROFILS")}
+
+**Un spécialiste dépense ${fr(-QM.ecartGeneraliste.ecart, 0)} % de moins.** ${ecE(QM.ecartGeneraliste)} par articulation en moyenne, et ${etendue(QL.map((x) => -x.ecartGeneraliste.ecart), 0)} % de moins selon le profil : aucun ne fait exception. Il garde moins de routes (${mille(QM.routes)} contre ${mille(QG.routes)}) et surtout moins de largeur (${mille(QM.largeur)} contre ${mille(QG.largeur)}). L’entretien passe de ${fr(QG.entretien, 2)} à ${fr(QM.entretien, 2)} par pas, l’effort des pensées de ${fr(QG.taches, 2)} à ${fr(QM.taches, 2)}. Les mêmes routes servent à beaucoup de pensées : il en faut moins, et chacune vaut d’être plus large.
+
+**Son réseau se resserre sur sa spécialité.** ${pct(QM.largeurSpecialite)} de la largeur de ses routes s’y trouve, pour deux ou trois domaines sur ${P.domaines}. Une notion de sa spécialité porte ${fr(QM.largeurParNotionSpecialite, 0)} de largeur de routes ; une notion d’ailleurs, ${fr(QM.largeurParNotionAilleurs, 1)}. ${pct(QM.pleinsSpecialite)} des notions de sa spécialité ont atteint ce qu’un carrefour peut distribuer (${P.capDistribution}) : la limite de la règle R10 est celle qui borne un spécialiste.
+
+**Le reste s’étiole, sans se défaire tout à fait.** ${fr(QM.baseSentiers, 0)} liens de base sur ${fr(QM.baseRoutes, 0)} ne sont plus que des sentiers, contre ${fr(QG.baseSentiers, 0)} chez le généraliste. Ils restent ouverts : ce qui va de soi reste relié. Si on les laisse se fermer, la dépense ${mesE(qv(QM, "base-fermable")) ? "baisse de " + valE(qv(QM, "base-fermable")) : "ne change pas de façon mesurable (" + ecpE(qv(QM, "base-fermable")) + ")"}, ${memeOuPas("base-fermable", 0.3) === "pareil" ? "autant que chez le généraliste" : "contre " + fr(Math.abs(qv(QG, "base-fermable").ecart)) + " % chez le généraliste"} : cette prémisse ne coûte pas plus cher à un spécialiste.
+
+Où vont ses pensées, et ce qu’une articulation lui coûte selon l’endroit :
+
+${AUTO("PROFILS_ZONES")}
+
+**${fr(100 * QM.partSpecialite, 0)} % de ses pensées ne sortent pas de sa spécialité.** ${pct(QM.partAlentours)} vont jusqu’à ses alentours, ${pct(QM.partAilleurs)} vont ailleurs : parce que ${pct(1 - Q.specialisation)} de ses besoins naissent n’importe où, et parce qu’une pensée née dans les alentours s’étend souvent au-delà. Une articulation lui coûte ${fr(QM.coutSpecialite, 2)} dans sa spécialité, ${fr(QM.coutAlentours, 2)} dans ses alentours, ${fr(QM.coutAilleurs, 2)} ailleurs ; chez le généraliste, ${fr(QG.coutAilleurs, 2)} partout.
+
+**Dans sa spécialité, presque tout est relié directement.** ${pct(QM.densiteSpecialite)} des paires de notions d’un même domaine y ont une route, contre ${pct(QM.densiteAilleurs)} ailleurs. Chez le généraliste : ${pct(QG.densiteAilleurs)}. Ailleurs, le spécialiste a donc moins de routes que le généraliste : il les a fermées.
+
+Ce que coûterait une question, c’est-à-dire une pensée nouvelle, posée sans que le système apprenne :
+
+${AUTO("PROFILS_QUESTIONS")}
+
+**Une question de sa spécialité lui coûte ${fr(-QM.question.ecart.ecart, 0)} % de moins qu’au généraliste** (${ecpE(QM.question.ecart)}) : ${fr(QM.question.apres, 2)} par articulation contre ${fr(QM.question.generaliste, 2)}. Avant toute expérience, elle coûtait ${fr(QM.question.avant, 2)} à l’un comme à l’autre. Le généraliste a progressé aussi sur ces questions, moins.
+
+**Une question quelconque lui coûte ${deuxFois(QM.quelconque.apres / QM.quelconque.generaliste)}** (${ecpE(QM.quelconque.ecart)}) : ${fr(QM.quelconque.apres, 2)} contre ${fr(QM.quelconque.generaliste, 2)}. Et surtout plus qu’au départ (${fr(QM.quelconque.avant, 2)}). Le spécialiste n’a pas seulement moins appris hors de sa spécialité : il y a défait une part du réseau de départ, parce que ces routes lui coûtaient plus qu’elles ne lui servaient (règle R4). Les liaisons restent connues ; il faut les improviser. Le généraliste, lui, est passé de ${fr(QG.quelconque.avant, 2)} à ${fr(QG.quelconque.apres, 2)}.
+
+C’est le prix de la dépense plus basse : les ${fr(-QM.ecartGeneraliste.ecart, 0)} % économisés ne se voient que tant qu’on lui demande ce dont il a l’habitude.
+
+Ce que rapporte chaque mécanisme, selon qui pense :
+
+${AUTO("PROFILS_MECANISMES")}
+
+**L’activité libre compte davantage pour un spécialiste** : s’en priver tout à fait lui coûte ${valE(qv(QM, "habitudes"))}, contre ${valE(qv(QG, "habitudes"))} au généraliste. Pourtant le tâtonnement seul rapporte ${memeOuPas("sans-tatonnement", 2) === "pareil" ? "autant aux deux" : "différemment"} (${ecpE(qv(QM, "sans-tatonnement"))} et ${ecpE(qv(QG, "sans-tatonnement"))}). Les formes d’activité libre se remplacent donc mieux chez un spécialiste : quand le tâtonnement manque, les autres rattrapent une part de ce qu’il faisait. Je n’ai pas isolé laquelle.
+
+**La divagation coûte autant à l’un qu’à l’autre** (${ecpE(qv(QM, "sans-divagation"))} sans elle chez les spécialistes, ${ecpE(qv(QG, "sans-divagation"))} chez le généraliste), et l’exploration au hasard ne rapporte rien de mesurable ni à l’un ni à l’autre (${ecpE(qv(QM, "sans-exploration"))} et ${ecpE(qv(QG, "sans-exploration"))}). Les deux résultats qui contredisent le modèle (section 5.1) tiennent donc aussi pour un spécialiste.
+
+**Construire avant le trafic lui rapporte plus** : ${valE(qv(QM, "sans-projection"))} contre ${valE(qv(QG, "sans-projection"))}. Il fait à peu près autant de projections (${mille(QM.projections)} contre ${mille(QG.projections)} en ${Q.tours} tours) et ouvre ${QM.chantiers < QG.chantiers ? "un peu moins" : "autant"} de chantiers (${mille(QM.chantiers)} contre ${mille(QG.chantiers)}) ; chacun sert à plus de pensées. Les routes construites donnent ${fr(QM.calib, 2)} fois ce que leur projection en attendait, ${fr(QG.calib, 2)} fois chez le généraliste : d’un profil à l’autre, ce chiffre va ${etendue(QL.map((x) => x.calib), 2)}, et je n’en tire rien.
+
+**La création de notions rapporte autant** : ${valE(qv(QM, "sans-creation"))} contre ${valE(qv(QG, "sans-creation"))}. Le spécialiste garde autant d’idées reliées (${fr(QM.ideesReliees, 0)} contre ${fr(QG.ideesReliees, 0)}), et ${pct(QM.parIdee, 1)} de ses pensées passent par l’une d’elles (${pct(QG.parIdee, 1)}). Mais ${pct(QM.ideesTerritoire)} seulement de ses idées ne relient que des notions de sa spécialité ou de ses alentours : les autres naissent hors de son territoire, là où les détours sont longs. Dans sa spécialité, presque tout est déjà relié directement, et il n’y a rien à inventer.
+
+Selon le degré de spécialisation (moyenne des ${entier(Q.lignes.length)} profils) :
+
+${AUTO("PROFILS_DEGRES")}
+
+**Plus on se spécialise, moins on dépense, et plus le reste coûte.** ${QD.map((x) => "À " + pct(x.specialisation) + ", " + fr(-x.ecartGeneraliste.ecart, 0) + " % de dépense en moins, et une question quelconque à " + fr(x.quelconque.apres, 2)).join(". ")}. Chez le généraliste : ${fr(QG.quelconque.apres, 2)}.
+
+**Le gain dans la spécialité est acquis tôt.** Une question de la spécialité coûte ${QD.map((x) => fr(x.question.apres, 2) + " à " + pct(x.specialisation)).join(", ")}, contre ${fr(QM.question.generaliste, 2)} pour le généraliste.${QD[QD.length - 1].question.apres > QD[0].question.apres + 0.02 ? " Au plus haut degré, elle coûte de nouveau un peu plus : " + pct(QD[QD.length - 1].pleinsSpecialite) + " des notions de la spécialité y ont atteint leur limite, contre " + pct(QD[0].pleinsSpecialite) + " au plus bas, et les alentours des alentours se sont vidés. Explication probable, que je n’ai pas isolée." : ""}
+
+Ces lignes reposent sur ${Q.mondes} mondes et ${Q.tours} tours par profil et par degré. La liste des profils, la part des besoins qui tiennent à la spécialité et sa répartition entre la spécialité et ses alentours sont des choix de ma part. Et un spécialiste n’a ici pas plus de notions dans sa spécialité qu’un autre : la section 7 dit ce que cela change.
+
 `;
 function moyenne(a) { return a.reduce((x, y) => x + y, 0) / a.length; }
 
@@ -409,6 +474,21 @@ function moyenne(a) { return a.reduce((x, y) => x + y, 0) / a.length; }
   tenir(rg("elagage", 1).routes < 0.85 * rg("juste", 1).routes && rg("elagage", 1).taches > rg("juste", 1).taches, "sous un plafond serré, l’élagage supprime des routes utiles");
   tenir(A.every((x) => x.base.fermees === 0 && x.base.routes === x.base.nb), "aucun lien de base n’est fermé au réglage de départ");
   tenir(FE.base.fermees > 20, "si on le permet, le système ferme des liens de base");
+  // qui pense
+  tenir(mesE(QM.ecartGeneraliste) && QM.ecartGeneraliste.ecart < -3 && QL.every((x) => x.ecartGeneraliste.ecart < 0), "un spécialiste dépense moins qu’un généraliste, quel que soit le profil");
+  tenir(QM.routes < QG.routes && QM.largeur < QG.largeur && QM.entretien < QG.entretien && QM.taches < QG.taches, "un spécialiste garde moins de routes, moins de largeur, et ses pensées coûtent moins");
+  tenir(QM.largeurParNotionSpecialite > 2 * QM.largeurParNotionAilleurs && QM.densiteSpecialite > 2 * QM.densiteAilleurs && QM.densiteAilleurs < QG.densiteAilleurs, "le réseau d’un spécialiste se resserre sur sa spécialité, et se vide ailleurs");
+  tenir(QM.baseSentiers > QG.baseSentiers + 10, "chez un spécialiste, plus de liens de base ne sont que des sentiers");
+  tenir(QM.coutSpecialite < QM.coutAlentours && QM.coutAlentours < QM.coutAilleurs, "une articulation coûte moins dans la spécialité que dans ses alentours, et moins là qu’ailleurs");
+  tenir(mesE(QM.question.ecart) && QM.question.ecart.ecart < -5 && QM.question.generaliste < QM.question.avant, "une question de la spécialité coûte moins au spécialiste qu’au généraliste, qui a progressé aussi");
+  tenir(mesE(QM.quelconque.ecart) && QM.quelconque.apres > 1.3 * QM.quelconque.generaliste && QM.quelconque.apres > QM.quelconque.avant && QG.quelconque.apres < QG.quelconque.avant, "une question quelconque coûte plus au spécialiste qu’au généraliste, et plus qu’au départ");
+  tenir(QD.every((x, i) => !i || (x.ecartGeneraliste.ecart < QD[i - 1].ecartGeneraliste.ecart && x.quelconque.apres > QD[i - 1].quelconque.apres)), "plus on se spécialise, moins on dépense et plus une question quelconque coûte");
+  tenir(QD.every((x) => x.question.apres < QM.question.generaliste), "à tout degré, la question de la spécialité coûte moins qu’au généraliste");
+  tenir(qv(QM, "habitudes").ecart > qv(QG, "habitudes").ecart + 3 && memeOuPas("sans-tatonnement", 2) === "pareil", "l’activité libre compte davantage pour un spécialiste, le tâtonnement seul autant");
+  tenir(qv(QM, "sans-projection").ecart > qv(QG, "sans-projection").ecart + 2, "la projection rapporte plus à un spécialiste");
+  tenir(memeOuPas("sans-creation", 2) === "pareil" && Math.abs(QM.ideesReliees - QG.ideesReliees) < 8, "la création rapporte autant aux deux, pour autant d’idées");
+  tenir(!(qv(QM, "sans-divagation").ecart > 0.3) && !(qv(QG, "sans-divagation").ecart > 0.3) && Math.abs(qv(QM, "sans-divagation").ecart - qv(QG, "sans-divagation").ecart) < 1 && !mesE(qv(QM, "sans-exploration")) && !mesE(qv(QG, "sans-exploration")), "la divagation coûte autant aux deux, et l’exploration au hasard ne rapporte rien");
+  tenir(QM.ideesTerritoire < 0.5, "la plupart des idées d’un spécialiste naissent hors de son territoire");
   tenir(bas.every((x) => Math.abs(x.ecart) < 2), "forcer la jauge vers le calme change peu la dépense");
   tenir(ouNb("deuxPas") + ouNb("sansLien") > 0.6 * ouTotal && ouNb("deuxPas") >= ouNb("sansLien"), "les idées naissent surtout entre deux domaines sans lien direct, d’abord à deux pas");
   if (PB.length) { console.error("Les mesures ne confirment plus " + PB.length + " phrase(s) :\n - " + PB.join("\n - ")); if (!process.argv.includes("--quand-meme")) process.exit(1); }

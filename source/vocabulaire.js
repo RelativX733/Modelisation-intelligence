@@ -26,6 +26,9 @@
    `carte(n)` donne le monde des n premières familles tel que le moteur l'attend : les
    domaines, rangés dans l'ordre de leur place sur la sphère (deux domaines reliés sont
    placés près l'un de l'autre), et les liens, sous forme de numéros.
+
+   `profils` dit qui peut penser dans ce monde : un boulanger, un bûcheron, un physicien.
+   Un profil nomme les domaines d'une spécialité ; le moteur y fait naître plus de besoins.
    ============================================================================ */
 const VOCABULAIRE = (() => {
   const F = (id, nom, domaines) => ({ id, nom, domaines: domaines.map((d) => ({ nom: d[0], notions: d[1].split(" ") })) });
@@ -277,7 +280,25 @@ const VOCABULAIRE = (() => {
     // pas ce que le système pense (le pain, la marée) avec la façon dont la page en parle (une route, un carrefour, une idée).
     reserves: ("pensée idée notion domaine famille route réseau carrefour pont voie chantier foyer trafic sentier trace autoroute largeur unité monde tour pas besoin jauge ébullition toile articulation liaison signe poids budget réserve plafond prix forfait effort charge limite rang " +
       "projection exploration curiosité consolidation entretien plasticité anticipation dosage dose pondération création divagation tâtonnement régulation représentation connexion assemblage routage témoin système maquette modèle mesure travée indice usage élagage érosion capacité traitement distribution " +
-      "agitation naissance trouvaille étonnement rapprochement pivot centre centrale règle relais partie part légende strate boucle fonction lien tempo vitesse essai marche marché dépense note hasard").split(" "),
+      "agitation naissance trouvaille étonnement rapprochement pivot centre centrale règle relais partie part légende strate boucle fonction lien tempo vitesse essai marche marché dépense note hasard " +
+      "profil spécialité spécialiste généraliste spécialisation alentours question").split(" "),
+
+    /* Qui pense ? Un généraliste, à qui l'on demande de tout, ou un spécialiste. Une spécialité, ce sont deux ou trois
+       domaines où ses pensées reviennent bien plus qu'ailleurs. Le reste vient de la carte : les domaines qu'un lien réunit
+       à ceux de la spécialité forment ses alentours. Un profil n'est proposé que dans un monde qui contient tous ses domaines.
+       Ces listes sont écrites à la main, comme la carte. */
+    profils: [
+      { id: "boulanger", nom: "Boulanger", un: "un boulanger", specialite: ["Boulangerie", "Pâtisserie"] },
+      { id: "bucheron", nom: "Bûcheron", un: "un bûcheron", specialite: ["Forêt", "Menuiserie"] },
+      { id: "physicien", nom: "Physicien", un: "un physicien", specialite: ["Physique", "Matière", "Algèbre"] },
+      { id: "agriculteur", nom: "Agriculteur", un: "un agriculteur", specialite: ["Agriculture", "Élevage"] },
+      { id: "marin", nom: "Marin", un: "un marin", specialite: ["Navigation", "Océan"] },
+      { id: "medecin", nom: "Médecin", un: "un médecin", specialite: ["Médecine", "Anatomie", "Pharmacie"] },
+      { id: "programmeur", nom: "Programmeur", un: "un programmeur", specialite: ["Programmation", "Internet"] },
+      { id: "commercant", nom: "Commerçant", un: "un commerçant", specialite: ["Commerce", "Finance"] },
+      { id: "historien", nom: "Historien", un: "un historien", specialite: ["Antiquité", "Moyen Âge", "Écriture"] },
+      { id: "musicien", nom: "Musicien", un: "un musicien", specialite: ["Musique", "Danse"] },
+    ],
   };
 
   /* Lire un lien « Domaine:notion ~ Domaine:notion ». */
@@ -342,7 +363,9 @@ const VOCABULAIRE = (() => {
     garde.forEach((p, x) => { occupant[p] = x; });
     const carte = { D, parDomaine: V.parDomaine, familles: nb,
       domaines: occupant.map((x) => doms[x]),
-      relations: liens.map((l) => [garde[l.a], garde[l.b], l.ra, l.rb, l.base]) };
+      relations: liens.map((l) => [garde[l.a], garde[l.b], l.ra, l.rb, l.base]),
+      // les profils dont tous les domaines sont dans ce monde ; `specialite` : les numéros de ces domaines, tels que le moteur les attend
+      profils: (V.profils || []).filter((p) => p.specialite.every((d) => parNom.has(d))).map((p) => ({ id: p.id, nom: p.nom, un: p.un, specialite: p.specialite.map((d) => garde[parNom.get(d)]) })) };
     cartes.set(nb, carte);
     return carte;
   };

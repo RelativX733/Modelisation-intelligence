@@ -1,7 +1,7 @@
 // Expériences sur la maquette (monde vaste, bâti sur la carte des liens entre domaines) : on retire un mécanisme à la fois, on change le monde, et on mesure.
 //   node source/experiences.mjs             → toutes les expériences (cinquante minutes environ, sur plusieurs processus)
 //   node source/experiences.mjs --rapide    → mondes plus petits et moins nombreux, pour un essai ; écrit resultats-rapide.json
-//   node source/experiences.mjs --partie=variantes|pensees|ebullition|mondes|architecture|carrefours|prix|forfait|plafond|regles|taille   → une seule partie (les autres sont reprises du dernier calcul)
+//   node source/experiences.mjs --partie=variantes|pensees|ebullition|mondes|architecture|carrefours|prix|forfait|plafond|regles|taille|profils   → une seule partie (les autres sont reprises du dernier calcul)
 //   node source/experiences.mjs --remplir   → réécrit seulement les tableaux de MAQUETTE.md
 // Écrit source/resultats.json et remplit les blocs AUTO de MAQUETTE.md.
 // L'étude du premier monde (24 notions) est dans archives/petit-monde ; celle du monde où une demande était une file de quatre notions, dans archives/monde-vaste-v5 ;
@@ -20,7 +20,7 @@ const mondeDe = (m) => { const x = Object.assign({}, m); if (x.familles) x.carte
 
 /* ---- un ouvrier : il reçoit un essai, le fait tourner, renvoie son bilan ---- */
 if (process.argv.includes("--ouvrier")) {
-  process.on("message", (j) => { process.send({ id: j.id, b: MQ.experience(j.graine, j.o, mondeDe(j.m), j.tours, j.g || null) }); });
+  process.on("message", (j) => { process.send({ id: j.id, b: MQ.experience(j.graine, j.o, mondeDe(j.m), j.tours, j.g || null, j.q || null) }); });
 } else principal();
 
 async function principal() {
@@ -67,8 +67,8 @@ function demarrer() {
     ouvriers.push(c);
   }
 }
-function servir() { for (const c of ouvriers) { if (!attente.length) return; if (c.libre) { const j = attente.shift(); c.libre = false; enCours.set(j.id, j); c.send({ id: j.id, graine: j.graine, o: j.o, m: j.m, g: j.g, tours: j.tours }); } } }
-function essai(graine, o, m, tours, g) { if (!ouvriers) demarrer(); return new Promise((fini) => { attente.push({ id: prochain++, graine, o, m, g, tours, fini }); servir(); }); }
+function servir() { for (const c of ouvriers) { if (!attente.length) return; if (c.libre) { const j = attente.shift(); c.libre = false; enCours.set(j.id, j); c.send({ id: j.id, graine: j.graine, o: j.o, m: j.m, g: j.g, tours: j.tours, q: j.q }); } } }
+function essai(graine, o, m, tours, g, q) { if (!ouvriers) demarrer(); return new Promise((fini) => { attente.push({ id: prochain++, graine, o, m, g, tours, q: q || null, fini }); servir(); }); }   // q : des questions à poser avant et après (voir MQ.experience)
 function arreter() { if (ouvriers) for (const c of ouvriers) c.kill(); ouvriers = null; }
 
 /* Toutes les configurations vivent la même histoire pour une graine donnée : la comparaison est appariée.
@@ -213,6 +213,57 @@ const PARTIES = {
         sansCreation: r[1].ecart, sansCreationErr: r[1].ecartErr, sansLibre: r[2].ecart, sansLibreErr: r[2].ecartErr, sansCarrefours: r[3].ecart, sansCarrefoursErr: r[3].ecartErr };
     }));
   },
+  // 11. Qui pense : un généraliste, à qui l'on demande de tout, ou un spécialiste. Le monde, ses notions et le trafic sont les mêmes ;
+  //     seuls changent les domaines où naissent les besoins. (a) Chaque profil au degré de départ, avec ce que rapporte chaque
+  //     mécanisme. (b) Trois degrés de spécialisation. (c) Des questions, posées sans que le système apprenne : celles de la
+  //     spécialité et des questions quelconques, avant le premier tour et après le dernier ; le généraliste répond aux mêmes.
+  async profils(R) {
+    const D0 = MQ.DEFAUTS.monde, S0 = D0.specialisation, degres = rapide ? [S0] : [0.4, S0, 0.9], NQ = rapide ? 100 : 300, liste = CARTE.profils;
+    const VAR = [V("complet"), V("sans-creation"), V("sans-tatonnement"), V("sans-divagation"), V("sans-exploration"), { id: "habitudes", o: LIBRE0 }, V("sans-projection"), V("base-fermable")];
+    const CLES = ["total", "taches", "libre", "construction", "entretien", "parArticulation", "effortParArticulation", "routes", "largeur", "ideesReliees", "gardees", "creations", "parIdee", "satures", "pleins", "ebullition", "temperance",
+      "coutInterne", "coutCroisee", "trouvees", "projections", "calibrations", "calib", "chantiers", "fermetures", "improvisations",
+      "partSpecialite", "partAlentours", "partAilleurs", "coutSpecialite", "coutAlentours", "coutAilleurs", "largeurSpecialite", "largeurAlentours", "largeurAilleurs", "largeurParNotionSpecialite", "largeurParNotionAilleurs",
+      "pleinsSpecialite", "densiteSpecialite", "densiteAilleurs", "baseSentiers", "baseRoutes", "ideesTerritoire", "notionsParDemande", "trajetsParDemande", "tour", "besoins"];
+    const sondes = (l) => ({ nb: NQ, graine: 77, listes: [{ id: "quelconque", profil: null }].concat(l.map((p) => ({ id: p.id, profil: { specialite: p.specialite } }))) });
+    // un cas : un monde, PETIT graines, quelques variantes ; les questions ne sont posées qu'au modèle complet (la première variante)
+    const cas = (m, variantes, q) => Promise.all(variantes.map((v, i) => Promise.all(Array.from({ length: PETIT }, (_, g) => essai(g + 1, v.o || {}, Object.assign({}, GRAND, m), COURT, null, i === 0 ? q : null)))));
+    const resume = (brut, variantes) => {
+      const x = {}, c = brut[0];
+      for (const k of CLES) x[k] = moyenne(c.map((b) => b[k]).filter(Number.isFinite));
+      x.parArticulationErr = erreurType(c.map((b) => b.parArticulation));
+      x.parGraine = c.map((b) => b.parArticulation);                  // pour comparer au généraliste, monde par monde
+      x.variantes = {};
+      variantes.forEach((v, i) => { if (i) { const e = ecartDe(brut[i].map((b) => b.total), c.map((b) => b.total)); x.variantes[v.id] = { ecart: e.ecart, err: e.err }; } });
+      x.questions = {}; x.questionsAvant = {};
+      for (const id of Object.keys(c[0].questions || {})) { x.questions[id] = c.map((b) => b.questions[id]); x.questionsAvant[id] = moyenne(c.map((b) => b.questionsAvant[id])); }
+      return x;
+    };
+    const [G, parProfil] = await Promise.all([cas({}, VAR, sondes(liste)), Promise.all(liste.map((p) => Promise.all(degres.map((d) => cas({ profil: { specialite: p.specialite }, specialisation: d }, d === S0 ? VAR : [VAR[0]], sondes([p]))))))]);
+    const g = resume(G, VAR);
+    // un écart apparié, monde par monde : (a − b) / b, en pour cent
+    const apparie = (a, b) => { const e = ecartDe(a, b); return { ecart: e.ecart, err: e.err }; };
+    const question = (x, id, idG) => ({ avant: x.questionsAvant[id], apres: moyenne(x.questions[id]), generaliste: moyenne(g.questions[idG]), ecart: apparie(x.questions[id], g.questions[idG]) });
+    // les alentours d'une spécialité : les domaines qu'un lien de la carte lui réunit
+    const alentours = (sp) => { const l = new Set(); for (const q of CARTE.relations) { if (sp.includes(q[0]) && !sp.includes(q[1])) l.add(q[1]); if (sp.includes(q[1]) && !sp.includes(q[0])) l.add(q[0]); } return l.size; };
+    const propre = (x) => { const y = Object.assign({}, x); delete y.parGraine; delete y.questions; delete y.questionsAvant; return y; };
+    const lignes = liste.map((p, i) => ({ id: p.id, nom: p.nom, un: p.un, specialite: p.specialite.map((k) => CARTE.domaines[k].nom), alentours: alentours(p.specialite),
+      generaliste: { question: moyenne(g.questions[p.id]), questionAvant: g.questionsAvant[p.id] },   // le généraliste devant les questions de cette spécialité
+      degres: degres.map((d, k) => { const x = resume(parProfil[i][k], d === S0 ? VAR : [VAR[0]]); return Object.assign(propre(x), { specialisation: d, depart: d === S0, ecartGeneraliste: apparie(x.parGraine, g.parGraine), question: question(x, p.id, p.id), quelconque: question(x, "quelconque", "quelconque") }); }) }));
+    // la moyenne des profils, à chaque degré ; l'erreur type est prise d'un profil à l'autre
+    const NUM = CLES.concat(["parArticulationErr"]);
+    const moyennes = degres.map((d, k) => {
+      const L = lignes.map((l) => l.degres[k]), x = { specialisation: d, depart: d === S0, profils: L.length, se: {} };
+      for (const c of NUM) { const a = L.map((y) => y[c]).filter(Number.isFinite); x[c] = moyenne(a); x.se[c] = erreurType(a); }
+      const moyE = (f) => { const a = L.map(f).filter(Number.isFinite); return { ecart: moyenne(a), err: erreurType(a) }; };
+      x.ecartGeneraliste = moyE((y) => y.ecartGeneraliste.ecart);
+      x.variantes = {};
+      for (const v of VAR.slice(1)) if (L[0].variantes[v.id]) x.variantes[v.id] = moyE((y) => y.variantes[v.id].ecart);
+      for (const q of ["question", "quelconque"]) x[q] = { avant: moyenne(L.map((y) => y[q].avant)), apres: moyenne(L.map((y) => y[q].apres)), apresErr: erreurType(L.map((y) => y[q].apres)), generaliste: moyenne(L.map((y) => y[q].generaliste)), ecart: moyE((y) => y[q].ecart.ecart) };
+      return x;
+    });
+    R.profils = { specialisation: S0, partSpecialite: D0.partSpecialite, degres, nbQuestions: NQ, mondes: PETIT, tours: COURT,
+      generaliste: Object.assign(propre(g), { quelconque: { avant: g.questionsAvant.quelconque, apres: moyenne(g.questions.quelconque) } }), lignes, moyennes };
+  },
 };
 
 async function calculer(base) {
@@ -224,6 +275,7 @@ async function calculer(base) {
     capTraitement: D.systeme.capTraitement, capDistribution: D.systeme.capDistribution,
     focus: D.monde.focus, ampleur: D.monde.ampleur, ampleurMin: D.monde.ampleurMin, ampleurMax: D.monde.ampleurMax, tissage: D.monde.tissage, fil: D.monde.fil, centralite: D.monde.centralite, attrait: D.monde.attrait, trafic: D.monde.trafic, partTransversale: D.monde.partTransversale, domainesMax: D.monde.domainesMax,
     unitesParNotion: D.monde.unitesParNotion, unitesParDomaine: D.monde.unitesParDomaine,
+    specialisation: D.monde.specialisation, partSpecialite: D.monde.partSpecialite, profils: CARTE.profils.length,
     ponderation: D.systeme.ponderation, niveauEbullition: D.systeme.niveauEbullition, toleranceEbullition: D.systeme.toleranceEbullition, poidsEbullition: D.systeme.poidsEbullition, refEbullition: D.regles.refEbullition, tauEbullition: D.regles.tauEbullition };
   console.log(`Maquette : monde de ${R.protocole.notions} notions · ${TOURS} tours · ${GRAINES} mondes (${PETIT} pour les balayages) · ${NB} processus`);
   for (const [nom, fn] of Object.entries(PARTIES)) {
@@ -287,7 +339,30 @@ function tableaux(R) {
     .concat(R.regles.lignes.map((l, i) => `| ${gras(i === 0, l.nom)} | ` + l.cas.map((c) => `${f(c.total, 3)} | ${f(c.routes, 0)} | ${f(c.largeur / c.notions, 1)} | ${i === 0 ? "référence" : pc(c.ecart, c.ecartErr)}`).join(" | ") + " |")).join("\n");
   if (R.taille) T.TAILLE = tete(["Monde"], ["Notions", 1], ["Pas par tour", 1], ["Dépense par pas", 1], ["dont charge des carrefours", 1], ["Routes par notion", 1], ["Idées reliées", 1], ["Pensées passant par une idée", 1], ["Sans création", 1], ["Sans aucune activité libre", 1], ["Sans limite aux carrefours", 1])
     .concat(R.taille.map((x) => { const ici = !x.hasard && x.notions === P.notions; return `| ${gras(ici, x.hasard ? "Carte tirée au hasard" : "Carte écrite, " + x.familles + " familles")} | ${gras(ici, String(x.notions))} | ${f(x.tour, 0)} | ${f(x.total, 3)} | ${f(x.encombrement, 3)} | ${f(x.routes / x.notions, 2)} | ${f(x.ideesReliees, 0)} | ${pct(x.parIdee, 1)} | ${pc(x.sansCreation, x.sansCreationErr)} | ${pc(x.sansLibre, x.sansLibreErr)} | ${pc(x.sansCarrefours, x.sansCarrefoursErr)} |`; })).join("\n");
-  T.PROTOCOLE = `Tous les mondes ont ${P.notions} notions en ${P.domaines} domaines, sauf dans le tableau des tailles. Tableau des variantes : ${P.mondes} mondes, ${P.tours} tours par monde. Autres tableaux : ${P.mondesBalayages} mondes, ${P.toursBalayages} tours. Tous les tours sont comptés, y compris ceux du début, où le réseau se construit. Monde de départ : la carte écrite, soit ${P.liensBase} liens de base et ${P.rapprochements} rapprochements entre ${P.domaines} domaines ; tous les liens de base sont des routes dès le départ, et aucune ne se ferme ensuite (faute d’usage, elle rétrécit jusqu’à un sentier) ; dans chaque domaine les routes partent de la notion la plus centrale ; chaque notion est portée par ${P.unitesParNotion} unités à elle, et deux notions qu’un lien réunit portent en plus ${P.echange} unité l’une de l’autre ; une pensée réunit de ${f(P.ampleurMin, 0)} à ${f(P.ampleurMax, 0)} notions (${f(P.ampleur, 0)} en moyenne au réglage, un peu moins en pratique parce qu’un domaine n’en compte que 12), d’un à ${f(P.domainesMax, 0)} domaines, tenues par une toile d’articulations ; quand elle prend un domaine de plus, il est lié au précédent ${pct(P.portee)} du temps, à deux pas ${pct(P.lointain)} du temps, quelconque sinon, et ${pct(P.charniere)} du temps elle passe de l’un à l’autre par les deux notions du lien ; dans chaque domaine les notions ont un rang, et une pensée prend ses notions et tisse sa toile d’autant plus volontiers autour d’une notion qu’elle est centrale (poids 1 / rang) ; le monde demande ${f(P.trafic, 1)} articulations par notion et par tour ; le foyer prend ${pct(P.focus)} des demandes. Système de départ : pour chaque articulation, il a ${pct(P.divagation, 1)} de chances de partir en plus pour une marche libre et ${pct(P.exploration, 1)} d’essayer une liaison au hasard ; il tâtonne une fois sur deux quand une articulation qui revient fait un détour, et un rapprochement impossible donne naissance à une notion ${pct(P.creation)} du temps ; ces quatre parts sont ensuite réglées par le système lui-même, et la pondération tient sa jauge d’ébullition à ${f(P.niveauEbullition, 0)} ± ${f(P.toleranceEbullition, 0)}. Une unité de largeur coûte ${f(P.prix, 3)} d’effort par tour, chaque route un forfait de ${f(P.forfait, 3)}, et la largeur totale est plafonnée à ${f(P.plafond, 0)} par notion. Une notion traite ${f(P.capTraitement, 0)} passages par tour sans peine, et ne peut entretenir plus de ${f(P.capDistribution, 0)} de largeur de voies. Dans un même monde, toutes les variantes vivent exactement la même suite de pensées et d’indices. Les écarts sont des moyennes de différences appariées, suivies de leur erreur type. Dans chaque tableau, la ligne en gras est le réglage de départ.`;
+  if (R.profils) {
+    const Q = R.profils, G = Q.generaliste, dep = (l) => l.degres.find((d) => d.depart), M = Q.moyennes.find((d) => d.depart), qui = (l) => l.un.charAt(0).toUpperCase() + l.un.slice(1) + " (" + l.specialite.join(", ") + ")";
+    const moyNom = "Moyenne des " + Q.lignes.length + " spécialistes", pcE = (e) => pc(e.ecart, e.err);
+    T.PROFILS = tete(["Qui pense"], ["Dépense par pas", 1], ["Dépense par articulation", 1], ["Écart au généraliste", 1], ["Routes", 1], ["Largeur gardée", 1], ["dont dans la spécialité", 1], ["Notions de la spécialité à leur limite", 1], ["Liens de base réduits à un sentier", 1], ["Idées reliées", 1], ["Pensées passant par une idée", 1])
+      .concat([`| ${gras(true, "Un généraliste")} | ${f(G.total, 3)} | ${f(G.parArticulation, 3)} | référence | ${f(G.routes, 0)} | ${f(G.largeur, 0)} | — | — | ${f(G.baseSentiers, 0)} sur ${f(G.baseRoutes, 0)} | ${f(G.ideesReliees, 0)} | ${pct(G.parIdee, 1)} |`])
+      .concat(Q.lignes.map((l) => { const x = dep(l); return `| ${qui(l)} | ${f(x.total, 3)} | ${f(x.parArticulation, 3)} | ${pcE(x.ecartGeneraliste)} | ${f(x.routes, 0)} | ${f(x.largeur, 0)} | ${pct(x.largeurSpecialite)} | ${pct(x.pleinsSpecialite)} | ${f(x.baseSentiers, 0)} sur ${f(x.baseRoutes, 0)} | ${f(x.ideesReliees, 0)} | ${pct(x.parIdee, 1)} |`; }))
+      .concat([`| ${moyNom} | ${f(M.total, 3)} | ${f(M.parArticulation, 3)} | ${pcE(M.ecartGeneraliste)} | ${f(M.routes, 0)} | ${f(M.largeur, 0)} | ${pct(M.largeurSpecialite)} | ${pct(M.pleinsSpecialite)} | ${f(M.baseSentiers, 0)} sur ${f(M.baseRoutes, 0)} | ${f(M.ideesReliees, 0)} | ${pct(M.parIdee, 1)} |`]).join("\n");
+    T.PROFILS_ZONES = tete(["Qui pense"], ["Pensées qui restent dans la spécialité", 1], ["qui vont jusqu’aux alentours", 1], ["qui vont ailleurs", 1], ["Une articulation coûte : dans la spécialité", 1], ["dans les alentours", 1], ["ailleurs", 1], ["Paires de notions d’un même domaine reliées par une route : dans la spécialité", 1], ["ailleurs", 1])
+      .concat([`| ${gras(true, "Un généraliste")} | — | — | 100 % | — | — | ${f(G.coutAilleurs, 2)} | — | ${pct(G.densiteAilleurs)} |`])
+      .concat(Q.lignes.map((l) => { const x = dep(l); return `| ${qui(l)} | ${pct(x.partSpecialite)} | ${pct(x.partAlentours)} | ${pct(x.partAilleurs)} | ${f(x.coutSpecialite, 2)} | ${f(x.coutAlentours, 2)} | ${f(x.coutAilleurs, 2)} | ${pct(x.densiteSpecialite)} | ${pct(x.densiteAilleurs)} |`; }))
+      .concat([`| ${moyNom} | ${pct(M.partSpecialite)} | ${pct(M.partAlentours)} | ${pct(M.partAilleurs)} | ${f(M.coutSpecialite, 2)} | ${f(M.coutAlentours, 2)} | ${f(M.coutAilleurs, 2)} | ${pct(M.densiteSpecialite)} | ${pct(M.densiteAilleurs)} |`]).join("\n");
+    T.PROFILS_QUESTIONS = tete(["Qui répond"], ["Question de sa spécialité : au départ", 1], ["après " + Q.tours + " tours", 1], ["le généraliste, mêmes questions", 1], ["écart", 1], ["Question quelconque : au départ", 1], ["après " + Q.tours + " tours", 1], ["le généraliste", 1], ["écart", 1])
+      .concat(Q.lignes.map((l) => { const x = dep(l); return `| ${qui(l)} | ${f(x.question.avant, 2)} | ${f(x.question.apres, 2)} | ${f(x.question.generaliste, 2)} | ${pcE(x.question.ecart)} | ${f(x.quelconque.avant, 2)} | ${f(x.quelconque.apres, 2)} | ${f(x.quelconque.generaliste, 2)} | ${pcE(x.quelconque.ecart)} |`; }))
+      .concat([`| ${gras(true, moyNom)} | ${f(M.question.avant, 2)} | ${f(M.question.apres, 2)} | ${f(M.question.generaliste, 2)} | ${pcE(M.question.ecart)} | ${f(M.quelconque.avant, 2)} | ${f(M.quelconque.apres, 2)} | ${f(M.quelconque.generaliste, 2)} | ${pcE(M.quelconque.ecart)} |`]).join("\n");
+    const vr = (x, id) => (x.variantes && x.variantes[id] ? pcE(x.variantes[id]) : "—");
+    T.PROFILS_MECANISMES = tete(["Qui pense"], ["Sans création", 1], ["Sans tâtonnement", 1], ["Sans divagation", 1], ["Sans exploration au hasard", 1], ["Sans aucune activité libre", 1], ["Sans projection ni chantiers", 1], ["Si les liens de base peuvent se fermer", 1], ["Projections faites", 1], ["Chantiers ouverts", 1], ["Ce que donnent les routes construites, pour 1 attendu", 1], ["Jauge d’ébullition", 1])
+      .concat([`| ${gras(true, "Un généraliste")} | ${vr(G, "sans-creation")} | ${vr(G, "sans-tatonnement")} | ${vr(G, "sans-divagation")} | ${vr(G, "sans-exploration")} | ${vr(G, "habitudes")} | ${vr(G, "sans-projection")} | ${vr(G, "base-fermable")} | ${f(G.projections, 0)} | ${f(G.chantiers, 0)} | ${f(G.calib, 2)} | ${f(G.ebullition, 0)} |`])
+      .concat(Q.lignes.map((l) => { const x = dep(l); return `| ${qui(l)} | ${vr(x, "sans-creation")} | ${vr(x, "sans-tatonnement")} | ${vr(x, "sans-divagation")} | ${vr(x, "sans-exploration")} | ${vr(x, "habitudes")} | ${vr(x, "sans-projection")} | ${vr(x, "base-fermable")} | ${f(x.projections, 0)} | ${f(x.chantiers, 0)} | ${f(x.calib, 2)} | ${f(x.ebullition, 0)} |`; }))
+      .concat([`| ${moyNom} | ${vr(M, "sans-creation")} | ${vr(M, "sans-tatonnement")} | ${vr(M, "sans-divagation")} | ${vr(M, "sans-exploration")} | ${vr(M, "habitudes")} | ${vr(M, "sans-projection")} | ${vr(M, "base-fermable")} | ${f(M.projections, 0)} | ${f(M.chantiers, 0)} | ${f(M.calib, 2)} | ${f(M.ebullition, 0)} |`]).join("\n");
+    T.PROFILS_DEGRES = tete(["Degré de spécialisation"], ["Pensées qui restent dans la spécialité ou ses alentours", 1], ["Dépense par articulation", 1], ["Écart au généraliste", 1], ["Routes", 1], ["Largeur dans la spécialité", 1], ["Notions de la spécialité à leur limite", 1], ["Liens de base réduits à un sentier", 1], ["Idées reliées", 1], ["dont dans la spécialité ou ses alentours", 1], ["Question de la spécialité", 1], ["Question quelconque", 1])
+      .concat([`| Aucune : un généraliste | — | ${f(G.parArticulation, 3)} | référence | ${f(G.routes, 0)} | — | — | ${f(G.baseSentiers, 0)} | ${f(G.ideesReliees, 0)} | — | ${f(M.question.generaliste, 2)} | ${f(G.quelconque.apres, 2)} |`])
+      .concat(Q.moyennes.map((x) => `| ${gras(x.depart, pct(x.specialisation) + " des besoins tiennent à la spécialité")} | ${pct(x.partSpecialite + x.partAlentours)} | ${f(x.parArticulation, 3)} | ${pcE(x.ecartGeneraliste)} | ${f(x.routes, 0)} | ${pct(x.largeurSpecialite)} | ${pct(x.pleinsSpecialite)} | ${f(x.baseSentiers, 0)} | ${f(x.ideesReliees, 0)} | ${pct(x.ideesTerritoire)} | ${f(x.question.apres, 2)} | ${f(x.quelconque.apres, 2)} |`)).join("\n");
+  }
+  T.PROTOCOLE = `Tous les mondes ont ${P.notions} notions en ${P.domaines} domaines, sauf dans le tableau des tailles. Tableau des variantes : ${P.mondes} mondes, ${P.tours} tours par monde. Autres tableaux : ${P.mondesBalayages} mondes, ${P.toursBalayages} tours. Tous les tours sont comptés, y compris ceux du début, où le réseau se construit. Monde de départ : la carte écrite, soit ${P.liensBase} liens de base et ${P.rapprochements} rapprochements entre ${P.domaines} domaines ; tous les liens de base sont des routes dès le départ, et aucune ne se ferme ensuite (faute d’usage, elle rétrécit jusqu’à un sentier) ; dans chaque domaine les routes partent de la notion la plus centrale ; chaque notion est portée par ${P.unitesParNotion} unités à elle, et deux notions qu’un lien réunit portent en plus ${P.echange} unité l’une de l’autre ; une pensée réunit de ${f(P.ampleurMin, 0)} à ${f(P.ampleurMax, 0)} notions (${f(P.ampleur, 0)} en moyenne au réglage, un peu moins en pratique parce qu’un domaine n’en compte que 12), d’un à ${f(P.domainesMax, 0)} domaines, tenues par une toile d’articulations ; quand elle prend un domaine de plus, il est lié au précédent ${pct(P.portee)} du temps, à deux pas ${pct(P.lointain)} du temps, quelconque sinon, et ${pct(P.charniere)} du temps elle passe de l’un à l’autre par les deux notions du lien ; dans chaque domaine les notions ont un rang, et une pensée prend ses notions et tisse sa toile d’autant plus volontiers autour d’une notion qu’elle est centrale (poids 1 / rang) ; le monde demande ${f(P.trafic, 1)} articulations par notion et par tour ; le foyer prend ${pct(P.focus)} des demandes. Système de départ : pour chaque articulation, il a ${pct(P.divagation, 1)} de chances de partir en plus pour une marche libre et ${pct(P.exploration, 1)} d’essayer une liaison au hasard ; il tâtonne une fois sur deux quand une articulation qui revient fait un détour, et un rapprochement impossible donne naissance à une notion ${pct(P.creation)} du temps ; ces quatre parts sont ensuite réglées par le système lui-même, et la pondération tient sa jauge d’ébullition à ${f(P.niveauEbullition, 0)} ± ${f(P.toleranceEbullition, 0)}. Une unité de largeur coûte ${f(P.prix, 3)} d’effort par tour, chaque route un forfait de ${f(P.forfait, 3)}, et la largeur totale est plafonnée à ${f(P.plafond, 0)} par notion. Une notion traite ${f(P.capTraitement, 0)} passages par tour sans peine, et ne peut entretenir plus de ${f(P.capDistribution, 0)} de largeur de voies. Dans un même monde, toutes les variantes vivent exactement la même suite de pensées et d’indices. Les écarts sont des moyennes de différences appariées, suivies de leur erreur type. Dans chaque tableau, la ligne en gras est le réglage de départ.` + (R.profils ? ` Tableaux des profils : ${R.profils.lignes.length} spécialistes et un généraliste, ${R.profils.mondes} mondes et ${R.profils.tours} tours chacun, dans le même monde et au même trafic ; chez un spécialiste, ${pct(R.profils.specialisation)} des besoins tiennent à la spécialité (${pct(R.profils.partSpecialite)} naissent dans ses domaines mêmes, les autres dans ses alentours), et le reste naît n’importe où ; une question est une pensée nouvelle, posée sans que le système apprenne (${R.profils.nbQuestions} par jeu) ; l’écart à un généraliste est pris monde par monde.` : "");
   return T;
 }
 function afficher(R) { const T = tableaux(R); for (const k of Object.keys(T)) console.log("\n" + k + "\n" + T[k]); }

@@ -98,6 +98,10 @@
       annonce: 8,                  // des indices précèdent la naissance d'un besoin pendant N tours
       indices: 6,                  // nombre moyen d'indices par besoin annoncé
       fiabilite: 0.7,              // part des indices qui annoncent un vrai besoin à venir
+      // ---- qui pense : un généraliste, à qui l'on demande de tout, ou un spécialiste ----
+      profil: null,                // null : un généraliste, dont les besoins se répartissent entre tous les domaines. Sinon { specialite: [domaines] } : les deux ou trois domaines où ses pensées reviennent le plus ; les domaines qu'un lien de la carte leur réunit forment ses alentours
+      specialisation: 0.7,         // avec un profil : part des besoins qui tiennent à la spécialité ; les autres naissent n'importe où, comme chez un généraliste. À 0, il pense comme un généraliste, et le profil ne sert qu'à dire où l'on regarde
+      partSpecialite: 0.55,        // parmi les besoins qui tiennent à la spécialité, part de ceux qui naissent dans ses domaines mêmes ; les autres naissent dans ses alentours
     },
     systeme: {
       prixLargeur: 0.133,          // R4 : effort payé par tour pour une unité de largeur gardée
@@ -269,6 +273,10 @@
       for (const x of m.apparentes[k]) if (x.w > 1) for (const y of m.apparentes[x.d]) if (y.w > 1 && y.d !== k && !pres.has(y.d)) loin.add(y.d);
       m.deuxPas[k] = [...loin].sort((x, y) => x - y);
     }
+    // Qui pense ? Un généraliste : ses besoins naissent dans n'importe quel domaine. Un spécialiste : le plus souvent dans sa
+    // spécialité ou dans ses alentours. Les zones servent aussi aux relevés : ce que coûte une pensée, selon l'endroit.
+    const zp = profilDe(m, p.profil, p.specialisation, p.partSpecialite);
+    m.zone = zp.zone; m.profil = zp.profil;
     // Ce qui est construit au départ. « base » : tous les liens de base, parce qu'avoir les notions, c'est déjà avoir ces
     // liens. « arbre » : seulement de quoi tout relier, pour un monde peu relié. « tous » : les rapprochements aussi.
     const racineDe = Array.from({ length: D }, (_, k) => k);
@@ -319,11 +327,48 @@
     let saut = Math.max(1, Math.round(D * 0.618));
     const pgcd = (a, b) => (b ? pgcd(b, a % b) : a);
     while (pgcd(saut, D) !== 1) saut++;
-    for (let x = 0; x < m.internes; x++) naitre(m, (x * saut) % D, true, -r());
-    for (let x = 0; x < m.transversales; x++) naitre(m, (x * saut + (D >> 1)) % D, false, -r());
+    if (m.profil) {                                                    // un spécialiste : ses besoins naissent là où son profil les porte
+      for (let x = 0; x < m.internes; x++) { const k = domaineAuHasard(m); naitre(m, k, true, -r()); }
+      for (let x = 0; x < m.transversales; x++) { const k = domaineAuHasard(m); naitre(m, k, false, -r()); }
+    } else {
+      for (let x = 0; x < m.internes; x++) naitre(m, (x * saut) % D, true, -r());
+      for (let x = 0; x < m.transversales; x++) naitre(m, (x * saut + (D >> 1)) % D, false, -r());
+    }
     majDemande(m);
     return m;
   }
+  /* Les zones d'un profil, et la chance de chaque domaine de voir naître un besoin.
+     zone : 2 pour un domaine de la spécialité, 1 pour ses alentours (un lien de la carte le réunit à la spécialité), 0 ailleurs.
+     Un besoin tient à la spécialité avec la chance `specialisation` : il naît alors dans un de ses domaines (`partSpecialite`
+     des fois) ou dans ses alentours, où un domaine lié par un lien de base est pris deux fois plus qu'un domaine lié par un
+     rapprochement. Sinon il naît n'importe où. Sans profil, ou à spécialisation nulle, `profil` est vide : les tirages sont
+     ceux d'un généraliste. */
+  function profilDe(m, profil, specialisation, partSpecialite) {
+    const D = m.D, zone = new Uint8Array(D);
+    const sp = profil && Array.isArray(profil.specialite) ? [...new Set(profil.specialite)].filter((k) => Number.isInteger(k) && k >= 0 && k < D) : [];
+    if (!sp.length) return { zone, profil: null };
+    const autour = new Float64Array(D);
+    let totA = 0;
+    for (const k of sp) zone[k] = 2;
+    for (const k of sp) for (const x of m.apparentes[k]) if (zone[x.d] !== 2) { zone[x.d] = 1; autour[x.d] += x.w; totA += x.w; }
+    const s = Math.max(0, Math.min(1, specialisation == null ? 0 : specialisation)), c = totA > 0 ? Math.max(0, Math.min(1, partSpecialite == null ? 0.55 : partSpecialite)) : 1;
+    if (!(s > 0)) return { zone, profil: null };
+    const cumul = new Float64Array(D);
+    let tot = 0;
+    for (let k = 0; k < D; k++) { tot += (1 - s) / D + s * ((zone[k] === 2 ? c / sp.length : 0) + (totA > 0 ? ((1 - c) * autour[k]) / totA : 0)); cumul[k] = tot; }
+    return { zone, profil: { specialite: sp, specialisation: s, cumul } };
+  }
+  /* Un domaine pris au hasard : n'importe lequel pour un généraliste ; pour un spécialiste, selon son profil. */
+  function domaineAuHasard(m) {
+    const x = m.r();
+    if (!m.profil) return Math.floor(x * m.D);
+    const c = m.profil.cumul, cible = x * c[m.D - 1];
+    let lo = 0, hi = m.D - 1;
+    while (lo < hi) { const mid = (lo + hi) >> 1; if (c[mid] > cible) hi = mid; else lo = mid + 1; }
+    return lo;
+  }
+  /* La zone d'une pensée : la moins spécialisée de celles de ses domaines. Une pensée « de la spécialité » n'en sort pas. */
+  function zoneDe(m, domaines) { let z = 2; for (const k of domaines) if (m.zone[k] < z) z = m.zone[k]; return z; }
   /* Une carte tirée au hasard, pour un monde dont on n'a pas écrit la carte : elle sert de témoin (les résultats tiennent-ils
      à la carte écrite à la main ?) et permet des mondes plus grands. Les domaines sont posés aux mêmes places que dans
      creerMonde ; chacun est lié à ses plus proches voisins (et parfois à un domaine quelconque), d'abord par des liens de
@@ -457,7 +502,7 @@
           for (const q of l) { tir -= q.w; if (tir <= 0) { kb = q.d; break; } }
         } else if (x < m.p.portee + m.p.lointain) { const l = m.deuxPas[k]; if (l.length) kb = l[Math.floor(m.r() * l.length)]; }
       }
-      if (kb < 0) kb = Math.floor(m.r() * m.D);
+      if (kb < 0) kb = domaineAuHasard(m);
       if (!pris.includes(kb)) return kb;
     }
     return -1;
@@ -494,9 +539,33 @@
   }
   /* Une demande inédite : une pensée dont les notions viennent de domaines pris au hasard. Elle ne reviendra pas. */
   function demandeInedite(m) {
-    const nb = ampleurAuHasard(m, 99), domaines = domainesDe(m, Math.floor(m.r() * m.D), nb, false).domaines, notions = reunir(m, domaines, nb);
+    const nb = ampleurAuHasard(m, 99), domaines = domainesDe(m, domaineAuHasard(m), nb, false).domaines, notions = reunir(m, domaines, nb);
     const liens = tisser(m, notions);
-    return { notions, liens, dmax: degreMax(liens), nd: domaines.length, a: notions[0], b: notions[notions.length - 1], type: "inedite", id: 0, focal: false };
+    return { notions, liens, dmax: degreMax(liens), nd: domaines.length, a: notions[0], b: notions[notions.length - 1], type: "inedite", id: 0, focal: false, zone: zoneDe(m, domaines) };
+  }
+  /* Une pensée nouvelle, tirée comme le monde tire ses besoins habituels, mais qui n'en devient pas un : une question. */
+  function penseeNouvelle(m) {
+    const interne = m.D < 2 || m.r() >= m.p.partTransversale, k = domaineAuHasard(m);
+    let notions, domaines = [k], charnieres = [];
+    if (interne) notions = notionsDans(m, k, ampleurAuHasard(m, m.P));
+    else {
+      const nb = ampleurAuHasard(m, 99), d = domainesDe(m, k, nb, true);
+      domaines = d.domaines; charnieres = d.charnieres;
+      notions = reunir(m, domaines, nb, charnieres);
+    }
+    const liens = tisser(m, notions, charnieres);
+    return { notions, liens, domaines, zone: zoneDe(m, domaines) };
+  }
+  /* Des questions : `nb` pensées nouvelles, tirées d'une graine à part, pour ne rien changer à l'histoire du monde.
+     `profil` : rien pour des questions quelconques, celles qu'on poserait à un généraliste ; { specialite } pour des
+     questions de cette spécialité (toutes y naissent, ou dans ses alentours). Deux mondes bâtis sur la même carte et la
+     même graine ont les mêmes notions : on peut poser les mêmes questions à un généraliste et à un spécialiste. */
+  function questions(m, nb, graine, profil) {
+    const r0 = m.r, p0 = m.profil, z0 = m.zone, zp = profilDe(m, profil || null, 1, m.p.partSpecialite), l = [];
+    m.r = hasard((graine || 1) * 7919 + 13); m.profil = zp.profil; m.zone = zp.zone;
+    for (let x = 0; x < nb; x++) l.push(penseeNouvelle(m));
+    m.r = r0; m.profil = p0; m.zone = z0;
+    return l;
   }
   /* Faire naître un besoin dans le domaine k. `age` (négatif, en fraction de vie) : le besoin a déjà vécu.
      Sinon il est d'abord annoncé par des indices, puis il apparaît. */
@@ -511,7 +580,7 @@
     }
     const vie = (interne ? p.vieInterne : p.vie) * T * (0.5 + r()), poids = 0.5 + r();
     const liens = tisser(m, notions, charnieres);
-    const q = { id: m.prochainId++, notions, liens, charnieres, dmax: degreMax(liens), a: notions[0], b: notions[notions.length - 1], domaines, interne, domaine: k, poids, vie, naissance: 0, fin: 0, annonce: 0, relance: false };
+    const q = { id: m.prochainId++, notions, liens, charnieres, dmax: degreMax(liens), a: notions[0], b: notions[notions.length - 1], domaines, interne, domaine: k, zone: zoneDe(m, domaines), poids, vie, naissance: 0, fin: 0, annonce: 0, relance: false };
     if (age != null) { q.naissance = m.t + age * vie; q.annonce = q.naissance; }
     else { q.annonce = m.t; q.naissance = m.t + (interne ? 0 : p.annonce * T); m.naissances++; }
     q.fin = q.naissance + vie;
@@ -550,7 +619,7 @@
      deux systèmes peuvent vivre la même histoire. */
   function evenement(m) {
     const p = m.p, r = m.r, T = m.tour, ev = { t: m.t, tache: null, indice: null, foyer: m.foyer };
-    if (r() < 1 / Math.max(1, p.dureeFocus * T)) { m.foyer = Math.floor(r() * m.D); m.cumulT = -1; }
+    if (r() < 1 / Math.max(1, p.dureeFocus * T)) { m.foyer = domaineAuHasard(m); m.cumulT = -1; }       // le foyer d'un spécialiste se pose le plus souvent dans sa spécialité
     if (m.cumulT < 0 || m.t - m.cumulT >= Math.max(1, T / 16)) majDemande(m);
     ev.foyer = m.foyer;
     // les indices : chaque besoin à naître en émet quelques-uns, vrais ou faux
@@ -572,7 +641,7 @@
       if (!liste.length) ev.tache = demandeInedite(m);
       else {
         const q = tirerDans(liste, cumul, r() * cumul[cumul.length - 1]);
-        ev.tache = { notions: q.notions, liens: q.liens, dmax: q.dmax, nd: q.domaines.length, a: q.a, b: q.b, type: q.interne ? "interne" : m.t - q.naissance < DEFAUTS.regles.jeune * T ? "recente" : "transversale", id: q.id, focal };
+        ev.tache = { notions: q.notions, liens: q.liens, dmax: q.dmax, nd: q.domaines.length, a: q.a, b: q.b, type: q.interne ? "interne" : m.t - q.naissance < DEFAUTS.regles.jeune * T ? "recente" : "transversale", id: q.id, focal, zone: q.zone };
       }
     }
     m.t++;
@@ -597,6 +666,7 @@
       ebullition: 0, ebMax: 0, ebHors: 0, temper: 0,                                                 // R11 : la jauge (cumul par pas), son plus haut niveau après les premiers tours, les pas passés loin du niveau visé, la pondération appliquée (cumul)
       eb: { agitation: 0, naissances: 0, trouvailles: 0, chantiers: 0, etonnement: 0 }, ebBrut: { agitation: 0, naissances: 0, trouvailles: 0, chantiers: 0, etonnement: 0 },   // chaque signe : sa note de 0 à 1, et sa valeur brute (cumuls par pas)
       parType: { interne: [0, 0], transversale: [0, 0], inedite: [0, 0], recente: [0, 0] }, focal: [0, 0],
+      parZone: [[0, 0, 0], [0, 0, 0], [0, 0, 0]],  // qui pense : par zone (0 ailleurs, 1 alentours, 2 spécialité), l'effort des pensées, leurs articulations, leur nombre
       essais: { tatonnement: 0, exploration: 0, divagation: 0, indice: 0 }, trouvees: { tatonnement: 0, exploration: 0, divagation: 0, indice: 0 },
       chantiersPar: { tatonnement: 0, exploration: 0, divagation: 0, indice: 0, reserve: 0 },
       creations: { tatonnement: 0, exploration: 0, divagation: 0, indice: 0 }, gardees: { tatonnement: 0, exploration: 0, divagation: 0, indice: 0 },   // notions créées, et parmi elles celles qui ont reçu des voies
@@ -1472,6 +1542,7 @@
     const nbA = Math.max(1, A.length);
     st.effortTaches += sortie.effort; st.parType[t.type][0] += sortie.effort; st.parType[t.type][1]++;
     if (t.focal) { st.focal[0] += sortie.effort; st.focal[1]++; }
+    { const z = st.parZone[t.zone || 0]; z[0] += sortie.effort; z[1] += A.length; z[2]++; }
     st.trajets += A.length; st.notionsReunies += L.length; st.domainesReunis += t.nd || 1; st.voiesParcourues += sortie.liens.length; st.surprises += surprises; st.degresMax += t.dmax || 0;
     // Couche 3 — dosage : quand les articulations coûtent plus cher que d'habitude, les chemins connus ne suffisent pas, et la part libre augmente
     const eff = sortie.effort / nbA;
@@ -1564,8 +1635,47 @@
     }
     return { routes: nb ? routes / nb : 0, largeur: nb ? largeur / nb : 0, pleins: nb ? pleins / nb : 0, max };
   }
+  /* Où sont les routes, selon le profil de celui qui pense ? Par zone (0 ailleurs, 1 alentours, 2 spécialité) : les routes
+     (largeur 1 au moins) et leur largeur ; les notions, et celles qui ont atteint leur limite de distribution ; les paires de
+     notions d'un même domaine qu'une route réunit. Une route compte dans la zone la moins spécialisée de ses deux bouts ;
+     une route vers une idée, dans celle de la notion du monde qu'elle touche. `base` : les liens de base, et ceux qui ne
+     sont plus que des sentiers. */
+  function parZone(s) {
+    const m = s.monde, n = s.n, Z = [0, 1, 2].map(() => ({ routes: 0, largeur: 0, notions: 0, pleins: 0, internes: 0, domaines: 0 })), base = { nb: 0, sentiers: 0 };
+    for (const e of s.routes) {
+      const a = s.la[e], b = s.lb[e], w = s.w[e];
+      if (s.depart[e] === 2) { base.nb++; if (w <= 1.05) base.sentiers++; }
+      if (a >= n && b >= n) continue;
+      const za = a < n ? m.zone[m.dom[a]] : 9, zb = b < n ? m.zone[m.dom[b]] : 9, z = Z[Math.min(za, zb)];
+      z.largeur += w;
+      if (w >= 1) { z.routes++; if (a < n && b < n && m.dom[a] === m.dom[b]) z.internes++; }
+    }
+    for (let i = 0; i < n; i++) { const z = Z[m.zone[m.dom[i]]]; z.notions++; if (s.lw[i] > s.o.capDistribution - 0.5) z.pleins++; }
+    for (let k = 0; k < m.D; k++) Z[m.zone[k]].domaines++;
+    // les idées reliées : la zone la moins spécialisée des notions du monde qu'une route leur réunit
+    const idees = [0, 0, 0];
+    for (const z of s.crees) {
+      let zone = 9;
+      for (const e of s.adj[z]) if (s.w[e] >= 1) { const y = s.la[e] === z ? s.lb[e] : s.la[e]; if (y < n && m.zone[m.dom[y]] < zone) zone = m.zone[m.dom[y]]; }
+      if (zone <= 2) idees[zone]++;
+    }
+    return { zones: Z, base, idees };
+  }
+  /* Ce qu'une pensée coûterait au système, tel qu'il est : chacune de ses articulations par le chemin le moins coûteux.
+     Rien n'est appris, rien n'est usé : c'est une question posée, pas un pas de plus. */
+  function couter(s, pensee) {
+    let e = 0;
+    for (const l of pensee.liens) e += chemin(s, l[0], l[1], -1, false).cout;
+    return e;
+  }
+  function interroger(s, liste) {
+    let e = 0, a = 0;
+    for (const q of liste) { e += couter(s, q); a += q.liens.length; }
+    return { effort: e, articulations: a, parArticulation: a ? e / a : NaN, parQuestion: liste.length ? e / liste.length : NaN };
+  }
   function bilan(s) {
     const st = s.stats, e = Math.max(1, st.etapes), moy = (x) => (x[1] ? x[0] / x[1] : NaN), tv = travees(s);
+    const pz = parZone(s), largeurZ = Math.max(1e-9, pz.zones[0].largeur + pz.zones[1].largeur + pz.zones[2].largeur), paires = (s.monde.P * (s.monde.P - 1)) / 2;
     const r1 = parRang(s, 1, 1), r23 = parRang(s, 2, 3), r4 = parRang(s, 4, 999), nbBouts = Math.max(1, 2 * st.trajets);
     const libre = (st.effortTatonnement + st.effortExploration + st.effortDivagation) / e, construction = (st.effortChantier + st.effortEvaluation) / e;
     const entretien = (st.effortLargeur + st.effortForfait) / e, taches = st.effortTaches / e, total = taches + libre + construction + entretien;
@@ -1610,6 +1720,18 @@
       calib: s.calib, calibrations: st.calibrations, renoncements: st.renoncements,
       // les carrefours : effort dû à leur charge, par pas ; nombre moyen de notions chargées au-delà de leur capacité
       encombrement: st.effortCarrefours / e, satures: st.satures / e, pleins: st.pleins / e,
+      // qui pense : selon la zone de la pensée (spécialité, alentours, ailleurs), sa part des pensées et ce que coûte une de ses articulations ;
+      // puis, à la fin, où sont les routes : part de la largeur dans chaque zone, largeur par notion, notions qui ont atteint leur limite,
+      // part des paires de notions d'un même domaine qu'une route réunit ; et les liens de base qui ne sont plus que des sentiers
+      partSpecialite: st.parZone[2][2] / e, partAlentours: st.parZone[1][2] / e, partAilleurs: st.parZone[0][2] / e,
+      coutSpecialite: moy(st.parZone[2]), coutAlentours: moy(st.parZone[1]), coutAilleurs: moy(st.parZone[0]),
+      largeurSpecialite: pz.zones[2].largeur / largeurZ, largeurAlentours: pz.zones[1].largeur / largeurZ, largeurAilleurs: pz.zones[0].largeur / largeurZ,
+      largeurParNotionSpecialite: pz.zones[2].notions ? pz.zones[2].largeur / pz.zones[2].notions : NaN, largeurParNotionAilleurs: pz.zones[0].notions ? pz.zones[0].largeur / pz.zones[0].notions : NaN,
+      pleinsSpecialite: pz.zones[2].notions ? pz.zones[2].pleins / pz.zones[2].notions : NaN,
+      densiteSpecialite: pz.zones[2].domaines ? pz.zones[2].internes / (pz.zones[2].domaines * paires) : NaN, densiteAilleurs: pz.zones[0].domaines ? pz.zones[0].internes / (pz.zones[0].domaines * paires) : NaN,
+      baseSentiers: pz.base.sentiers, baseRoutes: pz.base.nb,
+      // les idées reliées, à la fin : la part de celles qui ne relient que des notions de la spécialité ou de ses alentours
+      ideesTerritoire: pz.idees[0] + pz.idees[1] + pz.idees[2] ? (pz.idees[1] + pz.idees[2]) / (pz.idees[0] + pz.idees[1] + pz.idees[2]) : NaN,
     };
   }
   function classes(s) {
@@ -1655,14 +1777,21 @@
   ];
 
   /* Une expérience complète : une graine, une variante, une durée en tours. */
-  function experience(graine, optionsSysteme, optionsMonde, tours, regles) {
+  function experience(graine, optionsSysteme, optionsMonde, tours, regles, sondes) {
     const m = creerMonde(graine, optionsMonde), s = creerSysteme(m, optionsSysteme, regles, graine), duree = Math.round(tours * m.tour);
+    // Des questions, posées avant et après : `sondes` = { nb, graine, listes: [{ id, profil }] }. Chaque liste est un jeu de pensées
+    // nouvelles (quelconques, ou d'une spécialité) ; on relève ce que coûte une de leurs articulations, sans que le système apprenne.
+    const jeux = sondes && sondes.listes ? sondes.listes.map((q) => ({ id: q.id, liste: questions(m, sondes.nb || 300, sondes.graine || graine, q.profil || null) })) : [];
+    const avant = {};
+    for (const j of jeux) avant[j.id] = interroger(s, j.liste).parArticulation;
     for (let t = 0; t < duree; t++) pas(s, evenement(m));
     const b = bilan(s);
     b.tour = m.tour; b.notions = m.n; b.naissances = m.naissances; b.besoins = m.habituelles;
+    if (jeux.length) { b.questions = {}; b.questionsAvant = avant; for (const j of jeux) b.questions[j.id] = interroger(s, j.liste).parArticulation; }
     return b;
   }
 
   return { DEFAUTS, VARIANTES, SIGNES, creerMonde, carteAuHasard, evenement, possible, poidsDe, creerSysteme, pas, bilan, classes, nouvellesStats, experience, vitesse, hasard, chemin, examiner, rapporte, connue, usage, protection, trafic, prixPas, forfaitPas,
-    ceder, limite, plafondDe, utilite, posDe, domDe, aDesVoies, unitesDe, communes, solidite, curiosite, travees, parRang, ampleurMoyenne, articulationsDe, tisser, degreMax, chargeDe: (s, i) => (s.ch[i] * s.T) / s.tauH, sollicitationsDe: (s, i) => (s.so[i] * s.T) / s.tauH };
+    ceder, limite, plafondDe, utilite, posDe, domDe, aDesVoies, unitesDe, communes, solidite, curiosite, travees, parRang, ampleurMoyenne, articulationsDe, tisser, degreMax, chargeDe: (s, i) => (s.ch[i] * s.T) / s.tauH, sollicitationsDe: (s, i) => (s.so[i] * s.T) / s.tauH,
+    profilDe, zoneDe, parZone, penseeNouvelle, questions, couter, interroger };
 });
