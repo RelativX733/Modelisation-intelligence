@@ -1,0 +1,288 @@
+// Expériences sur la maquette (monde vaste, pensées en toile) : on retire un mécanisme à la fois, on change le monde, et on mesure.
+//   node source/experiences.mjs             → toutes les expériences (cinquante minutes environ, sur plusieurs processus)
+//   node source/experiences.mjs --rapide    → mondes plus petits et moins nombreux, pour un essai ; écrit resultats-rapide.json
+//   node source/experiences.mjs --partie=variantes|pensees|ebullition|mondes|carrefours|prix|forfait|plafond|regles|taille   → une seule partie (les autres sont reprises du dernier calcul)
+//   node source/experiences.mjs --remplir   → réécrit seulement les tableaux de MAQUETTE.md
+// Écrit source/resultats.json et remplit les blocs AUTO de MAQUETTE.md.
+// L'étude du premier monde (24 notions) est dans archives/petit-monde ; celle du monde où une demande était une file de quatre notions, dans archives/monde-vaste-v5.
+import { createRequire } from "node:module";
+import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
+import { fork } from "node:child_process";
+import { cpus } from "node:os";
+
+const ici = dirname(fileURLToPath(import.meta.url)), moi = fileURLToPath(import.meta.url);
+const MQ = createRequire(import.meta.url)("./maquette.js");
+
+/* ---- un ouvrier : il reçoit un essai, le fait tourner, renvoie son bilan ---- */
+if (process.argv.includes("--ouvrier")) {
+  process.on("message", (j) => { process.send({ id: j.id, b: MQ.experience(j.graine, j.o, j.m, j.tours, j.g || null) }); });
+} else principal();
+
+async function principal() {
+const arg = (nom) => { const a = process.argv.find((x) => x.startsWith("--" + nom + "=")); return a ? a.split("=")[1] : null; };
+const rapide = process.argv.includes("--rapide"), remplir = process.argv.includes("--remplir"), partie = arg("partie");
+const GRAND = rapide ? { domaines: 20, parDomaine: 12 } : { domaines: MQ.DEFAUTS.monde.domaines, parDomaine: MQ.DEFAUTS.monde.parDomaine };
+const GRAINES = rapide ? 3 : 6, PETIT = rapide ? 2 : 3, TOURS = rapide ? 50 : 150, COURT = rapide ? 40 : 100;   // COURT : durée des balayages, en tours
+const fichier = join(ici, rapide ? "resultats-rapide.json" : "resultats.json");
+const MESURES = ["total", "taches", "libre", "construction", "entretien", "partLibre", "tatonnement", "exploration", "divagation", "creation", "chantier", "evaluation", "largeurPayee", "forfait",
+  "interne", "transversale", "inedite", "recente", "focal", "largeur", "routes", "visee", "notionsParDemande", "trajetsParDemande", "essais", "trouvees",
+  "essaisTatonnement", "essaisExploration", "essaisDivagation", "trouveesTatonnement", "trouveesExploration", "trouveesDivagation",
+  "chantiersTatonnement", "chantiersExploration", "chantiersDivagation", "chantiersIndice", "chantiersReserve",
+  "creations", "creationsTatonnement", "creationsExploration", "creationsDivagation", "gardees", "gardeesTatonnement", "gardeesExploration", "gardeesDivagation",
+  "idees", "ideesReliees", "parIdee", "effaces", "ponts", "articulations",
+  "marches", "oublis", "reexamens", "chantiers", "fermetures", "elaguees", "improvisations", "projections", "pChapeau", "tour", "notions", "naissances",
+  "dose", "multTatonnement", "multExploration", "multDivagation", "multCreation", "calib", "calibrations", "renoncements", "encombrement", "satures", "pleins",
+  // la complexité des pensées
+  "domainesParDemande", "passagesParDemande", "voiesParArticulation", "ideesParDemande", "effortParArticulation", "parArticulation", "surprises", "coutInterne", "coutCroisee", "partCroisees", "besoins",
+  "traveesNaissance", "traveesParIdee", "traveesMax", "ideesATrois",
+  // les notions centrales
+  "pivotParDemande", "partPivot", "boutsRang1", "boutsRang3", "partRang1", "routesRang1", "routesRang23", "routesAutres", "routesMaxRang1", "largeurRang1", "largeurAutres", "pleinsRang1",
+  // la jauge d'ébullition
+  "ebullition", "ebMax", "ebHors", "temperance", "ebAgitation", "ebNaissances", "ebTrouvailles", "ebChantiers", "ebEtonnement", "brutAgitation", "brutNaissances", "brutTrouvailles", "brutChantiers", "brutEtonnement"];
+const AVEC_ERREUR = ["parArticulation", "coutInterne", "coutCroisee", "ebullition", "traveesParIdee", "ideesATrois", "temperance", "parIdee", "gardees", "routesRang1", "routesAutres", "partRang1", "pivotParDemande"];   // mesures dont on garde aussi l'erreur type, d'un monde à l'autre
+
+const moyenne = (a) => (a.length ? a.reduce((s, x) => s + x, 0) / a.length : NaN);
+const erreurType = (a) => { if (a.length < 2) return NaN; const m = moyenne(a); return Math.sqrt(a.reduce((s, x) => s + (x - m) * (x - m), 0) / (a.length - 1) / a.length); };
+const f = (x, n = 2) => (Number.isFinite(x) ? x.toFixed(n).replace(".", ",") : "—");
+const signe = (x, n = 1) => (!Number.isFinite(x) ? "—" : (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x).toFixed(n).replace(".", ","));
+const pc = (x, err) => signe(x) + " % ± " + f(err, 1);
+const pct = (x, n = 0) => f(100 * x, n) + " %";
+const V = (id) => MQ.VARIANTES.find((v) => v.id === id);
+const ecartDe = (a, ref) => { const d = a.map((x, g) => (100 * (x - ref[g])) / ref[g]).filter(Number.isFinite); return { ecart: moyenne(d), err: erreurType(d), pire: d.filter((x) => x > 0).length }; };
+
+/* ---- les essais tournent en parallèle, sur plusieurs processus ---- */
+const NB = Math.max(1, Math.min(12, cpus().length - 2));
+let ouvriers = null, attente = [], enCours = new Map(), prochain = 0;
+function demarrer() {
+  ouvriers = [];
+  for (let w = 0; w < NB; w++) {
+    const c = fork(moi, ["--ouvrier"]);
+    c.libre = true;
+    c.on("message", (r) => { const j = enCours.get(r.id); enCours.delete(r.id); c.libre = true; j.fini(r.b); servir(); });
+    ouvriers.push(c);
+  }
+}
+function servir() { for (const c of ouvriers) { if (!attente.length) return; if (c.libre) { const j = attente.shift(); c.libre = false; enCours.set(j.id, j); c.send({ id: j.id, graine: j.graine, o: j.o, m: j.m, g: j.g, tours: j.tours }); } } }
+function essai(graine, o, m, tours, g) { if (!ouvriers) demarrer(); return new Promise((fini) => { attente.push({ id: prochain++, graine, o, m, g, tours, fini }); servir(); }); }
+function arreter() { if (ouvriers) for (const c of ouvriers) c.kill(); ouvriers = null; }
+
+/* Toutes les configurations vivent la même histoire pour une graine donnée : la comparaison est appariée.
+   La première de la liste sert de référence. Chaque configuration : { id, nom, o (système), m (monde), g (règles) }. */
+async function comparer(configs, monde, graines, tours) {
+  const brut = await Promise.all(configs.map((v) => Promise.all(Array.from({ length: graines }, (_, g) => essai(g + 1, v.o || {}, Object.assign({}, monde, v.m), tours, v.g || null)))));
+  const ref = brut[0];
+  return configs.map((v, i) => {
+    const r = { id: v.id, nom: v.nom || "", graines };
+    for (const k of MESURES) r[k] = moyenne(brut[i].map((b) => b[k]).filter(Number.isFinite));
+    const e = ecartDe(brut[i].map((b) => b.total), ref.map((b) => b.total));
+    r.ecart = e.ecart; r.ecartErr = e.err; r.pire = e.pire;
+    // la même comparaison sans compter l'activité libre : ce qu'elle rapporte, si l'on tient qu'elle existe de toute façon
+    const h = ecartDe(brut[i].map((b) => b.total - b.libre), ref.map((b) => b.total - b.libre));
+    r.ecartHors = h.ecart; r.ecartHorsErr = h.err;
+    r.se = {};
+    for (const k of AVEC_ERREUR) r.se[k] = erreurType(brut[i].map((b) => b[k]).filter(Number.isFinite));
+    return r;
+  });
+}
+const LIBRE0 = V("habitudes").o;
+/* Des mondes où les pensées sont plus ou moins complexes, et plus ou moins centrées sur quelques notions. Le trafic est le même
+   partout ; la part des besoins entre domaines est réglée pour que la part des articulations entre domaines reste voisine d'un
+   monde à l'autre. Trois lignes ne diffèrent que par la centralité : aucune notion centrale, le réglage de départ, des notions
+   très centrales. */
+const PENSEES = [
+  { id: "paires", nom: "Paires : deux notions, une articulation", m: { ampleurMin: 2, ampleur: 2, ampleurMax: 2, partTransversale: 0.075 } },
+  { id: "files", nom: "Files de quatre notions", m: { ampleurMin: 2, ampleur: 4, ampleurMax: 8, tissage: 0, fil: 1, domainesMax: 3, domaineDePlus: 0.25, partTransversale: 0.28 } },
+  { id: "arbres", nom: "Arbres de sept notions (sans articulation en plus)", m: { tissage: 0, partTransversale: 0.47 } },
+  { id: "egales", nom: "Toiles de sept notions, sans notion centrale (la version précédente)", m: { centralite: 0, fil: 0.5 } },
+  { id: "toiles", nom: "Toiles de sept notions, à notions centrales", depart: true, m: {} },
+  { id: "centrees", nom: "Toiles de sept notions, à notions très centrales", m: { centralite: 1.5 } },
+  { id: "serrees", nom: "Toiles serrées de sept notions", m: { tissage: 1, partTransversale: 0.26 } },
+  { id: "amples", nom: "Toiles amples (jusqu’à 24 notions)", m: { ampleur: 16, ampleurMax: 24, partTransversale: 0.42 } },
+];
+
+const PARTIES = {
+  // 1. Les variantes, dans le monde de départ
+  async variantes(R) { R.variantes = await comparer(MQ.VARIANTES, GRAND, GRAINES, TOURS); },
+  // 2. La complexité des pensées, à trafic égal : autant d'articulations par notion et par tour dans chaque monde, et à peu près la
+  //    même part d'articulations entre domaines (c'est pour cela que la part des besoins entre domaines change d'une ligne à l'autre).
+  //    Dans chaque monde, la référence est le modèle complet.
+  async pensees(R) {
+    const lignes = await Promise.all(PENSEES.map(async (c) => {
+      const r = await comparer([V("complet"), V("sans-creation"), { id: "rien", o: LIBRE0 }], Object.assign({}, GRAND, c.m), PETIT, COURT), x = r[0];
+      return { id: c.id, nom: c.nom, depart: !!c.depart, m: c.m, besoins: x.besoins, tour: x.tour, notions: x.notionsParDemande, articulations: x.trajetsParDemande, domaines: x.domainesParDemande, partCroisees: x.partCroisees,
+        total: x.total, parArticulation: x.parArticulation, parArticulationErr: x.se.parArticulation, coutInterne: x.coutInterne, coutInterneErr: x.se.coutInterne, coutCroisee: x.coutCroisee, coutCroiseeErr: x.se.coutCroisee,
+        passages: x.passagesParDemande, voies: x.voiesParArticulation, encombrement: x.encombrement / x.trajetsParDemande, routes: x.routes, parIdee: x.parIdee, ideesParPensee: x.ideesParDemande, gardees: x.gardees,
+        traveesParIdee: x.traveesParIdee, traveesParIdeeErr: x.se.traveesParIdee, traveesMax: x.traveesMax, ideesATrois: x.ideesATrois, ideesATroisErr: x.se.ideesATrois, parIdeeErr: x.se.parIdee, ebullition: x.ebullition,
+        pivot: x.pivotParDemande, partPivot: x.partPivot, partRang1: x.partRang1, partRang1Err: x.se.partRang1, boutsRang1: x.boutsRang1, boutsRang3: x.boutsRang3,
+        routesRang1: x.routesRang1, routesRang1Err: x.se.routesRang1, routesRang23: x.routesRang23, routesAutres: x.routesAutres, routesAutresErr: x.se.routesAutres, routesMaxRang1: x.routesMaxRang1, largeurRang1: x.largeurRang1, pleinsRang1: x.pleinsRang1,
+        sansCreation: r[1].ecart, sansCreationErr: r[1].ecartErr, sansLibre: r[2].ecart, sansLibreErr: r[2].ecartErr };
+    }));
+    R.pensees = lignes;
+  },
+  // 3. La jauge d'ébullition. (a) Le niveau visé : la pondération tient la jauge à un niveau, de calme à bouillonnant ; la référence est
+  //    le système sans pondération. (b) Le garde-fou : la part libre réglée dix fois trop haut ou trop bas, avec et sans pondération.
+  async ebullition(R) {
+    const S = MQ.DEFAUTS.systeme, niveaux = rapide ? [20, 50, 80] : [20, 35, 50, 65, 80];
+    const cfg = [{ id: "sans", nom: "Sans pondération", o: { ponderation: false } }, { id: "depart", nom: "Réglage de départ (" + S.niveauEbullition + " ± " + S.toleranceEbullition + ")", o: {} }]
+      .concat(niveaux.map((n) => ({ id: "n" + n, nom: "Niveau visé " + n + " (± 5)", niveau: n, o: { ponderation: true, niveauEbullition: n, toleranceEbullition: 5 } })));
+    const r = await comparer(cfg, GRAND, PETIT, COURT);
+    R.niveaux = r.map((x, i) => ({ id: cfg[i].id, nom: cfg[i].nom, niveau: cfg[i].niveau == null ? null : cfg[i].niveau, total: x.total, libre: x.libre, ebullition: x.ebullition, temperance: x.temperance, creations: x.creations, gardees: x.gardees, parIdee: x.parIdee, ecart: x.ecart, ecartErr: x.ecartErr }));
+    const trop = { exploration: S.exploration * 10, divagation: S.divagation * 10, tatonnement: 1, creation: 1 }, peu = { exploration: S.exploration / 10, divagation: S.divagation / 10, tatonnement: S.tatonnement / 10, creation: S.creation / 10 };
+    const cas = [["juste", "Part libre au réglage de départ", {}], ["trop", "Part libre réglée dix fois trop haut", trop], ["peu", "Part libre réglée dix fois trop bas", peu]];
+    R.gardefou = await Promise.all(cas.map(async ([id, nom, o]) => {
+      const q = await comparer([{ id: "sans", o: Object.assign({ ponderation: false }, o) }, { id: "avec", o: Object.assign({ ponderation: true }, o) }], GRAND, PETIT, COURT);
+      return { id, nom, sans: q[0].total, sansEb: q[0].ebullition, avec: q[1].total, avecEb: q[1].ebullition, temperance: q[1].temperance, ecart: q[1].ecart, ecartErr: q[1].ecartErr };
+    }));
+  },
+  // 4. Le monde : combien de ponts au départ, quelle part d'unités empruntées aux domaines proches. Dans chaque monde, la référence est le modèle complet.
+  async mondes(R) {
+    const ponts = [1, 2, 3], partages = rapide ? [0, 0.15] : [0, 0.15, 0.3], lignes = [];
+    await Promise.all(ponts.flatMap((v) => partages.map(async (d) => {
+      const r = await comparer([V("complet"), V("sans-creation"), { id: "rien", o: LIBRE0 }], Object.assign({}, GRAND, { voisins: v, partage: d }), PETIT, COURT);
+      lignes.push({ voisins: v, partage: d, total: r[0].total, taches: r[0].taches, routes: r[0].routes, creations: r[0].creations, gardees: r[0].gardees, ideesReliees: r[0].ideesReliees, parIdee: r[0].parIdee, encombrement: r[0].encombrement,
+        sansCreation: r[1].ecart, sansCreationErr: r[1].ecartErr, sansLibre: r[2].ecart, sansLibreErr: r[2].ecartErr });
+    })));
+    R.mondes = lignes.sort((a, b) => a.voisins - b.voisins || a.partage - b.partage);
+  },
+  // 5. Les limites des carrefours : ce qu'une notion peut traiter, ce qu'elle peut distribuer. Référence : le réglage de départ.
+  async carrefours(R) {
+    const T0 = MQ.DEFAUTS.systeme.capTraitement, D0 = MQ.DEFAUTS.systeme.capDistribution;
+    const cfg = [{ id: "ref", nom: "Réglage de départ", o: {} }, { id: "t/2", nom: "Traitement deux fois plus limité", o: { capTraitement: T0 / 2 } }, { id: "t*2", nom: "Traitement deux fois moins limité", o: { capTraitement: T0 * 2 } },
+      { id: "d-", nom: "Distribution plus limitée (" + Math.round(D0 * 0.67) + ")", o: { capDistribution: Math.round(D0 * 0.67) } }, { id: "d+", nom: "Distribution moins limitée (" + Math.round(D0 * 1.5) + ")", o: { capDistribution: Math.round(D0 * 1.5) } },
+      { id: "sans", nom: "Sans aucune limite", o: { carrefours: false } }, { id: "sans-creation", nom: "Réglage de départ, sans création", o: { creation: 0 } }, { id: "sans-sans", nom: "Sans aucune limite, sans création", o: { carrefours: false, creation: 0 } }];
+    const r = await comparer(cfg, GRAND, PETIT, COURT);
+    R.carrefours = r.map((x, i) => ({ id: cfg[i].id, nom: cfg[i].nom, total: x.total, taches: x.taches, encombrement: x.encombrement, satures: x.satures, pleins: x.pleins, routes: x.routes, parIdee: x.parIdee, gardees: x.gardees, ecart: x.ecart, ecartErr: x.ecartErr }));
+  },
+  // 6. Le prix de la largeur : ce que le système garde, et ce qu'il dépense
+  async prix(R) {
+    const P0 = MQ.DEFAUTS.systeme.prixLargeur, valeurs = [0, P0 / 2, P0, 2 * P0];
+    const r = await comparer(valeurs.map((p) => ({ id: "p" + p, o: { prixLargeur: p } })), GRAND, PETIT, COURT);
+    R.prix = r.map((x, i) => ({ prix: valeurs[i], depart: valeurs[i] === P0, total: x.total, taches: x.taches, entretien: x.entretien, largeur: x.largeur, routes: x.routes, notions: x.notions }));
+  },
+  // 7. Le forfait par route
+  async forfait(R) {
+    const F0 = MQ.DEFAUTS.systeme.forfait, valeurs = [0, F0, 3 * F0];
+    const r = await comparer(valeurs.map((p) => ({ id: "f" + p, o: { forfait: p } })), GRAND, PETIT, COURT);
+    R.forfait = r.map((x, i) => ({ forfait: valeurs[i], depart: valeurs[i] === F0, total: x.total, taches: x.taches, entretien: x.entretien, largeur: x.largeur, routes: x.routes, fermetures: x.fermetures, notions: x.notions }));
+  },
+  // 8. Le plafond : une limite de capacité, quels que soient les prix. Référence : le plafond de départ.
+  async plafond(R) {
+    const L0 = MQ.DEFAUTS.systeme.plafond, valeurs = [...new Set([L0, 4, 3])];
+    const avec = await comparer(valeurs.map((p) => ({ id: "l" + p, o: { plafond: p } })), GRAND, PETIT, COURT);
+    R.plafond = valeurs.map((p, i) => ({ plafond: p, depart: p === L0, total: avec[i].total, largeur: avec[i].largeur, routes: avec[i].routes, notions: avec[i].notions, ecart: avec[i].ecart, ecartErr: avec[i].ecartErr }));
+  },
+  // 9. Les cinq règles d'entretien, sous deux plafonds. À chaque plafond, la référence est la règle « au juste prix ».
+  async regles(R) {
+    const regles = [["juste", "Au juste prix"], ["proportionnel", "Érosion proportionnelle"], ["selectif", "Priorité à l’usage"], ["egal", "La même largeur pour toutes"], ["elagage", "Élagage dur"]], plafonds = [MQ.DEFAUTS.systeme.plafond, 3];
+    const r = await Promise.all(plafonds.map((p) => comparer(regles.map((x) => ({ id: x[0], nom: x[1], o: { entretien: x[0], plafond: p } })), GRAND, PETIT, COURT)));
+    R.regles = { plafonds, lignes: regles.map((x, i) => ({ id: x[0], nom: x[1], cas: plafonds.map((p, k) => ({ plafond: p, total: r[k][i].total, taches: r[k][i].taches, entretien: r[k][i].entretien, largeur: r[k][i].largeur, routes: r[k][i].routes, notions: r[k][i].notions, ecart: r[k][i].ecart, ecartErr: r[k][i].ecartErr })) })) };
+  },
+  // 10. La taille du monde
+  async taille(R) {
+    const tailles = rapide ? [[12, 8], [20, 12]] : [[20, 12], [40, 12], [80, 12], [160, 12]];
+    R.taille = await Promise.all(tailles.map(async ([D, P]) => {
+      const gr = D * P >= 1800 ? Math.max(2, PETIT - 1) : PETIT;
+      const r = await comparer([V("complet"), V("sans-creation"), { id: "rien", o: LIBRE0 }, V("sans-carrefours")], { domaines: D, parDomaine: P }, gr, COURT);
+      return { domaines: D, notions: D * P, graines: gr, tour: r[0].tour, total: r[0].total, taches: r[0].taches, entretien: r[0].entretien, encombrement: r[0].encombrement, routes: r[0].routes, largeur: r[0].largeur, parIdee: r[0].parIdee, ideesReliees: r[0].ideesReliees,
+        sansCreation: r[1].ecart, sansCreationErr: r[1].ecartErr, sansLibre: r[2].ecart, sansLibreErr: r[2].ecartErr, sansCarrefours: r[3].ecart, sansCarrefoursErr: r[3].ecartErr };
+    }));
+  },
+};
+
+async function calculer(base) {
+  const t0 = Date.now(), R = base || {}, D = MQ.DEFAUTS;
+  R.protocole = { mondes: GRAINES, mondesBalayages: PETIT, tours: TOURS, toursBalayages: COURT, notions: GRAND.domaines * GRAND.parDomaine, domaines: GRAND.domaines,
+    prix: D.systeme.prixLargeur, forfait: D.systeme.forfait, plafond: D.systeme.plafond, divagation: D.systeme.divagation, exploration: D.systeme.exploration, tatonnement: D.systeme.tatonnement, creation: D.systeme.creation,
+    capTraitement: D.systeme.capTraitement, capDistribution: D.systeme.capDistribution,
+    focus: D.monde.focus, voisins: D.monde.voisins, partage: D.monde.partage, ampleur: D.monde.ampleur, ampleurMin: D.monde.ampleurMin, ampleurMax: D.monde.ampleurMax, tissage: D.monde.tissage, fil: D.monde.fil, centralite: D.monde.centralite, attrait: D.monde.attrait, trafic: D.monde.trafic, partTransversale: D.monde.partTransversale, domainesMax: D.monde.domainesMax,
+    unitesParNotion: D.monde.unitesParNotion, unitesParDomaine: D.monde.unitesParDomaine,
+    ponderation: D.systeme.ponderation, niveauEbullition: D.systeme.niveauEbullition, toleranceEbullition: D.systeme.toleranceEbullition, poidsEbullition: D.systeme.poidsEbullition, refEbullition: D.regles.refEbullition, tauEbullition: D.regles.tauEbullition };
+  console.log(`Maquette : monde de ${R.protocole.notions} notions · ${TOURS} tours · ${GRAINES} mondes (${PETIT} pour les balayages) · ${NB} processus`);
+  for (const [nom, fn] of Object.entries(PARTIES)) {
+    if (partie && partie !== nom) continue;
+    await fn(R);
+    console.log(`  ${nom} (${((Date.now() - t0) / 1000).toFixed(0)} s)`);
+    writeFileSync(fichier, JSON.stringify(R, null, 1) + "\n");       // chaque partie est gardée dès qu'elle est finie : on peut reprendre avec --partie
+  }
+  arreter();
+  R.secondes = (R.secondes && partie ? R.secondes : 0) + Math.round((Date.now() - t0) / 1000);
+  return R;
+}
+
+/* ---- tableaux ---- */
+function tableaux(R) {
+  const T = {}, P = R.protocole, tete = (...c) => ["| " + c.map((x) => x[0]).join(" | ") + " |", "|" + c.map((x) => (x[1] ? "---:" : "---")).join("|") + "|"];
+  const gras = (oui, s) => (oui ? "**" + s + "**" : s);
+  if (R.variantes) {
+    const c0 = R.variantes[0];
+    T.VARIANTES = tete(["Variante"], ["Dépense par pas", 1], ["dont tâches", 1], ["dont activité libre", 1], ["dont chantiers", 1], ["dont entretien", 1], ["Routes", 1], ["Pensées passant par une idée", 1], ["Écart au modèle complet", 1], ["Le même, sans compter l’activité libre", 1], ["Mondes où elle fait moins bien", 1])
+      .concat(R.variantes.map((r, i) => `| ${gras(i === 0, r.nom)} | ${f(r.total, 3)} | ${f(r.taches, 3)} | ${f(r.libre, 3)} | ${f(r.construction, 3)} | ${f(r.entretien, 3)} | ${f(r.routes, 0)} | ${pct(r.parIdee, 1)} | ${i === 0 ? "référence" : pc(r.ecart, r.ecartErr)} | ${i === 0 ? "référence" : pc(r.ecartHors, r.ecartHorsErr)} | ${i === 0 ? "—" : r.pire + " sur " + r.graines} |`)).join("\n");
+    const formes = [["Tâtonner", "Tatonnement", c0.tatonnement, c0.multTatonnement], ["Explorer au hasard", "Exploration", c0.exploration, c0.multExploration], ["Divaguer", "Divagation", c0.divagation, c0.multDivagation]];
+    T.FORMES = tete(["Forme d’activité libre"], ["Dépense par pas", 1], ["Essais par monde", 1], ["Liaisons trouvées", 1], ["Chantiers ouverts à cette occasion", 1], ["Idées nées", 1], ["Idées qui ont reçu une route", 1], ["Part apprise, à la fin", 1])
+      .concat(formes.map(([nom, k, dep, mu]) => `| ${nom} | ${f(dep, 3)} | ${f(c0["essais" + k], 0)} | ${f(c0["trouvees" + k], 0)} | ${f(c0["chantiers" + k], 0)} | ${f(c0["creations" + k], 0)} | ${f(c0["gardees" + k], 1)} | × ${f(mu, 2)} |`)).join("\n");
+    T.DETAIL = `Dans le modèle complet, un monde de ${f(c0.notions, 0)} notions compte ${f(c0.besoins, 0)} besoins habituels et ${f(c0.tour, 0)} pas par tour. Une pensée réunit ${f(c0.notionsParDemande, 1)} notions en moyenne, de ${f(c0.domainesParDemande, 2)} domaines, et les articule par ${f(c0.trajetsParDemande, 1)} articulations, dont ${f(100 * c0.partCroisees, 0)} % entre deux domaines. Pour les faire, elle emprunte ${f(c0.voiesParArticulation, 2)} voies par articulation et traverse ${f(c0.passagesParDemande, 1)} notions qui ne sont pas les siennes. Une articulation coûte ${f(c0.coutInterne, 2)} dans un domaine et ${f(c0.coutCroisee, 2)} entre deux domaines. Par pas (une pensée), le système dépense ${f(c0.taches, 3)} sur les tâches (dont ${f(c0.encombrement, 3)} dus à la charge des carrefours traversés), ${f(c0.libre, 3)} en activité libre (${f(c0.tatonnement, 3)} à tâtonner, ${f(c0.exploration, 3)} à explorer au hasard, ${f(c0.divagation, 3)} à divaguer ; la création de notions compte pour ${f(c0.creation, 3)} dans ces trois postes), ${f(c0.construction, 3)} en chantiers et projections, et ${f(c0.entretien, 3)} en entretien (${f(c0.largeurPayee, 3)} pour la largeur, ${f(c0.forfait, 3)} de forfaits). L’activité libre fait ${f(100 * c0.partLibre, 1)} % de la dépense, l’entretien ${f((100 * c0.entretien) / c0.total, 0)} %. Il garde en moyenne ${f(c0.largeur, 0)} de largeur (${f(c0.largeur / c0.notions, 1)} par notion) sur ${f(c0.routes, 0)} routes, ouvre ${f(c0.chantiers, 0)} chantiers et ferme ${f(c0.fermetures, 0)} routes. En moyenne, ${f(c0.satures, 1)} notions sont chargées au-delà de leur capacité de traitement, et ${f(c0.pleins, 0)} ont atteint leur limite de largeur. Toute la dépense, rapportée à une articulation : ${f(c0.parArticulation, 3)}.`;
+    T.CENTRALITE = `Dans le modèle complet, la notion la plus articulée d’une pensée tient à ${f(c0.pivotParDemande, 1)} autres en moyenne : ${f(100 * c0.partPivot, 0)} % des articulations de la pensée passent par elle. D’une pensée à l’autre, la notion la plus centrale de chaque domaine figure dans ${f(100 * c0.partRang1, 0)} % des articulations ; les trois plus centrales prennent ${f(100 * c0.boutsRang3, 0)} % des bouts d’articulation, alors qu’elles ne sont que trois sur douze. À la fin, une notion de rang 1 garde ${f(c0.routesRang1, 1)} routes en moyenne (${f(c0.routesMaxRang1, 0)} pour la mieux reliée, en moyenne d’un monde à l’autre), pour ${f(c0.largeurRang1, 1)} de largeur en tout, et ${f(100 * c0.pleinsRang1, 0)} % d’entre elles ont atteint leur limite de distribution (${f(P.capDistribution, 0)}). Une notion de rang 2 ou 3 garde ${f(c0.routesRang23, 1)} routes, une notion ordinaire (rangs 4 à 12) ${f(c0.routesAutres, 1)}.`;
+    T.IDEES = `Dans le modèle complet, ${f(c0.creations, 0)} notions nouvelles naissent par monde en ${P.tours} tours : ${f(c0.creationsTatonnement, 0)} en tâtonnant, ${f(c0.creationsExploration, 0)} en explorant au hasard, ${f(c0.creationsDivagation, 0)} en divaguant. ${f(c0.gardees, 0)} reçoivent au moins une route (${f(c0.gardeesTatonnement, 0)} nées du tâtonnement, ${f(c0.gardeesExploration, 0)} de l’exploration, ${f(c0.gardeesDivagation, 0)} de la divagation). En moyenne, ${f(c0.idees, 0)} idées sont en mémoire, dont ${f(c0.ideesReliees, 0)} reliées au réseau ; ${f(c0.articulations, 0)} fois, une notion de plus s’est révélée pouvoir s’y relier. À la fin, une idée reliée a ${f(c0.traveesParIdee, 2)} routes en moyenne (la plus reliée en a ${f(c0.traveesMax, 0)}, en moyenne d’un monde à l’autre), et ${f(100 * c0.ideesATrois, 0)} % en ont trois ou plus : ce ne sont plus des ponts entre deux notions, mais des nœuds où plusieurs s’articulent. ${f(c0.traveesNaissance, 0)} travées de plus que les deux premières ont été ouvertes dès la naissance. ${f(100 * c0.parIdee, 1)} % des pensées passent par au moins une notion créée.`;
+    T.REGULATION = `Dans le modèle complet, la dose de la part libre vaut en moyenne ${f(c0.dose, 2)} fois le réglage de départ. À la fin, le système a multiplié la part du tâtonnement par ${f(c0.multTatonnement, 2)}, celle de l’exploration au hasard par ${f(c0.multExploration, 2)}, celle de la divagation par ${f(c0.multDivagation, 2)} et la chance de créer par ${f(c0.multCreation, 2)}. Il a vérifié ${f(c0.calibrations, 0)} projections par monde : les routes construites donnent en moyenne ${f(c0.calib, 2)} fois ce qu’il en attendait. Il a cessé de chercher une liaison directe entre ${f(c0.renoncements, 0)} paires de domaines. Sa jauge d’ébullition vaut ${f(c0.ebullition, 0)} en moyenne ; la pondération a multiplié la part libre par ${f(c0.temperance, 2)} en moyenne, et la jauge a passé ${f(100 * c0.ebHors, 0)} % du temps à plus de ${f(P.toleranceEbullition, 0)} points du niveau visé.`;
+    const signes = [["Agitation", "Agitation", (x) => f(100 * x, 2) + " % de l’effort"], ["Naissances", "Naissances", (x) => f(x, 2) + " par tour pour 100 notions"], ["Trouvailles", "Trouvailles", (x) => f(x, 2) + " par tour pour 100 notions"], ["Chantiers", "Chantiers", (x) => f(x, 2) + " par tour pour 100 notions"], ["Étonnement", "Etonnement", (x) => f(100 * x, 1) + " % des articulations"]];
+    T.SIGNES = tete(["Signe"], ["Poids dans la jauge", 1], ["Référence (vaut 50 sur 100)", 1], ["Valeur moyenne, modèle complet", 1], ["Note moyenne sur 100", 1])
+      .concat(signes.map(([nom, k, fmt]) => { const q = k.toLowerCase(); return `| ${nom} | ${f(P.poidsEbullition[q], 2)} | ${fmt(P.refEbullition[q])} | ${fmt(c0["brut" + k])} | ${f(c0["eb" + k], 0)} |`; })).join("\n");
+    T.EBULLITION = tete(["Variante"], ["Jauge moyenne", 1], ["Agitation", 1], ["Naissances", 1], ["Trouvailles", 1], ["Chantiers", 1], ["Étonnement", 1], ["Pondération moyenne de la part libre", 1], ["Dépense : écart au modèle complet", 1])
+      .concat(R.variantes.map((r, i) => `| ${gras(i === 0, r.nom)} | ${f(r.ebullition, 0)} | ${f(r.ebAgitation, 0)} | ${f(r.ebNaissances, 0)} | ${f(r.ebTrouvailles, 0)} | ${f(r.ebChantiers, 0)} | ${f(r.ebEtonnement, 0)} | × ${f(r.temperance, 2)} | ${i === 0 ? "référence" : pc(r.ecart, r.ecartErr)} |`)).join("\n");
+  }
+  if (R.pensees) {
+    T.PENSEES = tete(["Monde"], ["Notions par pensée", 1], ["Articulations par pensée", 1], ["La notion la plus articulée tient à", 1], ["Articulations entre domaines", 1], ["Besoins habituels", 1], ["Dépense par articulation", 1], ["dans un domaine", 1], ["entre deux domaines", 1], ["Sans création", 1], ["Sans aucune activité libre", 1])
+      .concat(R.pensees.map((x) => `| ${gras(x.depart, x.nom)} | ${f(x.notions, 1)} | ${f(x.articulations, 1)} | ${f(x.pivot, 1)} autres | ${pct(x.partCroisees, 1)} | ${f(x.besoins, 0)} | ${f(x.parArticulation, 3)} ± ${f(x.parArticulationErr, 3)} | ${f(x.coutInterne, 2)} | ${f(x.coutCroisee, 2)} | ${pc(x.sansCreation, x.sansCreationErr)} | ${pc(x.sansLibre, x.sansLibreErr)} |`)).join("\n");
+    T.CENTRALES = tete(["Monde"], ["Articulations où figure la notion la plus centrale d’un domaine", 1], ["Routes qu’elle garde, à la fin", 1], ["dont la mieux reliée", 1], ["Sa largeur de routes", 1], ["Celles qui ont atteint leur limite", 1], ["Routes d’une notion de rang 2 ou 3", 1], ["Routes d’une notion ordinaire (rangs 4 et plus)", 1])
+      .concat(R.pensees.map((x) => `| ${gras(x.depart, x.nom)} | ${pct(x.partRang1, 0)} | ${f(x.routesRang1, 1)} ± ${f(x.routesRang1Err, 1)} | ${f(x.routesMaxRang1, 0)} | ${f(x.largeurRang1, 1)} | ${pct(x.pleinsRang1, 0)} | ${f(x.routesRang23, 1)} | ${f(x.routesAutres, 1)} ± ${f(x.routesAutresErr, 1)} |`)).join("\n");
+    T.PENSEES_IDEES = tete(["Monde"], ["Idées qui ont reçu une route", 1], ["Routes par idée reliée", 1], ["Idées à trois routes ou plus", 1], ["Pensées passant par une idée", 1], ["Idées traversées par pensée", 1], ["Jauge d’ébullition", 1])
+      .concat(R.pensees.map((x) => `| ${gras(x.depart, x.nom)} | ${f(x.gardees, 0)} | ${f(x.traveesParIdee, 2)} ± ${f(x.traveesParIdeeErr, 2)} | ${pct(x.ideesATrois, 0)} ± ${f(100 * x.ideesATroisErr, 0)} | ${pct(x.parIdee, 1)} | ${f(x.ideesParPensee, 2)} | ${f(x.ebullition, 0)} |`)).join("\n");
+  }
+  if (R.niveaux) T.NIVEAUX = tete(["Pondération"], ["Jauge obtenue", 1], ["Pondération moyenne de la part libre", 1], ["Dépense par pas", 1], ["dont activité libre", 1], ["Idées nées", 1], ["Idées qui ont reçu une route", 1], ["Écart à « sans pondération »", 1])
+    .concat(R.niveaux.map((x, i) => `| ${gras(x.id === "depart", x.nom)} | ${f(x.ebullition, 0)} | × ${f(x.temperance, 2)} | ${f(x.total, 3)} | ${f(x.libre, 3)} | ${f(x.creations, 0)} | ${f(x.gardees, 0)} | ${i === 0 ? "référence" : pc(x.ecart, x.ecartErr)} |`)).join("\n");
+  if (R.gardefou) T.GARDEFOU = tete(["Réglage de la part libre"], ["Sans pondération : dépense", 1], ["jauge", 1], ["Avec pondération : dépense", 1], ["jauge", 1], ["pondération moyenne", 1], ["Ce que la pondération change", 1])
+    .concat(R.gardefou.map((x) => `| ${x.nom} | ${f(x.sans, 3)} | ${f(x.sansEb, 0)} | ${f(x.avec, 3)} | ${f(x.avecEb, 0)} | × ${f(x.temperance, 2)} | ${pc(x.ecart, x.ecartErr)} |`)).join("\n");
+  if (R.mondes) T.MONDES = tete(["Ponts de départ par domaine", 1], ["Unités empruntées aux domaines proches", 1], ["Dépense du modèle complet", 1], ["Idées qui ont reçu une route", 1], ["Pensées passant par une idée", 1], ["Sans création", 1], ["Sans aucune activité libre", 1])
+    .concat(R.mondes.map((x) => { const ici = x.voisins === P.voisins && x.partage === P.partage; return `| ${gras(ici, String(x.voisins))} | ${gras(ici, pct(x.partage))} | ${f(x.total, 3)} | ${f(x.gardees, 0)} | ${pct(x.parIdee, 1)} | ${pc(x.sansCreation, x.sansCreationErr)} | ${pc(x.sansLibre, x.sansLibreErr)} |`; })).join("\n");
+  if (R.carrefours) T.CARREFOURS = tete(["Réglage"], ["Dépense par pas", 1], ["dont charge des carrefours", 1], ["Notions au-delà de leur capacité", 1], ["Notions à leur limite de largeur", 1], ["Routes", 1], ["Idées qui ont reçu une route", 1], ["Pensées passant par une idée", 1], ["Écart", 1])
+    .concat(R.carrefours.map((x, i) => `| ${gras(i === 0, x.nom)} | ${f(x.total, 3)} | ${f(x.encombrement, 3)} | ${f(x.satures, 1)} | ${f(x.pleins, 0)} | ${f(x.routes, 0)} | ${f(x.gardees, 0)} | ${pct(x.parIdee, 1)} | ${i === 0 ? "référence" : pc(x.ecart, x.ecartErr)} |`)).join("\n");
+  if (R.prix) T.PRIX = tete(["Prix de la largeur, par tour", 1], ["Largeur gardée", 1], ["par notion", 1], ["Routes", 1], ["Dépense par pas", 1], ["dont tâches", 1], ["dont entretien", 1])
+    .concat(R.prix.map((x) => `| ${gras(x.depart, f(x.prix, 3))} | ${f(x.largeur, 0)} | ${f(x.largeur / x.notions, 1)} | ${f(x.routes, 0)} | ${f(x.total, 3)} | ${f(x.taches, 3)} | ${f(x.entretien, 3)} |`)).join("\n");
+  if (R.forfait) T.FORFAIT = tete(["Forfait par route, par tour", 1], ["Routes", 1], ["Largeur gardée", 1], ["Routes fermées par décision", 1], ["Dépense par pas", 1], ["dont tâches", 1], ["dont entretien", 1])
+    .concat(R.forfait.map((x) => `| ${gras(x.depart, f(x.forfait, 3))} | ${f(x.routes, 0)} | ${f(x.largeur, 0)} | ${f(x.fermetures, 0)} | ${f(x.total, 3)} | ${f(x.taches, 3)} | ${f(x.entretien, 3)} |`)).join("\n");
+  if (R.plafond) T.PLAFOND = tete(["Plafond, par notion", 1], ["Largeur gardée", 1], ["Dépense par pas", 1], ["Écart", 1])
+    .concat(R.plafond.map((x) => `| ${gras(x.depart, f(x.plafond, 0))} | ${f(x.largeur / x.notions, 1)} par notion | ${f(x.total, 3)} | ${x.depart ? "référence" : pc(x.ecart, x.ecartErr)} |`)).join("\n");
+  if (R.regles) T.REGLES = tete(["Règle d’entretien"], ...R.regles.plafonds.flatMap((p) => [["Plafond " + f(p, 0) + " : dépense", 1], ["routes", 1], ["largeur par notion", 1], ["écart à la règle « au juste prix »", 1]]))
+    .concat(R.regles.lignes.map((l, i) => `| ${gras(i === 0, l.nom)} | ` + l.cas.map((c) => `${f(c.total, 3)} | ${f(c.routes, 0)} | ${f(c.largeur / c.notions, 1)} | ${i === 0 ? "référence" : pc(c.ecart, c.ecartErr)}`).join(" | ") + " |")).join("\n");
+  if (R.taille) T.TAILLE = tete(["Notions", 1], ["Pas par tour", 1], ["Dépense par pas", 1], ["dont charge des carrefours", 1], ["Routes par notion", 1], ["Idées reliées", 1], ["Pensées passant par une idée", 1], ["Sans création", 1], ["Sans aucune activité libre", 1], ["Sans limite aux carrefours", 1])
+    .concat(R.taille.map((x) => `| ${gras(x.notions === P.notions, String(x.notions))} | ${f(x.tour, 0)} | ${f(x.total, 3)} | ${f(x.encombrement, 3)} | ${f(x.routes / x.notions, 2)} | ${f(x.ideesReliees, 0)} | ${pct(x.parIdee, 1)} | ${pc(x.sansCreation, x.sansCreationErr)} | ${pc(x.sansLibre, x.sansLibreErr)} | ${pc(x.sansCarrefours, x.sansCarrefoursErr)} |`)).join("\n");
+  T.PROTOCOLE = `Tous les mondes ont ${P.notions} notions en ${P.domaines} domaines, sauf dans le tableau des tailles. Tableau des variantes : ${P.mondes} mondes, ${P.tours} tours par monde. Autres tableaux : ${P.mondesBalayages} mondes, ${P.toursBalayages} tours. Tous les tours sont comptés, y compris ceux du début, où le réseau se construit. Monde de départ : ${P.voisins} pont par domaine au départ ; chaque notion est portée par ${P.unitesParNotion} unités, dont ${pct(P.partage)} empruntées en moyenne à un domaine proche ; une pensée réunit de ${f(P.ampleurMin, 0)} à ${f(P.ampleurMax, 0)} notions (${f(P.ampleur, 0)} en moyenne au réglage, un peu moins en pratique parce qu’un domaine n’en compte que 12), d’un à ${f(P.domainesMax, 0)} domaines, tenues par une toile d’articulations ; dans chaque domaine les notions ont un rang, et une pensée prend ses notions et tisse sa toile d’autant plus volontiers autour d’une notion qu’elle est centrale (poids 1 / rang) ; le monde demande ${f(P.trafic, 1)} articulations par notion et par tour ; le foyer prend ${pct(P.focus)} des demandes. Système de départ : pour chaque articulation, il a ${pct(P.divagation, 1)} de chances de partir en plus pour une marche libre et ${pct(P.exploration, 1)} d’essayer une liaison au hasard ; il tâtonne une fois sur deux quand une articulation qui revient fait un détour, et un rapprochement impossible donne naissance à une notion ${pct(P.creation)} du temps ; ces quatre parts sont ensuite réglées par le système lui-même, et la pondération tient sa jauge d’ébullition à ${f(P.niveauEbullition, 0)} ± ${f(P.toleranceEbullition, 0)}. Une unité de largeur coûte ${f(P.prix, 3)} d’effort par tour, chaque route un forfait de ${f(P.forfait, 3)}, et la largeur totale est plafonnée à ${f(P.plafond, 0)} par notion. Une notion traite ${f(P.capTraitement, 0)} passages par tour sans peine, et ne peut entretenir plus de ${f(P.capDistribution, 0)} de largeur de voies. Dans un même monde, toutes les variantes vivent exactement la même suite de pensées et d’indices. Les écarts sont des moyennes de différences appariées, suivies de leur erreur type. Dans chaque tableau, la ligne en gras est le réglage de départ.`;
+  return T;
+}
+function afficher(R) { const T = tableaux(R); for (const k of Object.keys(T)) console.log("\n" + k + "\n" + T[k]); }
+function ecrire(R) {
+  const md = join(ici, "..", "MAQUETTE.md");
+  if (!existsSync(md)) return;
+  let txt = readFileSync(md, "utf8");
+  const absents = [];
+  for (const [k, v] of Object.entries(tableaux(R))) {
+    const re = new RegExp(`(<!-- AUTO:${k} -->)[^]*?(<!-- /AUTO:${k} -->)`);
+    if (re.test(txt)) txt = txt.replace(re, (_, a, b) => `${a}\n${v}\n${b}`);
+    else absents.push(k);
+  }
+  writeFileSync(md, txt);
+  console.log("MAQUETTE.md mis à jour" + (absents.length ? " · blocs absents du document : " + absents.join(", ") : ""));
+}
+
+if (remplir) ecrire(JSON.parse(readFileSync(join(ici, "resultats.json"), "utf8")));
+else {
+  const ancien = partie && existsSync(fichier) ? JSON.parse(readFileSync(fichier, "utf8")) : null;
+  const R = await calculer(ancien && ancien.protocole && "centralite" in ancien.protocole ? ancien : null);
+  afficher(R);
+  console.log(`\n${R.secondes} s`);
+  writeFileSync(fichier, JSON.stringify(R, null, 1) + "\n");
+  if (!rapide) ecrire(R);
+}
+}

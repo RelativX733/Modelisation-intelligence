@@ -1,0 +1,153 @@
+{
+ "graine": 1,
+ "o": {},
+ "total": 6.923922681998217,
+ "capTraitement": 60,
+ "idees": {
+  "nb": 31,
+  "domaines": 2.193548387096774,
+  "domainesMax": 3,
+  "parDomaines": [
+   1,
+   23,
+   7,
+   0,
+   0
+  ],
+  "routes": 2.3870967741935485,
+  "routesMax": 5,
+  "charge": 3.433769048134255,
+  "chargeMax": 24.038919944165723,
+  "exemples": [
+   "protéine × boulanger",
+   "chasseur × alpage",
+   "immeuble × leçon",
+   "fête × emploi",
+   "diagnostic × scie",
+   "arbre × toit"
+  ]
+ },
+ "chargees": [
+  {
+   "nom": "digestion",
+   "idee": false,
+   "domaine": "Nutrition",
+   "charge": 44.30374651608432,
+   "centrale": true,
+   "base": true
+  },
+  {
+   "nom": "protéine × boulanger",
+   "idee": true,
+   "domaine": "",
+   "charge": 24.038919944165723,
+   "centrale": false,
+   "base": false
+  },
+  {
+   "nom": "maladie",
+   "idee": false,
+   "domaine": "Médecine",
+   "charge": 23.31579257805133,
+   "centrale": true,
+   "base": true
+  },
+  {
+   "nom": "serveur",
+   "idee": false,
+   "domaine": "Internet",
+   "charge": 20.120438865500084,
+   "centrale": true,
+   "base": true
+  },
+  {
+   "nom": "fête",
+   "idee": false,
+   "domaine": "Traditions",
+   "charge": 19.038324541093253,
+   "centrale": true,
+   "base": false
+  },
+  {
+   "nom": "métier",
+   "idee": false,
+   "domaine": "Travail",
+   "charge": 17.47593517615942,
+   "centrale": true,
+   "base": true
+  },
+  {
+   "nom": "troupeau",
+   "idee": false,
+   "domaine": "Élevage",
+   "charge": 13.337185687333655,
+   "centrale": true,
+   "base": false
+  },
+  {
+   "nom": "grotte",
+   "idee": false,
+   "domaine": "Préhistoire",
+   "charge": 13.283220028930167,
+   "centrale": true,
+   "base": false
+  },
+  {
+   "nom": "roche",
+   "idee": false,
+   "domaine": "Géologie",
+   "charge": 13.083413419320765,
+   "centrale": true,
+   "base": true
+  },
+  {
+   "nom": "migration",
+   "idee": false,
+   "domaine": "Oiseaux",
+   "charge": 13.02963048924731,
+   "centrale": false,
+   "base": true
+  }
+ ],
+ "auDela": [],
+ "rapprochements": {
+  "nb": 142,
+  "trouves": 36,
+  "routes": 25,
+  "exemples": [
+   "fromage–pain",
+   "mousse–humidité",
+   "semis–gel",
+   "troupeau–hérédité",
+   "pommade–brûlure",
+   "four–braise",
+   "voile–tempête",
+   "calorie–combustible",
+   "longitude–angle",
+   "brique–cube",
+   "vitrine–site",
+   "bureau–clavier",
+   "facture–kilowatt",
+   "amende–contrôleur",
+   "juge–arbitre",
+   "désert–caravane",
+   "stratégie–général",
+   "lettre–chiffre",
+   "fonte–canon",
+   "deuil–cérémonie",
+   "gâteau–bougie",
+   "mairie–mariage",
+   "pirouette–équilibre",
+   "athlète–danseur",
+   "grotte–fresque"
+  ]
+ },
+ "base": {
+  "nb": 207,
+  "routes": 207,
+  "sentiers": 52,
+  "autoroutes": 53,
+  "fermees": 0,
+  "largeur": 2.3669679085052207
+ }
+}

@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "intelligence-exploratoire",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["source/serve.mjs"],
+      "port": 8765
+    }
+  ]
+}

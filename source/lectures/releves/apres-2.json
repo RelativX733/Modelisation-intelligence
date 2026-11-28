@@ -1,0 +1,146 @@
+{
+ "graine": 2,
+ "o": {},
+ "total": 6.854922394862637,
+ "capTraitement": 60,
+ "idees": {
+  "nb": 48,
+  "domaines": 2.2291666666666665,
+  "domainesMax": 4,
+  "parDomaines": [
+   0,
+   39,
+   7,
+   2,
+   0
+  ],
+  "routes": 2.4583333333333335,
+  "routesMax": 6,
+  "charge": 3.624496155044685,
+  "chargeMax": 57.53080194562346,
+  "exemples": [
+   "appel × masse",
+   "journaliste × sonnerie",
+   "chambre × programme",
+   "juge × quartier",
+   "moteur × métier",
+   "saison × aile"
+  ]
+ },
+ "chargees": [
+  {
+   "nom": "appel × masse",
+   "idee": true,
+   "domaine": "",
+   "charge": 57.53080194562346,
+   "centrale": false,
+   "base": false
+  },
+  {
+   "nom": "téléphone",
+   "idee": false,
+   "domaine": "Télécoms",
+   "charge": 49.36467526382012,
+   "centrale": true,
+   "base": true
+  },
+  {
+   "nom": "journaliste × sonnerie",
+   "idee": true,
+   "domaine": "",
+   "charge": 33.438644836612795,
+   "centrale": false,
+   "base": false
+  },
+  {
+   "nom": "gène",
+   "idee": false,
+   "domaine": "Génétique",
+   "charge": 31.6043821695121,
+   "centrale": true,
+   "base": true
+  },
+  {
+   "nom": "match",
+   "idee": false,
+   "domaine": "Sport",
+   "charge": 23.074724185874246,
+   "centrale": false,
+   "base": true
+  },
+  {
+   "nom": "récolte",
+   "idee": false,
+   "domaine": "Agriculture",
+   "charge": 21.726182035953173,
+   "centrale": true,
+   "base": true
+  },
+  {
+   "nom": "animal",
+   "idee": false,
+   "domaine": "Faune",
+   "charge": 20.201742342815113,
+   "centrale": true,
+   "base": true
+  },
+  {
+   "nom": "recette",
+   "idee": false,
+   "domaine": "Cuisine",
+   "charge": 19.21378641955428,
+   "centrale": true,
+   "base": true
+  },
+  {
+   "nom": "poisson",
+   "idee": false,
+   "domaine": "Vie marine",
+   "charge": 19.0950301893573,
+   "centrale": true,
+   "base": true
+  },
+  {
+   "nom": "sauce",
+   "idee": false,
+   "domaine": "Cuisine",
+   "charge": 18.330507076443244,
+   "centrale": false,
+   "base": true
+  }
+ ],
+ "auDela": [],
+ "rapprochements": {
+  "nb": 142,
+  "trouves": 36,
+  "routes": 18,
+  "exemples": [
+   "poule–omelette",
+   "capitaine–pilote",
+   "altitude–pression",
+   "col–tunnel",
+   "cuisson–gaz",
+   "damier–carré",
+   "corps–androïde",
+   "délit–tricheur",
+   "forgeron–métier",
+   "plume–encre",
+   "lettre–chiffre",
+   "outil–bronze",
+   "aqueduc–ciment",
+   "légume–cueillette",
+   "rythme–pendule",
+   "journaliste–photographe",
+   "télévision–studio",
+   "héros–personnage"
+  ]
+ },
+ "base": {
+  "nb": 207,
+  "routes": 207,
+  "sentiers": 62,
+  "autoroutes": 43,
+  "fermees": 0,
+  "largeur": 2.226181202445632
+ }
+}

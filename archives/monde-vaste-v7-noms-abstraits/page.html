@@ -1,0 +1,52 @@
+<title>Intelligence exploratoire</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Barlow+Condensed:wght@500;600;700&display=swap">
+<style>
+/*__STYLE__*/
+</style>
+
+<div class="app" id="app">
+  <header class="bar">
+    <div class="brand">
+      <h1>Intelligence exploratoire</h1>
+      <span class="tag">modèle v2</span>
+    </div>
+    <div class="seg" id="scenes" role="group" aria-label="Vue">
+      <button type="button" data-scene="systeme" aria-pressed="true">Système</button>
+      <button type="button" data-scene="routes" aria-pressed="false"><span class="long">Réseau de routes</span><span class="court" aria-hidden="true">Routes</span></button>
+      <button type="button" data-scene="arbre" aria-pressed="false"><span class="long">Arbre d’une idée</span><span class="court" aria-hidden="true">Arbre</span></button>
+      <button type="button" data-scene="maquette" aria-pressed="false">Maquette</button>
+    </div>
+    <button type="button" class="btn primary" id="tour-btn">Parcours guidé</button>
+  </header>
+
+  <div class="tools" id="tools"></div>
+
+  <div class="work">
+    <section class="stage" id="stage" tabindex="0" aria-label="Schéma en trois dimensions. Glisser pour tourner, molette ou pincement pour zoomer. Tout le contenu est aussi accessible dans le panneau de lecture.">
+      <canvas id="gl" role="img" aria-label="Vue 3D du modèle"></canvas>
+      <div class="labels" id="labels" aria-hidden="true"></div>
+      <div class="hint" id="hint"></div>
+      <div class="legend" id="legend"></div>
+      <div class="cam" id="cam">
+        <button type="button" data-cam="anim" title="Mettre l’animation en pause" aria-label="Mettre l’animation en pause" aria-pressed="false">❚❚</button>
+        <button type="button" data-cam="out" title="Éloigner" aria-label="Éloigner">−</button>
+        <button type="button" data-cam="in" title="Rapprocher" aria-label="Rapprocher">+</button>
+        <button type="button" data-cam="reset" title="Recadrer la vue" aria-label="Recadrer la vue">⌂</button>
+      </div>
+      <div class="tip" id="tip" hidden></div>
+    </section>
+    <aside class="panel" id="panel" aria-label="Panneau de lecture"></aside>
+  </div>
+</div>
+
+<script>
+/*__MODELE__*/
+</script>
+<script>
+/*__MAQUETTE__*/
+const RESULTATS = /*__RESULTATS__*/null;
+</script>
+<script>
+/*__APP__*/
+</script>

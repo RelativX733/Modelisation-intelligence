@@ -1,0 +1,16 @@
+# Réglages locaux de l'outil
+.claude/settings.local.json
+
+# Produits de construction : refaits par « node source/build.mjs »
+source/dist/
+
+# Résultats d'un essai rapide : « node source/experiences.mjs --rapide »
+source/resultats-rapide.json
+
+# Profils du moteur : « node --cpu-prof »
+*.cpuprofile
+
+# Systèmes
+.DS_Store
+Thumbs.db
+node_modules/

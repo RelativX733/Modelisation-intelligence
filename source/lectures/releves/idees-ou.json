@@ -1,0 +1,347 @@
+[
+ {
+  "graine": 1,
+  "nb": 31,
+  "compte": {
+   "base": 2,
+   "deuxPas": 18,
+   "sansLien": 10,
+   "rapprochement": 1
+  },
+  "chargeTot": 106.44684049216194,
+  "parCharge": {
+   "base": 26.84816207161987,
+   "deuxPas": 58.56758369766147,
+   "sansLien": 21.02896511978068,
+   "rapprochement": 0.0021296030998656018
+  },
+  "premieres": [
+   {
+    "nom": "protéine × boulanger",
+    "da": "Nutrition",
+    "db": "Boulangerie",
+    "sorte": "base",
+    "charge": 24.038919944165723,
+    "routes": 2
+   },
+   {
+    "nom": "chasseur × alpage",
+    "da": "Préhistoire",
+    "db": "Montagne",
+    "sorte": "deuxPas",
+    "charge": 12.997266077454892,
+    "routes": 2
+   },
+   {
+    "nom": "immeuble × leçon",
+    "da": "Ville",
+    "db": "École",
+    "sorte": "deuxPas",
+    "charge": 10.709541114552747,
+    "routes": 3
+   },
+   {
+    "nom": "fête × emploi",
+    "da": "Traditions",
+    "db": "Travail",
+    "sorte": "deuxPas",
+    "charge": 7.901120134873286,
+    "routes": 2
+   },
+   {
+    "nom": "diagnostic × scie",
+    "da": "Médecine",
+    "db": "Menuiserie",
+    "sorte": "sansLien",
+    "charge": 7.568587345581682,
+    "routes": 2
+   },
+   {
+    "nom": "arbre × toit",
+    "da": "Forêt",
+    "db": "Maison",
+    "sorte": "deuxPas",
+    "charge": 5.41286437010727,
+    "routes": 2
+   },
+   {
+    "nom": "juge × dictée",
+    "da": "Justice",
+    "db": "École",
+    "sorte": "deuxPas",
+    "charge": 5.173451980123229,
+    "routes": 3
+   },
+   {
+    "nom": "mélodie × corps",
+    "da": "Musique",
+    "db": "Anatomie",
+    "sorte": "deuxPas",
+    "charge": 3.6219926170266867,
+    "routes": 2
+   },
+   {
+    "nom": "pigment × estomac",
+    "da": "Peinture",
+    "db": "Anatomie",
+    "sorte": "deuxPas",
+    "charge": 3.3100878709443933,
+    "routes": 3
+   },
+   {
+    "nom": "modem × masse",
+    "da": "Internet",
+    "db": "Physique",
+    "sorte": "sansLien",
+    "charge": 3.0425889672142286,
+    "routes": 2
+   },
+   {
+    "nom": "corps × manuscrit",
+    "da": "Anatomie",
+    "db": "Écriture",
+    "sorte": "sansLien",
+    "charge": 3.0177464500225817,
+    "routes": 2
+   },
+   {
+    "nom": "roue × parfum",
+    "da": "Automobile",
+    "db": "Cinq sens",
+    "sorte": "sansLien",
+    "charge": 2.9760374411207926,
+    "routes": 3
+   }
+  ]
+ },
+ {
+  "graine": 2,
+  "nb": 48,
+  "compte": {
+   "deuxPas": 21,
+   "base": 12,
+   "sansLien": 13,
+   "rapprochement": 2
+  },
+  "chargeTot": 173.97581544214486,
+  "parCharge": {
+   "deuxPas": 109.19085615405396,
+   "base": 48.67364425062054,
+   "sansLien": 12.847931913950777,
+   "rapprochement": 3.2633831235196102
+  },
+  "premieres": [
+   {
+    "nom": "appel × masse",
+    "da": "Télécoms",
+    "db": "Physique",
+    "sorte": "deuxPas",
+    "charge": 57.53080194562346,
+    "routes": 6
+   },
+   {
+    "nom": "journaliste × sonnerie",
+    "da": "Presse",
+    "db": "Télécoms",
+    "sorte": "base",
+    "charge": 33.438644836612795,
+    "routes": 2
+   },
+   {
+    "nom": "chambre × programme",
+    "da": "Maison",
+    "db": "Programmation",
+    "sorte": "deuxPas",
+    "charge": 17.318351270010343,
+    "routes": 6
+   },
+   {
+    "nom": "juge × quartier",
+    "da": "Justice",
+    "db": "Ville",
+    "sorte": "deuxPas",
+    "charge": 6.964040476512896,
+    "routes": 4
+   },
+   {
+    "nom": "moteur × métier",
+    "da": "Automobile",
+    "db": "Travail",
+    "sorte": "deuxPas",
+    "charge": 6.870293201044213,
+    "routes": 2
+   },
+   {
+    "nom": "saison × aile",
+    "da": "Climats",
+    "db": "Oiseaux",
+    "sorte": "base",
+    "charge": 6.378811532353133,
+    "routes": 3
+   },
+   {
+    "nom": "saison × sable",
+    "da": "Climats",
+    "db": "Océan",
+    "sorte": "deuxPas",
+    "charge": 4.718752173343068,
+    "routes": 2
+   },
+   {
+    "nom": "piste × égalité",
+    "da": "Aviation",
+    "db": "Algèbre",
+    "sorte": "sansLien",
+    "charge": 4.437660859283743,
+    "routes": 3
+   },
+   {
+    "nom": "match × mutation",
+    "da": "Sport",
+    "db": "Génétique",
+    "sorte": "deuxPas",
+    "charge": 3.298690350427423,
+    "routes": 2
+   },
+   {
+    "nom": "porte × robot",
+    "da": "Maison",
+    "db": "Robotique",
+    "sorte": "deuxPas",
+    "charge": 2.5268861357311554,
+    "routes": 2
+   },
+   {
+    "nom": "enfance × pilote",
+    "da": "Âges de la vie",
+    "db": "Aviation",
+    "sorte": "sansLien",
+    "charge": 2.4715088933685934,
+    "routes": 4
+   },
+   {
+    "nom": "danseur × piano",
+    "da": "Danse",
+    "db": "Musique",
+    "sorte": "base",
+    "charge": 2.3698782568344448,
+    "routes": 2
+   }
+  ]
+ },
+ {
+  "graine": 3,
+  "nb": 36,
+  "compte": {
+   "sansLien": 9,
+   "deuxPas": 20,
+   "rapprochement": 3,
+   "base": 4
+  },
+  "chargeTot": 48.40668435761788,
+  "parCharge": {
+   "sansLien": 21.82026403583702,
+   "deuxPas": 18.242449632414257,
+   "rapprochement": 8.02388368776528,
+   "base": 0.32008700160132103
+  },
+  "premieres": [
+   {
+    "nom": "tribunal × remède",
+    "da": "Justice",
+    "db": "Médecine",
+    "sorte": "sansLien",
+    "charge": 6.7118179324924885,
+    "routes": 4
+   },
+   {
+    "nom": "orbite × fonte",
+    "da": "Astronomie",
+    "db": "Métaux",
+    "sorte": "deuxPas",
+    "charge": 4.32899268972536,
+    "routes": 2
+   },
+   {
+    "nom": "saison × décimale",
+    "da": "Climats",
+    "db": "Calcul",
+    "sorte": "sansLien",
+    "charge": 2.985999407709516,
+    "routes": 2
+   },
+   {
+    "nom": "tracteur × cueillette",
+    "da": "Agriculture",
+    "db": "Préhistoire",
+    "sorte": "rapprochement",
+    "charge": 2.9499854453095455,
+    "routes": 2
+   },
+   {
+    "nom": "beurre × toge",
+    "da": "Fromagerie",
+    "db": "Antiquité",
+    "sorte": "sansLien",
+    "charge": 2.8424782867848157,
+    "routes": 2
+   },
+   {
+    "nom": "argent × nuage",
+    "da": "Finance",
+    "db": "Météo",
+    "sorte": "sansLien",
+    "charge": 2.7661461092863324,
+    "routes": 2
+   },
+   {
+    "nom": "couleur × alphabet",
+    "da": "Peinture",
+    "db": "Écriture",
+    "sorte": "rapprochement",
+    "charge": 2.7160743864813774,
+    "routes": 4
+   },
+   {
+    "nom": "port × carburant",
+    "da": "Navigation",
+    "db": "Automobile",
+    "sorte": "deuxPas",
+    "charge": 2.6267088987594183,
+    "routes": 2
+   },
+   {
+    "nom": "vote × emploi",
+    "da": "Politique",
+    "db": "Travail",
+    "sorte": "deuxPas",
+    "charge": 2.4642066915007046,
+    "routes": 2
+   },
+   {
+    "nom": "sucre × œil",
+    "da": "Pâtisserie",
+    "db": "Cinq sens",
+    "sorte": "rapprochement",
+    "charge": 2.357823855974358,
+    "routes": 3
+   },
+   {
+    "nom": "cliché × député",
+    "da": "Photographie",
+    "db": "Politique",
+    "sorte": "sansLien",
+    "charge": 2.280913616412787,
+    "routes": 4
+   },
+   {
+    "nom": "vieillesse × miroir",
+    "da": "Âges de la vie",
+    "db": "Optique",
+    "sorte": "deuxPas",
+    "charge": 2.1464296362870683,
+    "routes": 3
+   }
+  ]
+ }
+]

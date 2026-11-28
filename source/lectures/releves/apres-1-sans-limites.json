@@ -1,0 +1,164 @@
+{
+ "graine": 1,
+ "o": {
+  "carrefours": false
+ },
+ "total": 6.435285067369259,
+ "capTraitement": 60,
+ "idees": {
+  "nb": 44,
+  "domaines": 2.2045454545454546,
+  "domainesMax": 4,
+  "parDomaines": [
+   1,
+   35,
+   6,
+   2,
+   0
+  ],
+  "routes": 2.3636363636363638,
+  "routesMax": 4,
+  "charge": 2.438249998657047,
+  "chargeMax": 12.997266147293415,
+  "exemples": [
+   "chasseur × alpage",
+   "immeuble × leçon",
+   "fête × métier",
+   "diagnostic × scie",
+   "équilibre × roche",
+   "baguette × vin"
+  ]
+ },
+ "chargees": [
+  {
+   "nom": "grotte",
+   "idee": false,
+   "domaine": "Préhistoire",
+   "charge": 66.28090363448038,
+   "centrale": true,
+   "base": false
+  },
+  {
+   "nom": "digestion",
+   "idee": false,
+   "domaine": "Nutrition",
+   "charge": 66.21837857613221,
+   "centrale": true,
+   "base": true
+  },
+  {
+   "nom": "pain",
+   "idee": false,
+   "domaine": "Boulangerie",
+   "charge": 29.563568753925974,
+   "centrale": true,
+   "base": true
+  },
+  {
+   "nom": "féculent",
+   "idee": false,
+   "domaine": "Nutrition",
+   "charge": 24.152195787507427,
+   "centrale": false,
+   "base": true
+  },
+  {
+   "nom": "fête",
+   "idee": false,
+   "domaine": "Traditions",
+   "charge": 23.7621336193874,
+   "centrale": true,
+   "base": false
+  },
+  {
+   "nom": "maladie",
+   "idee": false,
+   "domaine": "Médecine",
+   "charge": 22.871539466781215,
+   "centrale": true,
+   "base": true
+  },
+  {
+   "nom": "serveur",
+   "idee": false,
+   "domaine": "Internet",
+   "charge": 21.74224351036127,
+   "centrale": true,
+   "base": true
+  },
+  {
+   "nom": "métier",
+   "idee": false,
+   "domaine": "Travail",
+   "charge": 19.991716915761792,
+   "centrale": true,
+   "base": true
+  },
+  {
+   "nom": "troupeau",
+   "idee": false,
+   "domaine": "Élevage",
+   "charge": 19.241147537942755,
+   "centrale": true,
+   "base": false
+  },
+  {
+   "nom": "château",
+   "idee": false,
+   "domaine": "Moyen Âge",
+   "charge": 17.896599371537846,
+   "centrale": true,
+   "base": false
+  }
+ ],
+ "auDela": [
+  {
+   "nom": "grotte",
+   "idee": false,
+   "charge": 66.28090363448038
+  },
+  {
+   "nom": "digestion",
+   "idee": false,
+   "charge": 66.21837857613221
+  }
+ ],
+ "rapprochements": {
+  "nb": 142,
+  "trouves": 36,
+  "routes": 23,
+  "exemples": [
+   "fromage–pain",
+   "troupeau–hérédité",
+   "four–braise",
+   "voile–tempête",
+   "tissu–voile",
+   "calorie–combustible",
+   "longitude–angle",
+   "vitrine–site",
+   "bureau–clavier",
+   "facture–kilowatt",
+   "amende–contrôleur",
+   "match–reportage",
+   "bouteille–magasin",
+   "désert–caravane",
+   "stratégie–général",
+   "lettre–chiffre",
+   "fonte–canon",
+   "deuil–cérémonie",
+   "gâteau–bougie",
+   "mairie–mariage",
+   "pirouette–équilibre",
+   "mot–code",
+   "athlète–danseur"
+  ]
+ },
+ "base": {
+  "nb": 207,
+  "routes": 207,
+  "sentiers": 62,
+  "autoroutes": 49,
+  "fermees": 0,
+  "largeur": 2.198202420037532
+ }
+}

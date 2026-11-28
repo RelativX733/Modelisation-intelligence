@@ -1,0 +1,3904 @@
+{
+  "meta": {
+    "nom": "Intelligence exploratoire",
+    "version": "2.0",
+    "accroche": "Un réseau qui circule, s’explore et se réorganise",
+    "definition": "L’intelligence serait la capacité d’un système à organiser et réorganiser ses ressources, à apprendre de l’expérience, à anticiper ses besoins et à explorer de lui-même de nouvelles relations entre ses connaissances. Elle ne se contente pas de résoudre des problèmes : elle les découvre et les formule.",
+    "lecture": "La pensée va de gauche à droite. L’expérience revient par le bas, où elle transforme le réseau, et par le haut, où elle transforme la manière de penser.",
+    "reserve": "Modèle conceptuel issu d’une discussion. Les fonctions sont des rôles, pas des zones du cerveau. Plusieurs mécanismes sont étudiés séparément ; leur assemblage en un tout est une proposition théorique."
+  },
+  "strates": [
+    {
+      "id": "reseau",
+      "y": -6,
+      "teinte": "a",
+      "nom": "Le réseau et ses chantiers",
+      "texte": "Ce que le système sait, comment c’est relié, et les travaux lents qui transforment ces liaisons."
+    },
+    {
+      "id": "pensee",
+      "y": 0,
+      "teinte": "b",
+      "nom": "La circulation des idées",
+      "texte": "Ce que le système fait de son réseau, ici et maintenant : mobiliser, explorer, projeter, trier, agir."
+    },
+    {
+      "id": "regulation",
+      "y": 6,
+      "teinte": "c",
+      "nom": "La régulation",
+      "texte": "Ce qui règle la circulation et les chantiers : combien explorer, quand s’arrêter, quoi protéger, à quel coût."
+    }
+  ],
+  "natures": {
+    "processus": {
+      "nom": "Processus",
+      "texte": "Quelque chose que le système fait."
+    },
+    "memoire": {
+      "nom": "Mémoire ou état",
+      "texte": "Quelque chose que le système détient."
+    },
+    "regulateur": {
+      "nom": "Régulateur",
+      "texte": "Quelque chose qui règle le reste, sans rien produire lui-même."
+    }
+  },
+  "types": {
+    "flux": {
+      "nom": "Transmet",
+      "signe": "→",
+      "texte": "La source fournit à la cible de quoi travailler : une information avance."
+    },
+    "retour": {
+      "nom": "Revient",
+      "signe": "↩",
+      "texte": "Un résultat remonte vers l’amont pour le corriger, l’enrichir ou le relancer."
+    },
+    "regulation": {
+      "nom": "Règle",
+      "signe": "⊸",
+      "texte": "La source ne donne pas de contenu à la cible : elle règle son fonctionnement, plus ou moins, plus tôt ou plus tard."
+    },
+    "preparation": {
+      "nom": "Prépare",
+      "signe": "⇢",
+      "texte": "La source agit sur la cible avant que le besoin existe : c’est un pari sur l’avenir."
+    }
+  },
+  "tempos": {
+    "rapide": {
+      "nom": "Rapide",
+      "duree": "secondes, minutes",
+      "texte": "Le temps d’une pensée. Rien n’est modifié dans le réseau : seul le trafic change."
+    },
+    "lent": {
+      "nom": "Lent",
+      "duree": "heures, jours",
+      "texte": "Après l’expérience. Les routes s’élargissent ou se rétrécissent."
+    },
+    "treslent": {
+      "nom": "Très lent",
+      "duree": "mois, années",
+      "texte": "Le plan du réseau et les stratégies elles-mêmes changent."
+    }
+  },
+  "statuts": {
+    "etudie": {
+      "nom": "Mécanisme étudié",
+      "texte": "Pris isolément, ce mécanisme est documenté par la recherche."
+    },
+    "plausible": {
+      "nom": "Plausible",
+      "texte": "Des travaux vont dans ce sens ; le rôle que lui donne le modèle reste à établir."
+    },
+    "hypothese": {
+      "nom": "Hypothèse du modèle",
+      "texte": "Proposition propre à ce modèle : précise, testable, non démontrée."
+    }
+  },
+  "fonctions": [
+    {
+      "id": "representations",
+      "nom": "Représentations",
+      "strate": "reseau",
+      "nature": "memoire",
+      "pos": [
+        -7.2,
+        -6,
+        -1.8
+      ],
+      "bref": "Les « villes » du réseau : notions, savoirs et savoir-faire, chacun porté par un ensemble d’unités.",
+      "role": "C’est la matière première de toute pensée. Une notion n’occupe pas un point unique : elle est répartie sur de nombreuses unités, et deux notions voisines en partagent une partie. Ces villes ne sont pas figées : l’apprentissage peut en créer, en fusionner ou en redécouper. Deux notions ne se relient directement que si elles ont quelque chose en commun ; une notion nouvelle hérite d’une part de celles dont elle naît, et relie donc celles-là et leurs voisines, pas le reste du monde. Certaines notions se supposent l’une l’autre : avoir la notion de molécule, c’est déjà tenir quelque chose de celle d’atome. Ce lien-là ne s’apprend pas après coup : il vient avec les notions, et il tient tant qu’elles sont là.",
+      "exemple": "« Circulation sanguine », « goulot d’étranglement », « congestion » sont trois villes. Elles existent même quand on n’y pense pas.",
+      "garde": "Une idée n’est pas un neurone. Sur le schéma, un point représente un ensemble distribué.",
+      "ia": {
+        "court": "Représentations distribuées",
+        "texte": "Vecteurs d’activation (embeddings) : chaque concept est un motif réparti sur de nombreuses unités, pas une unité dédiée."
+      },
+      "statut": "etudie",
+      "nouveau": "Séparé de l’ancien bloc « Connaissances », qui confondait les villes et les routes.",
+      "voir": {
+        "scene": "routes",
+        "etape": 0
+      }
+    },
+    {
+      "id": "connexions",
+      "nom": "Connexions",
+      "strate": "reseau",
+      "nature": "memoire",
+      "pos": [
+        -4.3,
+        -6,
+        1.6
+      ],
+      "bref": "Les « routes » entre les villes : du sentier de terre à l’autoroute, selon l’investissement reçu.",
+      "role": "Chaque liaison a une largeur durable, héritée de son histoire : sentier rarement emprunté, route communale, deux-voies, autoroute. Le réseau est riche parce qu’il garde aussi ses petits chemins, et efficace parce qu’il ne les entretient pas tous au même niveau. Quelques carrefours relient des régions éloignées : c’est par eux que passent les rapprochements inattendus. Les notions centrales, celles où les pensées reviennent sans cesse, deviennent elles aussi des carrefours : à force d’usage, beaucoup de routes en partent. Mais un carrefour a ses limites : il ne peut traiter qu’un certain trafic, ni distribuer vers un nombre illimité de voies. Trop chargé, il ralentit tout ce qui passe par lui. Aucun ne peut donc tout relier : le réseau se répartit sur beaucoup de carrefours. Le réseau de départ n’est pas quelconque non plus : deux domaines dont les notions se supposent sont reliés d’emblée, et chaque domaine s’organise autour de ses notions centrales. Ces liens-là peuvent se réduire à un sentier faute d’usage, pas disparaître. Ce qui reste à construire, ce sont les rapprochements que rien n’impose.",
+      "exemple": "« Sang → vaisseaux » est une autoroute. « Sang → écoulement d’un fluide » n’est qu’un sentier : le lien existe, il sert rarement.",
+      "garde": "Plus de routes ne fait pas un meilleur réseau. Ce qui compte est l’organisation : des quartiers denses, quelques liaisons longues, des carrefours bien placés. Et pas de carrefour unique par lequel tout passerait : il saturerait.",
+      "cerveau": "Les travaux sur le connectome décrivent une organisation dite « petit monde » : spécialisation locale et liaisons à longue distance, sous contrainte de coût.",
+      "ia": {
+        "court": "Poids à deux vitesses",
+        "texte": "Poids synaptiques. Une piste : deux composantes par connexion, une lente (la largeur de la route) et une rapide (la trace d’usage récent, ou l’ébauche). La limite des carrefours correspond à une contrainte sur ce que chaque unité peut recevoir et émettre : normalisation des poids entrants et sortants, goulot d’information."
+      },
+      "statut": "etudie",
+      "nouveau": "Séparé de l’ancien bloc « Connaissances ».",
+      "voir": {
+        "scene": "routes",
+        "etape": 0
+      }
+    },
+    {
+      "id": "plasticite",
+      "nom": "Plasticité",
+      "strate": "reseau",
+      "nature": "processus",
+      "pos": [
+        3.6,
+        -6,
+        0.6
+      ],
+      "bref": "Élargit ou rétrécit durablement les routes, selon ce qui a circulé et ce que cela a donné.",
+      "role": "La plasticité transforme l’usage en structure. Une liaison empruntée avec succès s’élargit ; une liaison qui trompe s’affaiblit. Elle agit en heures ou en jours, bien après le passage du trafic.",
+      "exemple": "Après avoir résolu un problème grâce au rapprochement « goulot ↔ congestion », ce sentier devient une vraie route : la prochaine fois, le lien viendra tout seul.",
+      "garde": "Activer une route n’est pas la refaire. Le trafic change en une seconde ; la chaussée ne change qu’avec la plasticité.",
+      "cerveau": "Renforcement et affaiblissement des synapses (potentialisation et dépression à long terme).",
+      "ia": {
+        "court": "Règle d’apprentissage",
+        "texte": "Mise à jour des poids : descente de gradient, ou règle locale de type hebbien modulée par un signal de réussite."
+      },
+      "statut": "etudie",
+      "voir": {
+        "scene": "routes",
+        "etape": 5
+      }
+    },
+    {
+      "id": "restructuration",
+      "nom": "Restructuration",
+      "strate": "reseau",
+      "nature": "processus",
+      "pos": [
+        0.4,
+        -6,
+        -3.8
+      ],
+      "bref": "Refait le plan du réseau : ouvre ou déclasse des voies, crée, fusionne ou redécoupe des villes.",
+      "role": "C’est le chantier le plus lent, celui des infrastructures. À force d’ajustements, la carte elle-même change : une liaison apparaît là où il n’y en avait pas, deux notions n’en font plus qu’une, un concept nouveau devient carrefour. Le modèle suppose que la pensée peut en préparer l’ébauche avant d’en avoir besoin.",
+      "exemple": "À force de relier régulation biologique et répartition logistique, une notion nouvelle se forme : « régulation des flux ». Elle n’appartient à aucun des deux domaines et les relie tous.",
+      "cerveau": "Plasticité structurelle : formation et élimination de synapses, modifications de la myéline, sur des jours ou des années.",
+      "ia": {
+        "court": "Recâblage dynamique",
+        "texte": "Créer et supprimer des connexions en cours d’apprentissage (entraînement parcimonieux dynamique, familles SET et RigL), faire croître le réseau, apprendre de nouvelles représentations."
+      },
+      "statut": "plausible",
+      "statutNote": "La restructuration est documentée. Son ébauche anticipée par la pensée est une hypothèse du modèle.",
+      "nouveau": "Absente de la v1. C’est pourtant le mot de la discussion : préparer « l’ébauche de ces restructurations » avant qu’elles deviennent nécessaires.",
+      "voir": {
+        "scene": "routes",
+        "etape": 7
+      }
+    },
+    {
+      "id": "consolidation",
+      "nom": "Consolidation",
+      "strate": "reseau",
+      "nature": "processus",
+      "pos": [
+        6.8,
+        -6,
+        -2.8
+      ],
+      "bref": "Stabilise ce qui a fait ses preuves et le protège des apprentissages suivants.",
+      "role": "Sans elle, chaque nouvel apprentissage écraserait les précédents. La consolidation marque les liaisons utiles comme acquises et freine leur modification. Elle règle, liaison par liaison, le curseur entre stabilité et plasticité.",
+      "exemple": "Les autoroutes du métier, mille fois vérifiées, ne sont pas remises en chantier chaque fois qu’on apprend quelque chose de nouveau.",
+      "garde": "Protéger n’est pas figer. Un acquis consolidé reste révisable : il faut seulement plus de preuves pour le modifier.",
+      "cerveau": "Stabilisation progressive des traces, avec rejeu pendant le repos et le sommeil.",
+      "ia": {
+        "court": "Protection des acquis",
+        "texte": "Pénaliser la modification des poids importants (EWC, intelligence synaptique), rejouer d’anciens exemples, ou séparer un apprentissage rapide d’un apprentissage lent."
+      },
+      "statut": "etudie",
+      "voir": {
+        "scene": "routes",
+        "etape": 5
+      }
+    },
+    {
+      "id": "entretien",
+      "nom": "Entretien différencié",
+      "strate": "reseau",
+      "nature": "processus",
+      "pos": [
+        -1.2,
+        -6,
+        4.4
+      ],
+      "bref": "Ne dépense pas la même énergie pour toutes les routes : chacune garde la largeur que son usage justifie.",
+      "role": "Entretenir une route coûte à chaque instant, qu’elle serve ou non : par sa largeur, et par sa seule existence. Cette dépense est prise sur les mêmes ressources que la pensée. Chaque voie est donc jugée sur ce qu’elle rapporte : elle s’élargit à l’usage tant que sa largeur supplémentaire fait gagner plus qu’elle ne coûte, et elle rétrécit peu à peu dans le cas contraire. Si elle coûte plus que le détour qu’elle évite, elle est fermée. Le réseau devient inégal sans que personne ait à trier, et sa taille n’est pas fixée d’avance : elle découle de ce que coûte l’entretien. Un sentier qui sert de temps en temps reste. Une voie qui ne sert plus finit par s’effacer, mais le système se souvient qu’elle a existé. Une exception : la voie entre deux notions qui se supposent l’une l’autre. Elle peut se réduire à un sentier, pas se fermer : avoir les deux notions, c’est déjà avoir le lien.",
+      "exemple": "Une vieille connaissance de géométrie, jamais mobilisée, n’est plus qu’un chemin de terre, puis un souvenir. Le jour d’un problème de navigation, on sait encore qu’elle existe : la rouvrir demande un effort, bien moindre que de la redécouvrir.",
+      "garde": "Fermer une voie n’est pas élaguer à l’aveugle. Retirer d’un coup les voies les moins utilisées, sans regarder le détour, coûte cher dès que la place manque : on supprime des voies dont on a encore besoin. Donner la même largeur à toutes coûte plus cher encore.",
+      "cerveau": "Les connexions ont un coût énergétique, et le développement en élimine une partie. Dans le cerveau réel, une voie longtemps inutilisée peut finir par disparaître.",
+      "ia": {
+        "court": "Prix par poids",
+        "texte": "Une pénalité qui fait payer chaque poids et le met en balance avec ce qu’il fait gagner (régularisation L1, compromis débit-distorsion) : un poids décroît dès que son utilité passe sous son prix, sans coupe brutale, et la taille du réseau découle du prix au lieu d’être fixée d’avance. La décroissance proportionnelle (« weight decay ») sous un budget fixe donne des résultats proches quand ce budget est bien choisi."
+      },
+      "statut": "plausible",
+      "nouveau": "Absent de la v1, alors que c’est l’idée de départ : ne pas entretenir toutes les routes avec la même énergie.",
+      "voir": {
+        "scene": "routes",
+        "etape": 6
+      }
+    },
+    {
+      "id": "reserve",
+      "nom": "Pistes en réserve",
+      "strate": "reseau",
+      "nature": "memoire",
+      "pos": [
+        6.4,
+        -6,
+        4.2
+      ],
+      "bref": "Garde à bas coût les idées dont on ne sait pas encore ce qu’elles valent.",
+      "role": "Entre développer une piste et l’abandonner, il existe une troisième voie : la mettre de côté. La réserve conserve l’idée, son contexte et la raison du doute, sans financer son exploration. Quand une connaissance nouvelle arrive ou qu’un besoin se présente, on rouvre d’abord ce qui est en réserve, avant de chercher du neuf.",
+      "exemple": "« Un entrepôt joue-t-il le rôle d’un organe de stockage ? » ne mène nulle part aujourd’hui. L’idée attend ; une lecture sur les réserves de sang de l’organisme pourrait la réveiller.",
+      "garde": "Une piste en réserve n’est ni validée ni rejetée. Un faible rendement immédiat ne dit rien de sa valeur future.",
+      "ia": {
+        "court": "Archive de pistes",
+        "texte": "Archive d’hypothèses diverses, à la manière des méthodes qualité-diversité (MAP-Elites, Go-Explore), réévaluée quand le modèle du monde change."
+      },
+      "statut": "hypothese",
+      "voir": {
+        "scene": "arbre",
+        "etape": 5
+      }
+    },
+    {
+      "id": "contexte",
+      "nom": "Contexte et buts",
+      "strate": "pensee",
+      "nature": "memoire",
+      "pos": [
+        -8.6,
+        0,
+        0.6
+      ],
+      "bref": "La situation présente et ce que le système cherche, y compris les buts qu’il s’est donnés lui-même.",
+      "role": "Le contexte oriente tout le reste : c’est lui qui dit quelles connaissances valent d’être mobilisées. Particularité du modèle : les buts ne viennent pas seulement de l’extérieur. Une découverte peut en faire naître de nouveaux, que personne n’avait posés.",
+      "exemple": "But reçu : « réduire les bouchons autour de l’entrepôt ». But né d’une découverte : « comprendre comment un organisme évite la congestion ».",
+      "ia": {
+        "court": "État et but courants",
+        "texte": "État de la tâche et but, fournis en entrée (conditionnement par le but). Les buts peuvent être produits par le système lui-même."
+      },
+      "statut": "etudie"
+    },
+    {
+      "id": "routage",
+      "nom": "Routage flexible",
+      "strate": "pensee",
+      "nature": "processus",
+      "pos": [
+        -5.4,
+        0,
+        0.2
+      ],
+      "bref": "Mobilise pour un instant les connaissances pertinentes : il règle le trafic, pas les routes.",
+      "role": "D’une tâche à l’autre, le réseau est le même mais la circulation change. Le routage ouvre certaines voies et en ferme d’autres. Il n’amène pas une notion après l’autre : il en amène plusieurs à la fois, que l’assemblage tient ensemble. Il commence par les domaines directement concernés, puis élargit vers des connaissances plus lointaines si cela ne suffit pas. Il tient compte de la charge : il contourne un carrefour saturé dès qu’un autre chemin existe.",
+      "exemple": "Pour un problème de bouchons, il mobilise d’abord la logistique ; faute de solution, il élargit à la mécanique des fluides.",
+      "garde": "Mobiliser les connaissances pertinentes, pas toutes les connaissances : tout appeler à la fois coûte cher et noie l’essentiel.",
+      "cerveau": "Connectivité fonctionnelle dynamique : les mêmes voies anatomiques, des communications qui changent selon la tâche.",
+      "ia": {
+        "court": "Attention et portes",
+        "texte": "Mécanismes d’attention et de portes (gating) dépendant du contexte ; récupération dans une mémoire associative, par cercles de plus en plus larges."
+      },
+      "statut": "etudie",
+      "voir": {
+        "scene": "routes",
+        "etape": 1
+      }
+    },
+    {
+      "id": "assemblage",
+      "nom": "Assemblage",
+      "strate": "pensee",
+      "nature": "processus",
+      "pos": [
+        -5.6,
+        0,
+        -3.6
+      ],
+      "bref": "Tient plusieurs notions ensemble et les articule entre elles : une pensée est une toile, pas un trait entre deux points.",
+      "role": "Penser, ce n’est pas aller d’une notion à une autre. Une pensée, même simple, en tient plusieurs à la fois, souvent bien plus que deux, et chacune s’articule avec une ou plusieurs autres : cela forme une toile. Toutes les notions n’y pèsent pas autant. Quelques-unes sont centrales : la plupart des autres s’articulent avec elles, la pensée y revient sans cesse, et d’une pensée à l’autre ce sont les mêmes qui reviennent. Les autres ne tiennent qu’à une ou deux voisines. L’assemblage est ce travail : garder présentes les notions que le routage a mobilisées, et faire tenir chacune de leurs articulations, par un chemin connu quand il existe, par un détour sinon. La complexité d’une pensée se compte : combien de notions, de combien de domaines, par combien d’articulations. Quand un même assemblage revient, il peut devenir une notion à part entière, qui tient ses composantes ensemble et se manie comme un tout : c’est ainsi que des pensées trop amples pour être tenues telles quelles deviennent pensables.",
+      "exemple": "« Réduire les bouchons autour de l’entrepôt » : horaires, quais, camions, voies d’accès, riverains, coûts, saisons. Sept notions, de trois domaines, et une dizaine d’articulations. Une notion est au centre : les horaires. Presque tout s’y rattache, les quais, les camions, les riverains, les coûts ; on y revient à chaque pas du raisonnement. Les saisons, elles, ne tiennent qu’aux horaires.",
+      "garde": "Articuler deux notions n’est que le cas le plus simple. Un modèle qui ne compte que des paires manque ce qui fait la difficulté d’une pensée : tout doit tenir en même temps. Et un modèle où chaque notion ne tient qu’à deux ou trois autres manque les notions centrales, celles autour desquelles une pensée s’organise.",
+      "cerveau": "La mémoire de travail ne tient que quelques éléments à la fois, mais chacun peut être un regroupement. Le « problème de la liaison » désigne la question de savoir comment des éléments distincts sont tenus ensemble dans une même représentation.",
+      "ia": {
+        "court": "Composition et liaison",
+        "texte": "Mettre en relation tous les éléments d’un contexte : auto-attention (chaque élément pondère tous les autres), mémoire ou espace de travail partagé, liaison de variables, représentations compositionnelles. Le regroupement en une notion correspond à l’apprentissage d’une représentation qui résume un ensemble."
+      },
+      "statut": "plausible",
+      "statutNote": "La mémoire de travail et le regroupement sont documentés. Faire de l’assemblage en toile l’unité de base de la pensée est un choix du modèle.",
+      "nouveau": "Ajouté depuis la v2 : le modèle parlait de rapprocher des notions, sans dire qu’une pensée en tient plusieurs à la fois."
+    },
+    {
+      "id": "exploitation",
+      "nom": "Exploitation",
+      "strate": "pensee",
+      "nature": "processus",
+      "pos": [
+        -2.4,
+        0,
+        -3.4
+      ],
+      "bref": "Emprunte les chemins connus pour traiter un problème déjà identifié.",
+      "role": "C’est le régime le plus économe : on prend les grandes routes, celles qui ont déjà mené quelque part. Il fait l’efficacité au quotidien. Seul, il enferme : on ne trouve que ce qu’on savait déjà chercher.",
+      "exemple": "Bouchon à l’entrepôt ? Réponse connue : décaler les horaires de livraison.",
+      "ia": {
+        "court": "Inférence gloutonne",
+        "texte": "Suivre les associations les plus fortes : choisir le meilleur candidat connu, sans tirage aléatoire."
+      },
+      "statut": "etudie",
+      "voir": {
+        "scene": "routes",
+        "etape": 1
+      }
+    },
+    {
+      "id": "exploration",
+      "nom": "Exploration libre",
+      "strate": "pensee",
+      "nature": "processus",
+      "pos": [
+        -2.4,
+        0,
+        3.2
+      ],
+      "bref": "Essaie des associations rares ou improbables, sans objectif fixé d’avance.",
+      "role": "L’exploration emprunte les sentiers. Elle rapproche des notions que rien n’obligeait à rapprocher, et accepte que la plupart de ces essais ne donnent rien. Elle prend trois formes : tâtonner autour d’un problème qui résiste, essayer un rapprochement au hasard, divaguer à partir de ce qui vient de servir. Quand les notions rapprochées ne peuvent pas être reliées directement, le rapprochement peut faire naître une notion nouvelle : elle tient de plusieurs notions de la pensée qui butait, fait le pont entre elles, puis d’autres viennent s’y relier. Elle n’articule pas seulement deux notions : plusieurs s’y tiennent. C’est elle qui explique que deux esprits résolvent le même problème par des voies très différentes, et qu’on arrive parfois à une destination dont on ignorait l’existence.",
+      "exemple": "Sans raison particulière : « la circulation du sang ressemble à l’écoulement d’un fluide… qui ressemble à un flux de camions ».",
+      "garde": "Divaguer n’est pas perdre son temps : une part de l’activité y est toujours consacrée. Mais ses trouvailles sont triées, et c’est le dosage qui fixe la taille de cette part.",
+      "cerveau": "Les travaux sur la créativité associent les idées originales à des rapprochements entre concepts éloignés, et à une alternance entre pensée spontanée et contrôle.",
+      "ia": {
+        "court": "Échantillonnage exploratoire",
+        "texte": "Tirage aléatoire à température élevée, prime à la nouveauté, sauts à longue distance dans le graphe d’associations."
+      },
+      "statut": "etudie",
+      "voir": {
+        "scene": "routes",
+        "etape": 2
+      }
+    },
+    {
+      "id": "decouverte",
+      "nom": "Découverte",
+      "strate": "pensee",
+      "nature": "processus",
+      "pos": [
+        1,
+        0,
+        4.7
+      ],
+      "bref": "Fait apparaître ce qu’on ne cherchait pas : une question, une contradiction, un problème caché, une possibilité.",
+      "role": "C’est le cœur du modèle : une intelligence ne se contente pas de résoudre les problèmes, elle les trouve. La découverte prend deux formes. Soit quelque chose cloche dans ce qu’on croyait comprendre : une lacune, une anomalie. Soit on entrevoit que les choses pourraient être autrement : une possibilité absente de la représentation précédente.",
+      "exemple": "« Si les réseaux logistiques s’organisent pour éviter la congestion, comment le réseau sanguin s’y prend-il ? » Personne n’avait posé la question.",
+      "garde": "Une question originale n’est pas encore un bon problème : il reste à vérifier qu’elle est pertinente, vérifiable et importante.",
+      "cerveau": "La psychologie de la créativité distingue depuis longtemps trouver un problème (problem finding) et le résoudre.",
+      "ia": {
+        "court": "Détection de surprise",
+        "texte": "Repérer ce que le modèle n’explique pas (surprise, incohérence), puis en faire un but : c’est le principe des agents qui se donnent leurs propres objectifs."
+      },
+      "statut": "plausible",
+      "voir": {
+        "scene": "routes",
+        "etape": 3
+      }
+    },
+    {
+      "id": "reformulation",
+      "nom": "(Re)formulation",
+      "strate": "pensee",
+      "nature": "processus",
+      "pos": [
+        4,
+        0,
+        4.4
+      ],
+      "bref": "Transforme une trouvaille en problème bien posé, ou repose autrement un problème existant.",
+      "role": "Entre remarquer une anomalie et savoir quoi chercher, il y a un travail : nommer la question, choisir ses contraintes, interroger ses présupposés. Reformuler change parfois tout : le bon énoncé rend la solution accessible. C’est par là qu’un but nouveau entre dans le système.",
+      "exemple": "Au lieu de « comment faire traverser le fleuve aux marchandises ? », demander : « pourquoi doivent-elles le traverser ? »",
+      "ia": {
+        "court": "Changement de représentation",
+        "texte": "Ré-encoder le problème : changer d’abstraction, de variables ou d’espace de recherche avant de chercher une solution."
+      },
+      "statut": "plausible"
+    },
+    {
+      "id": "projection",
+      "nom": "Projection",
+      "strate": "pensee",
+      "nature": "processus",
+      "pos": [
+        0.9,
+        0,
+        0
+      ],
+      "bref": "Déroule les conséquences d’une idée comme un arbre : le tronc, les grosses branches, puis les petites.",
+      "role": "Avant d’agir, le système simule : si cette idée est vraie, que s’ensuit-il ? Chaque implication devient une branche, qui peut en porter d’autres. Il est impossible de tout dérouler : la projection avance par étapes, et chaque étape est soumise au tri. En chemin, elle fait surgir des problèmes que l’idée de départ ne laissait pas voir.",
+      "exemple": "« Et si un réseau logistique se régulait comme un réseau sanguin ? » Il faudrait des capteurs de débit, des voies qui se dilatent, des réserves tampons…",
+      "garde": "Projeter n’est pas prédire : les branches sont des possibles, partiels et révisables.",
+      "cerveau": "Simulation mentale ; séquences d’activité rejouées ou pré-jouées par l’hippocampe.",
+      "ia": {
+        "court": "Modèle du monde",
+        "texte": "Déroulés imaginés à partir d’un modèle du monde (rollouts) et recherche arborescente, comme dans la recherche de Monte-Carlo (MCTS)."
+      },
+      "statut": "etudie",
+      "voir": {
+        "scene": "arbre",
+        "etape": 1
+      }
+    },
+    {
+      "id": "evaluation",
+      "nom": "Évaluation",
+      "strate": "pensee",
+      "nature": "processus",
+      "pos": [
+        3.7,
+        0,
+        -1.9
+      ],
+      "bref": "Estime ce que vaut une piste, sur plusieurs critères, et avec quelle incertitude.",
+      "role": "Sept questions. La piste est-elle cohérente avec ce qu’on sait de fiable ? Explique-t-elle quelque chose ? Ouvre-t-elle des questions et des possibilités ? Relie-t-elle des domaines éloignés ? Peut-on la tester ? À quel point ce jugement est-il sûr ? Que coûterait d’aller plus loin ? Le poids de chaque critère se règle avec l’expérience.",
+      "exemple": "« Des voies qui se dilatent » : cohérent, testable, relie deux domaines. Valeur élevée. « Les camions sont des globules » : amusant, mais n’explique rien.",
+      "garde": "Foisonnement n’est pas validité. Une idée fausse peut bourgeonner beaucoup ; une idée féconde peut paraître pauvre tant qu’on manque de connaissances pour la dérouler.",
+      "ia": {
+        "court": "Critique multi-critères",
+        "texte": "Fonction de valeur à plusieurs têtes, une par critère, accompagnée d’une estimation d’incertitude (par exemple un ensemble de modèles)."
+      },
+      "statut": "plausible",
+      "voir": {
+        "scene": "arbre",
+        "etape": 2
+      }
+    },
+    {
+      "id": "allocation",
+      "nom": "Allocation",
+      "strate": "pensee",
+      "nature": "processus",
+      "pos": [
+        6.1,
+        0,
+        0.3
+      ],
+      "bref": "Décide du sort de chaque piste : développer, connecter, réserver, élaguer ou tester.",
+      "role": "La question n’est pas « cette idée est-elle bonne ? » mais « vaut-il la peine d’y réfléchir encore ? ». L’allocation compare ce qu’un pas de plus pourrait apprendre à ce qu’il coûterait. Valeur élevée : on développe. Valeur faible mais jugement incertain : on réserve. Valeur faible et jugement sûr : on élague.",
+      "exemple": "Trois pistes, peu de temps : approfondir « voies qui se dilatent », garder « entrepôt-organe » pour plus tard, laisser tomber « camions-globules ».",
+      "garde": "Arrêter de réfléchir est aussi une décision, et elle a un coût si elle vient trop tôt.",
+      "cerveau": "La métaréflexion rationnelle étudie ce choix : la valeur attendue d’un calcul supplémentaire.",
+      "ia": {
+        "court": "Valeur du calcul",
+        "texte": "Méta-raisonnement : choisir la prochaine opération par sa valeur attendue ; répartir un budget entre branches comme un bandit (UCB), avec temps de calcul adaptatif et élargissement progressif."
+      },
+      "statut": "plausible",
+      "voir": {
+        "scene": "arbre",
+        "etape": 3
+      }
+    },
+    {
+      "id": "elagage",
+      "nom": "Élagage",
+      "strate": "pensee",
+      "nature": "processus",
+      "pos": [
+        6.5,
+        0,
+        4.6
+      ],
+      "bref": "Cesse d’investir dans une piste reconnue comme impasse, parfois avant de l’avoir explorée jusqu’au bout.",
+      "role": "Une idée stérile se reconnaît à ses branches qui s’amincissent : chaque pas ouvre moins de possibilités que le précédent. L’élagage coupe l’investissement et rend les ressources aux autres pistes. Il n’efface rien : les connaissances qui avaient servi restent dans le réseau.",
+      "exemple": "« Camions-globules » : deux pas, aucune conséquence testable, aucune question nouvelle. On arrête là.",
+      "garde": "Élaguer une piste n’est pas effacer une connaissance. Et un élagage peut être une erreur : le système doit pouvoir s’en apercevoir.",
+      "ia": {
+        "court": "Arrêt de branche",
+        "texte": "Cesser d’étendre une branche de l’arbre de recherche (coupe par borne, arrêt précoce). Les poids du réseau ne sont pas touchés."
+      },
+      "statut": "etudie",
+      "voir": {
+        "scene": "arbre",
+        "etape": 6
+      }
+    },
+    {
+      "id": "test",
+      "nom": "Action et test",
+      "strate": "pensee",
+      "nature": "processus",
+      "pos": [
+        8.6,
+        0,
+        1.6
+      ],
+      "bref": "Confronte la piste retenue au réel : agir, expérimenter, ou chercher l’information qui tranche.",
+      "role": "Tout ce qui précède se passe en simulation. Le test est le moment où le monde répond. Le plus utile n’est pas toujours d’appliquer la solution : c’est souvent de chercher l’observation qui départage deux pistes.",
+      "exemple": "Simuler le quartier de l’entrepôt avec des voies à capacité variable, et comparer aux horaires décalés.",
+      "ia": {
+        "court": "Action, apprentissage actif",
+        "texte": "Agir dans l’environnement ; en apprentissage actif, choisir l’expérience dont le résultat sera le plus informatif."
+      },
+      "statut": "etudie",
+      "voir": {
+        "scene": "arbre",
+        "etape": 7
+      }
+    },
+    {
+      "id": "retour",
+      "nom": "Retour d’expérience",
+      "strate": "pensee",
+      "nature": "processus",
+      "pos": [
+        8.3,
+        0,
+        -2.8
+      ],
+      "bref": "Compare ce qui s’est passé à ce qui était attendu, et distingue trois sortes d’erreurs.",
+      "role": "Le retour ne dit pas seulement « ça a marché ». Il sépare l’erreur de prédiction (le monde n’a pas répondu comme prévu), l’erreur de sélection (une piste écartée était la bonne, une piste choisie était stérile) et l’erreur de confiance (on était sûr à tort). La première corrige le réseau ; les deux autres corrigent la manière de penser.",
+      "exemple": "Les voies variables réduisent bien les bouchons : prédiction confirmée. Mais la piste des réserves tampons, mise de côté, aurait fait mieux : erreur de sélection.",
+      "ia": {
+        "court": "Signaux d’erreur",
+        "texte": "Erreur de prédiction (différence temporelle), regret sur les choix de branches, erreur de calibration de la confiance : trois signaux d’apprentissage distincts."
+      },
+      "statut": "etudie",
+      "statutNote": "L’erreur de prédiction est très étudiée. Traiter l’erreur de sélection comme un signal à part est une proposition du modèle.",
+      "voir": {
+        "scene": "arbre",
+        "etape": 9
+      }
+    },
+    {
+      "id": "anticipation",
+      "nom": "Anticipation",
+      "strate": "pensee",
+      "nature": "processus",
+      "pos": [
+        0.6,
+        0,
+        -5
+      ],
+      "bref": "Prépare des voies avant d’en avoir besoin : amorce un trajet, ébauche une liaison.",
+      "role": "Un réseau qui ne s’adapte qu’après coup est toujours en retard d’un problème. L’anticipation investit d’avance, en pensée : elle simule des besoins futurs et prépare les liaisons correspondantes. Deux sortes de voies : les routes probables, préparées parce qu’un besoin se dessine ; les routes exploratoires, préparées sans besoin précis, parce qu’elles relieraient des domaines éloignés. Chaque préparation est un pari : probabilité d’utilité × bénéfice attendu, moins le coût d’entretien et le risque de brouiller l’existant.",
+      "exemple": "Avant tout projet concret, relier « régulation biologique » et « répartition des flux » par une ébauche. Le jour où le problème arrive, la moitié du chemin est faite.",
+      "garde": "Anticiper se paie : un système qui prépare beaucoup et se trompe souvent gaspille. L’anticipation doit donc elle-même s’apprendre.",
+      "cerveau": "Rejeu et pré-jeu (replay, preplay) de l’hippocampe ; répétition mentale d’un geste, qui améliore son exécution.",
+      "ia": {
+        "court": "Rejeu hors ligne",
+        "texte": "Apprendre à partir d’expériences simulées plutôt que vécues (planification comme apprentissage, type Dyna), en donnant la priorité aux rejeux selon leur utilité future attendue."
+      },
+      "statut": "hypothese",
+      "statutNote": "Le rejeu et la simulation mentale sont documentés. Un mécanisme intégré de réorganisation préventive ne l’est pas : c’est le pari central du modèle.",
+      "voir": {
+        "scene": "routes",
+        "etape": 4
+      }
+    },
+    {
+      "id": "curiosite",
+      "nom": "Curiosité",
+      "strate": "regulation",
+      "nature": "regulateur",
+      "pos": [
+        -3.6,
+        6,
+        3.8
+      ],
+      "bref": "Le moteur interne de l’exploration : l’attrait pour ce qui est nouveau, surprenant, ou en train de devenir compréhensible.",
+      "role": "Sans curiosité, rien ne pousse à quitter les grandes routes quand tout va bien. Elle donne à l’exploration une valeur propre, indépendante de tout problème à résoudre. Une découverte la relance ; l’expérience lui apprend où chercher.",
+      "exemple": "Aucun problème à résoudre ce soir-là. Seulement l’envie de comprendre pourquoi le sang ne « bouchonne » pas.",
+      "cerveau": "Les neurosciences de la curiosité distinguent chercher une information utile à une tâche et explorer pour découvrir de nouvelles tâches.",
+      "ia": {
+        "court": "Motivation intrinsèque",
+        "texte": "Récompense interne : erreur de prédiction, gain d’information ou progrès d’apprentissage, sans récompense extérieure."
+      },
+      "statut": "plausible",
+      "nouveau": "Absente de la v1 : rien n’y expliquait pourquoi le système explorerait sans y être poussé."
+    },
+    {
+      "id": "dosage",
+      "nom": "Dosage de l’exploration",
+      "strate": "regulation",
+      "nature": "regulateur",
+      "pos": [
+        -2.8,
+        6,
+        -0.8
+      ],
+      "bref": "Répartit l’effort entre exploiter, anticiper et explorer, en gardant une part pour les pistes qui semblent sans intérêt.",
+      "role": "Le système ne consacre jamais toute son activité à la tâche du moment : une part tâtonne, explore, divague. Tout miser sur les pistes prometteuses rend efficace et prévisible ; les découvertes radicales viennent des pistes qui ne payaient pas de mine. Le dosage fixe la taille de cette part libre et la fait varier : plus d’exploration quand les chemins connus échouent ou que rien ne presse, moins quand le temps manque. La jauge d’ébullition lui dit quand tempérer et quand relancer.",
+      "exemple": "En pleine urgence : presque tout en exploitation. Pendant une période calme : un cinquième du temps pour des rapprochements gratuits.",
+      "garde": "Il n’existe pas de bon dosage universel : il dépend du contexte, et c’est sa capacité à changer qui compte.",
+      "cerveau": "Le compromis exploration–exploitation est très étudié ; la créativité semble liée à l’alternance entre le réseau de la pensée spontanée et celui du contrôle.",
+      "ia": {
+        "court": "Température d’exploration",
+        "texte": "Température, taux d’exploration ε ou coefficient d’entropie, réglés par apprentissage plutôt que fixés à la main."
+      },
+      "statut": "hypothese",
+      "statutNote": "Le compromis est étudié. Son réglage par le système lui-même, avec une part réservée, est la question ouverte sur laquelle la discussion s’achève.",
+      "nouveau": "Absent de la v1. C’est la question finale de la discussion : quelle part d’énergie réserver aux branches peu prometteuses ?"
+    },
+    {
+      "id": "ebullition",
+      "nom": "Jauge d’ébullition",
+      "strate": "regulation",
+      "nature": "regulateur",
+      "pos": [
+        -6.8,
+        6,
+        1.4
+      ],
+      "bref": "Mesure l’ébullition intellectuelle et la pondère : assez pour inventer, pas au point de tout disperser.",
+      "role": "Le système lit en permanence l’intensité de ce qui, en lui, cherche et invente : la part de son effort passée à tâtonner, explorer et divaguer, les notions nouvelles qui naissent, les liaisons trouvées, les chantiers ouverts, et ce qui le surprend. Chacun de ces signes a un poids ; ensemble ils donnent une jauge, du calme plat au bouillonnement. Elle sert à deux choses. Elle rend lisible un état que rien d’autre ne résume : un système peut être efficace et éteint, ou agité et stérile. Et elle permet une pondération : au-dessus du niveau visé, toute la part libre est tempérée ; en dessous, elle est relancée. Le niveau visé n’est pas le même pour tous ni à tout moment, et le poids de chaque signe se règle avec l’expérience.",
+      "exemple": "Une semaine où tout se bouscule : dix idées par jour, aucune menée au bout. La jauge est au plus haut, et la pondération dit de lever le pied. Un mois de routine sans une question nouvelle : elle est au plus bas, et dit d’aller voir ailleurs.",
+      "garde": "La jauge mesure une quantité d’activité, pas sa valeur : une ébullition peut être stérile. Juger ce qu’elle rapporte est le travail du méta-apprentissage.",
+      "cerveau": "Des systèmes neuromodulateurs diffus règlent l’éveil et la tendance à explorer ; trop peu d’activation comme trop d’activation nuisent à la performance.",
+      "ia": {
+        "court": "Thermostat d’exploration",
+        "texte": "Mesurer l’activité exploratoire (entropie de la politique, taux de nouveauté, erreur de prédiction) et l’asservir à une cible : réglage automatique de la température pour tenir une entropie visée, comme le font certaines méthodes d’apprentissage par renforcement."
+      },
+      "statut": "hypothese",
+      "statutNote": "L’asservissement de l’exploration à une cible existe en apprentissage par renforcement. Une jauge unique de l’ébullition, pondérée sur plusieurs signes, est une proposition du modèle.",
+      "nouveau": "Ajoutée depuis la v2 : le modèle n’avait aucune mesure de sa propre ébullition."
+    },
+    {
+      "id": "metacognition",
+      "nom": "Métacognition",
+      "strate": "regulation",
+      "nature": "regulateur",
+      "pos": [
+        5.6,
+        6,
+        -1
+      ],
+      "bref": "Juge ses propres jugements : confiance, erreurs, limites. Dit quand continuer, vérifier ou s’arrêter.",
+      "role": "Elle surveille la pensée pendant qu’elle se fait. Elle calibre l’incertitude des évaluations, signale qu’une stratégie tourne en rond, reconnaît qu’on ne sait pas. Elle sait aussi se taire : s’examiner en permanence ralentit l’action.",
+      "exemple": "« Je suis sûr de cette piste… mais la dernière fois que j’étais aussi sûr dans ce domaine, j’avais tort. » Donc vérifier avant d’investir.",
+      "ia": {
+        "court": "Estimation de confiance",
+        "texte": "Estimer et calibrer sa propre incertitude, détecter ses erreurs, savoir s’abstenir ou demander une vérification."
+      },
+      "statut": "etudie"
+    },
+    {
+      "id": "metaapprentissage",
+      "nom": "Méta-apprentissage",
+      "strate": "regulation",
+      "nature": "regulateur",
+      "pos": [
+        1.6,
+        6,
+        -3.8
+      ],
+      "bref": "Apprend à mieux apprendre : il corrige les stratégies, pas seulement les réponses.",
+      "role": "À partir des erreurs répétées, il ajuste ce qui produit les décisions : le poids des critères d’évaluation, le seuil d’élagage, la manière d’explorer, la politique d’anticipation. C’est lui qui fait du tri des idées une compétence qui s’améliore : une méta-évaluation.",
+      "exemple": "Constat après plusieurs projets : « j’écarte trop vite les idées qui relient deux domaines ». Le critère de transversalité pèsera plus lourd.",
+      "ia": {
+        "court": "Apprendre à apprendre",
+        "texte": "Méta-gradients, optimiseurs appris, méta-apprentissage par épisodes (type MAML) : optimiser les réglages qui gouvernent l’apprentissage lui-même."
+      },
+      "statut": "etudie"
+    },
+    {
+      "id": "metaplasticite",
+      "nom": "Métaplasticité",
+      "strate": "regulation",
+      "nature": "regulateur",
+      "pos": [
+        4.6,
+        6,
+        2.8
+      ],
+      "bref": "Règle la facilité avec laquelle le réseau se modifie : la plasticité de la plasticité.",
+      "role": "Trop de plasticité, et les acquis s’effacent ; trop peu, et plus rien ne s’apprend. La métaplasticité ajuste ce curseur selon l’endroit et le moment : très malléable sur un terrain neuf, prudente sur un savoir éprouvé.",
+      "exemple": "Dans un domaine qu’on découvre, tout s’imprime vite. Dans son cœur de métier, il faut des preuves répétées pour changer d’avis.",
+      "cerveau": "Régulation de la capacité des synapses à se modifier, selon leur histoire d’activité.",
+      "ia": {
+        "court": "Plasticité réglable",
+        "texte": "Taux d’apprentissage propre à chaque connexion, règles de plasticité apprises, signaux modulateurs globaux (neuromodulation)."
+      },
+      "statut": "etudie"
+    },
+    {
+      "id": "budget",
+      "nom": "Ressources limitées",
+      "strate": "regulation",
+      "nature": "regulateur",
+      "pos": [
+        1.4,
+        6,
+        2.4
+      ],
+      "bref": "Temps, énergie, mémoire : tout a un coût, y compris réfléchir et se surveiller.",
+      "role": "C’est la contrainte qui rend tous les autres choix nécessaires. Sans elle, on entretiendrait toutes les routes et on déroulerait tous les arbres. Elle impose d’arbitrer en permanence entre l’efficacité d’aujourd’hui et les possibilités de demain. Elle prend deux formes : une limite (on ne peut pas tout garder) et un prix (ce qu’on garde se paie, sur les mêmes ressources que la pensée). Elle vaut jusque dans chaque carrefour, qui ne peut ni tout traiter ni tout distribuer.",
+      "exemple": "Une heure pour décider : pas question d’explorer dix pistes ni de vérifier chaque intuition.",
+      "cerveau": "La communication entre neurones représente une part importante de la dépense énergétique du cerveau.",
+      "ia": {
+        "court": "Budget de calcul",
+        "texte": "Contraintes de calcul, de mémoire et d’énergie inscrites dans l’objectif : pénalité de coût, parcimonie, temps de réflexion limité."
+      },
+      "statut": "etudie"
+    }
+  ],
+  "liens": [
+    {
+      "id": "contexte>routage",
+      "de": "contexte",
+      "vers": "routage",
+      "verbe": "oriente la mobilisation",
+      "type": "flux",
+      "tempo": "rapide",
+      "boucles": [
+        "resoudre"
+      ],
+      "texte": "La situation et le but disent quelles connaissances appeler. Le même réseau ne s’allume pas de la même façon pour un problème de bouchons et pour une partition de musique."
+    },
+    {
+      "id": "representations>routage",
+      "de": "representations",
+      "vers": "routage",
+      "verbe": "fournit ce qui peut être mobilisé",
+      "type": "flux",
+      "tempo": "rapide",
+      "boucles": [
+        "resoudre"
+      ],
+      "texte": "Le routage ne crée rien : il choisit parmi les notions que le réseau possède déjà."
+    },
+    {
+      "id": "connexions>routage",
+      "de": "connexions",
+      "vers": "routage",
+      "verbe": "offre les chemins disponibles",
+      "type": "flux",
+      "tempo": "rapide",
+      "boucles": [
+        "resoudre",
+        "apprendre"
+      ],
+      "texte": "La largeur des voies pèse sur le choix : à effort égal, la pensée prend l’autoroute. Les sentiers restent empruntables, mais il faut une raison."
+    },
+    {
+      "id": "contexte>assemblage",
+      "de": "contexte",
+      "vers": "assemblage",
+      "verbe": "dit ce qui doit tenir ensemble",
+      "type": "flux",
+      "tempo": "rapide",
+      "boucles": [
+        "resoudre"
+      ],
+      "texte": "Le but et la situation désignent les notions à réunir, et lesquelles doivent s’articuler : c’est la toile de la pensée."
+    },
+    {
+      "id": "routage>assemblage",
+      "de": "routage",
+      "vers": "assemblage",
+      "verbe": "apporte les notions à tenir ensemble",
+      "type": "flux",
+      "tempo": "rapide",
+      "boucles": [
+        "resoudre"
+      ],
+      "texte": "Une pensée ne mobilise pas une notion puis une autre : elle en tient plusieurs à la fois. Le routage les amène ; l’assemblage les garde présentes et les articule."
+    },
+    {
+      "id": "assemblage>exploitation",
+      "de": "assemblage",
+      "vers": "exploitation",
+      "verbe": "demande ses articulations aux chemins connus",
+      "type": "flux",
+      "tempo": "rapide",
+      "boucles": [
+        "resoudre"
+      ],
+      "texte": "Chaque articulation de la toile est d’abord cherchée sur les routes existantes. Quand toutes s’y trouvent, la pensée est facile."
+    },
+    {
+      "id": "budget>assemblage",
+      "de": "budget",
+      "vers": "assemblage",
+      "verbe": "borne ce qui peut être tenu à la fois",
+      "type": "regulation",
+      "tempo": "rapide",
+      "boucles": [
+        "resoudre"
+      ],
+      "texte": "On ne tient pas un nombre illimité de notions en même temps. Au-delà, il faut les regrouper : c’est une des raisons d’être des notions nouvelles."
+    },
+    {
+      "id": "routage>exploitation",
+      "de": "routage",
+      "vers": "exploitation",
+      "verbe": "ouvre les chemins connus",
+      "type": "flux",
+      "tempo": "rapide",
+      "boucles": [
+        "resoudre"
+      ],
+      "texte": "Quand le problème est identifié, le routage commence par les grandes routes du domaine concerné."
+    },
+    {
+      "id": "exploitation>projection",
+      "de": "exploitation",
+      "vers": "projection",
+      "verbe": "propose des solutions connues à dérouler",
+      "type": "flux",
+      "tempo": "rapide",
+      "boucles": [
+        "resoudre"
+      ],
+      "texte": "Même une solution familière est simulée avant d’être appliquée : convient-elle à cette situation-ci ?"
+    },
+    {
+      "id": "projection>evaluation",
+      "de": "projection",
+      "vers": "evaluation",
+      "verbe": "soumet ses conséquences au jugement",
+      "type": "flux",
+      "tempo": "rapide",
+      "boucles": [
+        "resoudre",
+        "trier"
+      ],
+      "texte": "Chaque branche déroulée est aussitôt estimée. La projection propose, l’évaluation apprécie."
+    },
+    {
+      "id": "evaluation>allocation",
+      "de": "evaluation",
+      "vers": "allocation",
+      "verbe": "chiffre l’intérêt de continuer",
+      "type": "flux",
+      "tempo": "rapide",
+      "boucles": [
+        "resoudre",
+        "trier"
+      ],
+      "texte": "L’évaluation ne décide pas : elle fournit une valeur et une incertitude. L’allocation en tire une décision, sous contrainte de budget."
+    },
+    {
+      "id": "allocation>test",
+      "de": "allocation",
+      "vers": "test",
+      "verbe": "choisit ce qui mérite l’épreuve du réel",
+      "type": "flux",
+      "tempo": "rapide",
+      "boucles": [
+        "resoudre",
+        "trier"
+      ],
+      "texte": "Parmi les pistes développées, certaines sont assez mûres, ou assez décisives, pour être confrontées au monde."
+    },
+    {
+      "id": "test>retour",
+      "de": "test",
+      "vers": "retour",
+      "verbe": "produit des résultats observables",
+      "type": "flux",
+      "tempo": "rapide",
+      "boucles": [
+        "resoudre",
+        "apprendre"
+      ],
+      "texte": "Le monde répond. Sans cette réponse, la pensée ne ferait que se confirmer elle-même."
+    },
+    {
+      "id": "retour>contexte",
+      "de": "retour",
+      "vers": "contexte",
+      "verbe": "met à jour la situation",
+      "type": "retour",
+      "tempo": "rapide",
+      "boucles": [
+        "resoudre"
+      ],
+      "texte": "Le problème est-il résolu, déplacé, aggravé ? La situation a changé, et le cycle repart de là."
+    },
+    {
+      "id": "curiosite>exploration",
+      "de": "curiosite",
+      "vers": "exploration",
+      "verbe": "pousse à quitter les grandes routes",
+      "type": "regulation",
+      "tempo": "rapide",
+      "boucles": [
+        "decouvrir"
+      ],
+      "texte": "La curiosité donne à l’exploration une valeur en soi. C’est elle qui déclenche les rapprochements gratuits, même quand aucun problème ne les réclame."
+    },
+    {
+      "id": "routage>exploration",
+      "de": "routage",
+      "vers": "exploration",
+      "verbe": "rend accessibles des associations rares",
+      "type": "flux",
+      "tempo": "rapide",
+      "boucles": [
+        "decouvrir"
+      ],
+      "texte": "Explorer suppose que les sentiers soient praticables : le routage desserre ses filtres et laisse passer du trafic sur des voies peu fréquentées."
+    },
+    {
+      "id": "assemblage>exploration",
+      "de": "assemblage",
+      "vers": "exploration",
+      "verbe": "laisse des articulations sans chemin",
+      "type": "flux",
+      "tempo": "rapide",
+      "boucles": [
+        "decouvrir"
+      ],
+      "texte": "Là où deux notions d’une pensée doivent s’articuler et qu’aucune route ne les relie, il faut chercher : c’est autour de cette pensée qui résiste que l’exploration tâtonne."
+    },
+    {
+      "id": "exploration>ebullition",
+      "de": "exploration",
+      "vers": "ebullition",
+      "verbe": "fait monter la jauge",
+      "type": "retour",
+      "tempo": "rapide",
+      "boucles": [
+        "decouvrir"
+      ],
+      "texte": "Essais, marches, rapprochements : tout ce que l’activité libre tente est compté, que cela aboutisse ou non."
+    },
+    {
+      "id": "decouverte>ebullition",
+      "de": "decouverte",
+      "vers": "ebullition",
+      "verbe": "pèse par ses trouvailles et ses surprises",
+      "type": "retour",
+      "tempo": "rapide",
+      "boucles": [
+        "decouvrir"
+      ],
+      "texte": "Une liaison trouvée, une notion qui naît, une articulation qui coûte tout autre chose que prévu : ce sont les signes que quelque chose bouge."
+    },
+    {
+      "id": "exploration>decouverte",
+      "de": "exploration",
+      "vers": "decouverte",
+      "verbe": "révèle des questions et des possibilités",
+      "type": "flux",
+      "tempo": "rapide",
+      "boucles": [
+        "decouvrir"
+      ],
+      "texte": "Un rapprochement inattendu fait apparaître une ressemblance, une contradiction ou un manque. Le nouvel itinéraire mène à une destination dont on ignorait l’existence."
+    },
+    {
+      "id": "exploration>projection",
+      "de": "exploration",
+      "vers": "projection",
+      "verbe": "propose des associations à dérouler",
+      "type": "flux",
+      "tempo": "rapide",
+      "boucles": [
+        "decouvrir",
+        "trier"
+      ],
+      "texte": "Une association improbable n’a de valeur qu’une fois ses conséquences déroulées. L’exploration fournit les troncs ; la projection fait pousser les arbres."
+    },
+    {
+      "id": "decouverte>reformulation",
+      "de": "decouverte",
+      "vers": "reformulation",
+      "verbe": "demande à être formulée en problème",
+      "type": "flux",
+      "tempo": "rapide",
+      "boucles": [
+        "decouvrir"
+      ],
+      "texte": "Une étrangeté remarquée n’est pas encore un problème. Il faut la nommer, la délimiter, dire ce qui compterait comme réponse."
+    },
+    {
+      "id": "reformulation>contexte",
+      "de": "reformulation",
+      "vers": "contexte",
+      "verbe": "pose un nouveau but",
+      "type": "retour",
+      "tempo": "rapide",
+      "boucles": [
+        "decouvrir"
+      ],
+      "texte": "C’est ici que le système se donne un objectif que personne ne lui avait fixé. Le problème trouvé devient un problème à résoudre."
+    },
+    {
+      "id": "reformulation>projection",
+      "de": "reformulation",
+      "vers": "projection",
+      "verbe": "ouvre d’autres scénarios",
+      "type": "flux",
+      "tempo": "rapide",
+      "boucles": [
+        "decouvrir"
+      ],
+      "texte": "Changer la question change l’arbre des possibles : des branches invisibles sous l’ancien énoncé deviennent explorables."
+    },
+    {
+      "id": "decouverte>curiosite",
+      "de": "decouverte",
+      "vers": "curiosite",
+      "verbe": "relance l’envie d’explorer",
+      "type": "retour",
+      "tempo": "rapide",
+      "boucles": [
+        "decouvrir"
+      ],
+      "texte": "Trouver quelque chose là où l’on ne cherchait rien apprend que cette région du réseau est fertile. La curiosité s’y porte davantage."
+    },
+    {
+      "id": "projection>decouverte",
+      "de": "projection",
+      "vers": "decouverte",
+      "verbe": "fait surgir des problèmes imprévus",
+      "type": "flux",
+      "tempo": "rapide",
+      "boucles": [
+        "decouvrir",
+        "trier"
+      ],
+      "texte": "En déroulant une idée, on bute sur une conséquence gênante ou sur une question que l’idée de départ ne contenait pas. L’arbre des conséquences est lui aussi un terrain de découverte."
+    },
+    {
+      "id": "routage>projection",
+      "de": "routage",
+      "vers": "projection",
+      "verbe": "apporte les connaissances utiles à la simulation",
+      "type": "flux",
+      "tempo": "rapide",
+      "boucles": [
+        "trier"
+      ],
+      "texte": "On ne projette pas dans le vide : chaque conséquence est déduite de ce que l’on sait. Plus le routage ramène de connaissances pertinentes, y compris lointaines, plus l’arbre est juste."
+    },
+    {
+      "id": "allocation>projection",
+      "de": "allocation",
+      "vers": "projection",
+      "verbe": "développer : approfondir la branche",
+      "type": "retour",
+      "tempo": "rapide",
+      "boucles": [
+        "trier"
+      ],
+      "texte": "Premier destin d’une piste. Les premières implications sont prometteuses : on y remet des ressources et l’arbre grandit à cet endroit."
+    },
+    {
+      "id": "allocation>exploration",
+      "de": "allocation",
+      "vers": "exploration",
+      "verbe": "connecter : croiser avec une piste éloignée",
+      "type": "retour",
+      "tempo": "rapide",
+      "boucles": [
+        "trier"
+      ],
+      "texte": "Deuxième destin. La piste gagne à être rapprochée d’une autre, parfois d’un tout autre domaine : on relance une exploration ciblée."
+    },
+    {
+      "id": "allocation>reserve",
+      "de": "allocation",
+      "vers": "reserve",
+      "verbe": "réserver : garder à bas coût",
+      "type": "flux",
+      "tempo": "rapide",
+      "boucles": [
+        "trier"
+      ],
+      "texte": "Troisième destin. On ne sait pas ce que vaut la piste, et l’apprendre coûterait trop cher aujourd’hui. Elle est rangée avec ce qu’il faut pour la reprendre."
+    },
+    {
+      "id": "allocation>elagage",
+      "de": "allocation",
+      "vers": "elagage",
+      "verbe": "élaguer : cesser d’investir",
+      "type": "flux",
+      "tempo": "rapide",
+      "boucles": [
+        "trier"
+      ],
+      "texte": "Quatrième destin. La piste est jugée pauvre, et ce jugement est assez sûr : chaque pas ouvre moins de possibilités que le précédent."
+    },
+    {
+      "id": "reserve>projection",
+      "de": "reserve",
+      "vers": "projection",
+      "verbe": "reprend une piste revalorisée",
+      "type": "retour",
+      "tempo": "lent",
+      "boucles": [
+        "trier"
+      ],
+      "texte": "Une piste sortie de réserve revient dans la boucle au point où elle l’avait quittée, avec un regard neuf."
+    },
+    {
+      "id": "representations>reserve",
+      "de": "representations",
+      "vers": "reserve",
+      "verbe": "une connaissance nouvelle réveille une piste",
+      "type": "flux",
+      "tempo": "lent",
+      "boucles": [
+        "trier"
+      ],
+      "texte": "Chaque fois que le réseau s’enrichit, les pistes en réserve sont réexaminées : ce qui manquait pour les juger est peut-être arrivé."
+    },
+    {
+      "id": "elagage>budget",
+      "de": "elagage",
+      "vers": "budget",
+      "verbe": "rend des ressources",
+      "type": "retour",
+      "tempo": "rapide",
+      "boucles": [
+        "trier"
+      ],
+      "texte": "C’est la raison d’être de l’élagage : ce qui n’est plus dépensé sur une impasse peut l’être ailleurs."
+    },
+    {
+      "id": "budget>allocation",
+      "de": "budget",
+      "vers": "allocation",
+      "verbe": "borne l’investissement par piste",
+      "type": "regulation",
+      "tempo": "rapide",
+      "boucles": [
+        "trier",
+        "ameliorer"
+      ],
+      "texte": "Chaque pas de réflexion est payé sur le même budget. L’allocation ne peut distribuer que ce qu’il y a."
+    },
+    {
+      "id": "projection>anticipation",
+      "de": "projection",
+      "vers": "anticipation",
+      "verbe": "signale des besoins à venir",
+      "type": "flux",
+      "tempo": "rapide",
+      "boucles": [
+        "anticiper"
+      ],
+      "texte": "En déroulant des scénarios, la projection rencontre des situations probables. Certaines demanderaient des liaisons que le réseau n’a pas encore."
+    },
+    {
+      "id": "evaluation>anticipation",
+      "de": "evaluation",
+      "vers": "anticipation",
+      "verbe": "chiffre le pari de chaque préparation",
+      "type": "flux",
+      "tempo": "rapide",
+      "boucles": [
+        "anticiper"
+      ],
+      "texte": "Préparer une voie vaut-il le coup ? Quatre grandeurs entrent dans le pari : la probabilité qu’elle serve, le bénéfice attendu, le coût d’entretien et le risque de brouiller l’existant."
+    },
+    {
+      "id": "exploration>anticipation",
+      "de": "exploration",
+      "vers": "anticipation",
+      "verbe": "suggère des routes exploratoires",
+      "type": "flux",
+      "tempo": "rapide",
+      "boucles": [
+        "anticiper"
+      ],
+      "texte": "Toutes les préparations ne répondent pas à un besoin prévu. Certaines relient deux domaines simplement parce que le rapprochement semble fertile."
+    },
+    {
+      "id": "anticipation>routage",
+      "de": "anticipation",
+      "vers": "routage",
+      "verbe": "amorce un trajet possible",
+      "type": "preparation",
+      "tempo": "rapide",
+      "boucles": [
+        "anticiper"
+      ],
+      "texte": "Préparation légère : sans rien construire, le système rend certaines connaissances plus faciles à mobiliser le moment venu."
+    },
+    {
+      "id": "anticipation>plasticite",
+      "de": "anticipation",
+      "vers": "plasticite",
+      "verbe": "ébauche des voies avant le besoin",
+      "type": "preparation",
+      "tempo": "lent",
+      "boucles": [
+        "anticiper"
+      ],
+      "texte": "Préparation durable : la répétition en pensée commence à renforcer une liaison que l’expérience n’a pas encore empruntée."
+    },
+    {
+      "id": "anticipation>restructuration",
+      "de": "anticipation",
+      "vers": "restructuration",
+      "verbe": "esquisse une réorganisation",
+      "type": "preparation",
+      "tempo": "treslent",
+      "boucles": [
+        "anticiper"
+      ],
+      "texte": "Le pari le plus ambitieux du modèle : la pensée prépare l’ébauche d’une restructuration avant qu’elle devienne nécessaire."
+    },
+    {
+      "id": "anticipation>entretien",
+      "de": "anticipation",
+      "vers": "entretien",
+      "verbe": "signale les voies à garder pour plus tard",
+      "type": "preparation",
+      "tempo": "lent",
+      "boucles": [
+        "anticiper",
+        "apprendre"
+      ],
+      "texte": "L’entretien ne suit pas seulement l’usage passé : une voie peu fréquentée mais jugée stratégique est préservée."
+    },
+    {
+      "id": "retour>anticipation",
+      "de": "retour",
+      "vers": "anticipation",
+      "verbe": "corrige les prévisions",
+      "type": "retour",
+      "tempo": "lent",
+      "boucles": [
+        "anticiper"
+      ],
+      "texte": "Le besoin annoncé s’est-il présenté ? La préparation a-t-elle servi ? Les paris ratés rendent les suivants plus prudents, les paris gagnés plus hardis."
+    },
+    {
+      "id": "routage>plasticite",
+      "de": "routage",
+      "vers": "plasticite",
+      "verbe": "laisse une trace d’usage",
+      "type": "flux",
+      "tempo": "lent",
+      "boucles": [
+        "apprendre"
+      ],
+      "texte": "Ce qui a circulé ensemble est candidat à être relié plus solidement. Le trafic d’aujourd’hui est le premier indice pour les travaux de demain."
+    },
+    {
+      "id": "retour>plasticite",
+      "de": "retour",
+      "vers": "plasticite",
+      "verbe": "dit quoi renforcer et quoi affaiblir",
+      "type": "retour",
+      "tempo": "lent",
+      "boucles": [
+        "apprendre"
+      ],
+      "texte": "L’usage seul ne suffit pas : c’est le résultat qui tranche. Une liaison empruntée pour une prédiction juste s’élargit ; pour une prédiction fausse, elle se rétrécit."
+    },
+    {
+      "id": "plasticite>connexions",
+      "de": "plasticite",
+      "vers": "connexions",
+      "verbe": "élargit ou rétrécit les voies",
+      "type": "retour",
+      "tempo": "lent",
+      "boucles": [
+        "apprendre"
+      ],
+      "texte": "L’expérience s’inscrit dans le réseau. La prochaine pensée ne partira plus de la même carte."
+    },
+    {
+      "id": "plasticite>restructuration",
+      "de": "plasticite",
+      "vers": "restructuration",
+      "verbe": "à force, remodèle le plan",
+      "type": "flux",
+      "tempo": "treslent",
+      "boucles": [
+        "apprendre"
+      ],
+      "texte": "Des ajustements répétés au même endroit finissent par changer la structure : une voie de plus, une notion nouvelle."
+    },
+    {
+      "id": "assemblage>restructuration",
+      "de": "assemblage",
+      "vers": "restructuration",
+      "verbe": "un assemblage qui revient devient une notion",
+      "type": "flux",
+      "tempo": "treslent",
+      "boucles": [
+        "apprendre"
+      ],
+      "texte": "À force de tenir ensemble les mêmes notions, le système en forme une nouvelle, qui les articule et se manie comme un tout. Ce n’est pas seulement un pont entre deux d’entre elles : plusieurs s’y tiennent."
+    },
+    {
+      "id": "restructuration>connexions",
+      "de": "restructuration",
+      "vers": "connexions",
+      "verbe": "ouvre ou déclasse des voies",
+      "type": "retour",
+      "tempo": "treslent",
+      "boucles": [
+        "apprendre"
+      ],
+      "texte": "Une liaison apparaît là où il n’y en avait pas ; une autre, devenue inutile, sort du réseau entretenu."
+    },
+    {
+      "id": "restructuration>representations",
+      "de": "restructuration",
+      "vers": "representations",
+      "verbe": "crée, fusionne ou redécoupe des notions",
+      "type": "retour",
+      "tempo": "treslent",
+      "boucles": [
+        "apprendre"
+      ],
+      "texte": "Les villes changent aussi. Le système n’apprend pas seulement de meilleures routes entre ses idées : il apprend de nouvelles idées."
+    },
+    {
+      "id": "retour>consolidation",
+      "de": "retour",
+      "vers": "consolidation",
+      "verbe": "désigne ce qui mérite d’être stabilisé",
+      "type": "retour",
+      "tempo": "lent",
+      "boucles": [
+        "apprendre"
+      ],
+      "texte": "Ce qui a fait ses preuves plusieurs fois est marqué comme acquis."
+    },
+    {
+      "id": "consolidation>connexions",
+      "de": "consolidation",
+      "vers": "connexions",
+      "verbe": "protège les voies éprouvées",
+      "type": "retour",
+      "tempo": "lent",
+      "boucles": [
+        "apprendre"
+      ],
+      "texte": "Les liaisons consolidées résistent mieux à l’usure et aux apprentissages concurrents."
+    },
+    {
+      "id": "consolidation>plasticite",
+      "de": "consolidation",
+      "vers": "plasticite",
+      "verbe": "freine ce qui menacerait les acquis",
+      "type": "regulation",
+      "tempo": "lent",
+      "boucles": [
+        "apprendre"
+      ],
+      "texte": "C’est le compromis entre stabilité et plasticité : apprendre du neuf sans écraser l’ancien."
+    },
+    {
+      "id": "routage>entretien",
+      "de": "routage",
+      "vers": "entretien",
+      "verbe": "indique ce qui sert",
+      "type": "flux",
+      "tempo": "lent",
+      "boucles": [
+        "apprendre"
+      ],
+      "texte": "L’usage récent est le premier critère d’entretien : une voie fréquentée est entretenue."
+    },
+    {
+      "id": "entretien>connexions",
+      "de": "entretien",
+      "vers": "connexions",
+      "verbe": "entretient inégalement",
+      "type": "regulation",
+      "tempo": "treslent",
+      "boucles": [
+        "apprendre"
+      ],
+      "texte": "Les autoroutes reçoivent l’essentiel de l’énergie. Les sentiers s’amincissent mais restent sur la carte."
+    },
+    {
+      "id": "budget>entretien",
+      "de": "budget",
+      "vers": "entretien",
+      "verbe": "borne l’énergie d’entretien",
+      "type": "regulation",
+      "tempo": "treslent",
+      "boucles": [
+        "apprendre"
+      ],
+      "texte": "Si le budget était infini, tout serait autoroute. C’est sa limite qui oblige à choisir quoi entretenir."
+    },
+    {
+      "id": "budget>routage",
+      "de": "budget",
+      "vers": "routage",
+      "verbe": "borne ce qu’un carrefour peut traiter",
+      "type": "regulation",
+      "tempo": "rapide",
+      "boucles": [
+        "resoudre"
+      ],
+      "texte": "Aucun carrefour ne traite ni ne distribue sans limite. Trop chargé, il ralentit tout ce qui passe par lui : le routage doit répartir le trafic, et le réseau se doter d’autres carrefours."
+    },
+    {
+      "id": "retour>metacognition",
+      "de": "retour",
+      "vers": "metacognition",
+      "verbe": "révèle les erreurs de confiance et de sélection",
+      "type": "retour",
+      "tempo": "lent",
+      "boucles": [
+        "ameliorer"
+      ],
+      "texte": "Être sûr à tort, écarter la bonne piste, s’acharner sur la mauvaise : ces erreurs ne portent pas sur le monde mais sur le jugement."
+    },
+    {
+      "id": "metacognition>evaluation",
+      "de": "metacognition",
+      "vers": "evaluation",
+      "verbe": "calibre l’incertitude des jugements",
+      "type": "regulation",
+      "tempo": "rapide",
+      "boucles": [
+        "ameliorer"
+      ],
+      "texte": "Une évaluation n’a de sens qu’avec sa marge d’erreur. La métacognition dit jusqu’où s’y fier."
+    },
+    {
+      "id": "metacognition>allocation",
+      "de": "metacognition",
+      "vers": "allocation",
+      "verbe": "aide à continuer, vérifier ou s’arrêter",
+      "type": "regulation",
+      "tempo": "rapide",
+      "boucles": [
+        "ameliorer"
+      ],
+      "texte": "Savoir qu’on ne sait pas change la décision : dans le doute, mieux vaut réserver qu’élaguer."
+    },
+    {
+      "id": "metacognition>dosage",
+      "de": "metacognition",
+      "vers": "dosage",
+      "verbe": "signale quand le connu ne suffit plus",
+      "type": "regulation",
+      "tempo": "rapide",
+      "boucles": [
+        "ameliorer"
+      ],
+      "texte": "Une stratégie qui tourne en rond, une confiance qui baisse : c’est le signal pour donner plus de place à l’exploration."
+    },
+    {
+      "id": "metacognition>metaapprentissage",
+      "de": "metacognition",
+      "vers": "metaapprentissage",
+      "verbe": "signale les erreurs qui se répètent",
+      "type": "flux",
+      "tempo": "treslent",
+      "boucles": [
+        "ameliorer"
+      ],
+      "texte": "Une erreur isolée se corrige. Une erreur récurrente indique qu’il faut changer de méthode."
+    },
+    {
+      "id": "retour>metaapprentissage",
+      "de": "retour",
+      "vers": "metaapprentissage",
+      "verbe": "juge les stratégies, pas seulement les réponses",
+      "type": "retour",
+      "tempo": "treslent",
+      "boucles": [
+        "ameliorer"
+      ],
+      "texte": "Au fil des expériences, on peut comparer des manières de faire : quelle façon d’explorer, de trier, d’anticiper a le mieux réussi ?"
+    },
+    {
+      "id": "metaapprentissage>evaluation",
+      "de": "metaapprentissage",
+      "vers": "evaluation",
+      "verbe": "révise les critères de sélection",
+      "type": "regulation",
+      "tempo": "treslent",
+      "boucles": [
+        "ameliorer"
+      ],
+      "texte": "C’est la méta-évaluation : si le système écarte trop vite certaines familles d’idées, il réapprend à peser ses critères."
+    },
+    {
+      "id": "metaapprentissage>dosage",
+      "de": "metaapprentissage",
+      "vers": "dosage",
+      "verbe": "apprend le bon dosage",
+      "type": "regulation",
+      "tempo": "treslent",
+      "boucles": [
+        "ameliorer"
+      ],
+      "texte": "Combien explorer, et quand : cela aussi s’apprend, contexte par contexte."
+    },
+    {
+      "id": "metaapprentissage>anticipation",
+      "de": "metaapprentissage",
+      "vers": "anticipation",
+      "verbe": "apprend à mieux anticiper",
+      "type": "regulation",
+      "tempo": "treslent",
+      "boucles": [
+        "ameliorer",
+        "anticiper"
+      ],
+      "texte": "Un système qui anticipe beaucoup et mal gaspille. Les paris passés servent à mieux estimer les suivants."
+    },
+    {
+      "id": "metaapprentissage>curiosite",
+      "de": "metaapprentissage",
+      "vers": "curiosite",
+      "verbe": "oriente la curiosité vers ce qui s’est révélé fertile",
+      "type": "regulation",
+      "tempo": "treslent",
+      "boucles": [
+        "ameliorer",
+        "decouvrir"
+      ],
+      "texte": "Toutes les explorations ne se valent pas. L’expérience apprend dans quelles régions les rapprochements gratuits ont payé."
+    },
+    {
+      "id": "metaapprentissage>metaplasticite",
+      "de": "metaapprentissage",
+      "vers": "metaplasticite",
+      "verbe": "ajuste les règles d’adaptation",
+      "type": "regulation",
+      "tempo": "treslent",
+      "boucles": [
+        "ameliorer"
+      ],
+      "texte": "Apprendre à apprendre, c’est aussi régler où et quand le réseau doit rester malléable."
+    },
+    {
+      "id": "metaplasticite>plasticite",
+      "de": "metaplasticite",
+      "vers": "plasticite",
+      "verbe": "règle la facilité à se modifier",
+      "type": "regulation",
+      "tempo": "lent",
+      "boucles": [
+        "ameliorer",
+        "apprendre"
+      ],
+      "texte": "Le même événement laissera une trace profonde ici et presque rien là, selon le réglage du moment."
+    },
+    {
+      "id": "restructuration>ebullition",
+      "de": "restructuration",
+      "vers": "ebullition",
+      "verbe": "pèse par ses chantiers",
+      "type": "retour",
+      "tempo": "lent",
+      "boucles": [
+        "ameliorer"
+      ],
+      "texte": "Un réseau en plein remaniement est un réseau en ébullition, même quand la pensée du moment paraît calme."
+    },
+    {
+      "id": "ebullition>dosage",
+      "de": "ebullition",
+      "vers": "dosage",
+      "verbe": "pondère la part libre",
+      "type": "regulation",
+      "tempo": "rapide",
+      "boucles": [
+        "ameliorer",
+        "decouvrir"
+      ],
+      "texte": "Au-dessus du niveau visé, la part libre est tempérée : le système produit plus de pistes qu’il ne peut en trier ou en construire. En dessous, elle est relancée : plus rien de neuf n’arrive."
+    },
+    {
+      "id": "metaapprentissage>ebullition",
+      "de": "metaapprentissage",
+      "vers": "ebullition",
+      "verbe": "apprend le niveau qui convient",
+      "type": "regulation",
+      "tempo": "treslent",
+      "boucles": [
+        "ameliorer"
+      ],
+      "texte": "Quel niveau d’ébullition viser, et quel poids donner à chaque signe : cela dépend du monde et de l’expérience, et s’apprend comme le reste."
+    },
+    {
+      "id": "dosage>exploitation",
+      "de": "dosage",
+      "vers": "exploitation",
+      "verbe": "fixe la part des chemins connus",
+      "type": "regulation",
+      "tempo": "rapide",
+      "boucles": [
+        "ameliorer"
+      ],
+      "texte": "Quand le temps presse ou que l’enjeu est élevé, presque tout passe par les grandes routes."
+    },
+    {
+      "id": "dosage>exploration",
+      "de": "dosage",
+      "vers": "exploration",
+      "verbe": "réserve une part à l’inattendu",
+      "type": "regulation",
+      "tempo": "rapide",
+      "boucles": [
+        "ameliorer",
+        "decouvrir"
+      ],
+      "texte": "Y compris pour des pistes qui semblent sans intérêt : c’est de là que viennent les découvertes que personne ne pouvait prévoir."
+    },
+    {
+      "id": "dosage>anticipation",
+      "de": "dosage",
+      "vers": "anticipation",
+      "verbe": "fixe la part de préparation",
+      "type": "regulation",
+      "tempo": "rapide",
+      "boucles": [
+        "ameliorer",
+        "anticiper"
+      ],
+      "texte": "Préparer l’avenir se paie sur le présent. Le dosage dit jusqu’où."
+    },
+    {
+      "id": "budget>dosage",
+      "de": "budget",
+      "vers": "dosage",
+      "verbe": "fixe l’enveloppe à répartir",
+      "type": "regulation",
+      "tempo": "rapide",
+      "boucles": [
+        "ameliorer"
+      ],
+      "texte": "Avec peu de ressources, l’exploration est la première sacrifiée ; avec de la marge, elle peut reprendre."
+    },
+    {
+      "id": "budget>metacognition",
+      "de": "budget",
+      "vers": "metacognition",
+      "verbe": "limite le coût du contrôle",
+      "type": "regulation",
+      "tempo": "rapide",
+      "boucles": [
+        "ameliorer"
+      ],
+      "texte": "Se surveiller coûte aussi. Trop de contrôle paralyse ; il faut savoir quand se fier à l’automatisme."
+    }
+  ],
+  "boucles": [
+    {
+      "id": "resoudre",
+      "num": 1,
+      "nom": "Résoudre",
+      "sous": "Traiter un problème connu par des chemins connus",
+      "phrase": "Le but oriente le routage, qui amène les notions utiles ; l’assemblage les tient ensemble et les articule par les grandes routes ; la solution connue est simulée, jugée, appliquée, et le résultat met la situation à jour.",
+      "apporte": "L’efficacité : répondre vite et bien à ce qu’on sait déjà traiter.",
+      "sans": "Tout serait à réinventer à chaque fois : aucune expertise, aucune rapidité. Seule, en revanche, elle donne un système performant mais captif des problèmes qu’on lui pose.",
+      "ia": "Une passe d’inférence classique : entrée, récupération en mémoire, décision, sortie.",
+      "chemin": [
+        "contexte>routage",
+        "representations>routage",
+        "connexions>routage",
+        "budget>routage",
+        "contexte>assemblage",
+        "routage>assemblage",
+        "budget>assemblage",
+        "assemblage>exploitation",
+        "routage>exploitation",
+        "exploitation>projection",
+        "projection>evaluation",
+        "evaluation>allocation",
+        "allocation>test",
+        "test>retour",
+        "retour>contexte"
+      ]
+    },
+    {
+      "id": "decouvrir",
+      "num": 2,
+      "nom": "Découvrir",
+      "sous": "Trouver des problèmes que personne n’avait posés",
+      "phrase": "La curiosité pousse l’exploration hors des grandes routes, autour des pensées qui résistent ou sans raison ; un rapprochement inattendu révèle une question ; formulée, elle devient un but nouveau. La jauge d’ébullition mesure ce bouillonnement et le pondère.",
+      "apporte": "Des destinations nouvelles : problèmes cachés, contradictions, possibilités d’amélioration.",
+      "sans": "Un système très efficace sur les problèmes qu’on lui donne, incapable d’en trouver un seul par lui-même.",
+      "ia": "Un agent qui se fixe ses propres buts, poussé par une récompense de curiosité.",
+      "chemin": [
+        "curiosite>exploration",
+        "dosage>exploration",
+        "routage>exploration",
+        "assemblage>exploration",
+        "exploration>ebullition",
+        "decouverte>ebullition",
+        "ebullition>dosage",
+        "exploration>decouverte",
+        "exploration>projection",
+        "projection>decouverte",
+        "decouverte>reformulation",
+        "reformulation>contexte",
+        "reformulation>projection",
+        "decouverte>curiosite",
+        "metaapprentissage>curiosite"
+      ]
+    },
+    {
+      "id": "trier",
+      "num": 3,
+      "nom": "Trier",
+      "sous": "Dérouler les conséquences d’une idée et décider où investir",
+      "phrase": "La projection fait pousser l’arbre ; l’évaluation estime chaque branche ; l’allocation tranche : développer, connecter, réserver, élaguer ou tester.",
+      "apporte": "Le discernement : distinguer une idée féconde d’une association simplement inhabituelle, sans tout explorer.",
+      "sans": "Soit l’épuisement, à vouloir tout explorer. Soit l’arbitraire, à choisir sans avoir regardé où mène l’idée.",
+      "ia": "Une recherche arborescente guidée par une critique, avec un contrôleur qui décide où dépenser le calcul.",
+      "chemin": [
+        "routage>projection",
+        "exploration>projection",
+        "projection>evaluation",
+        "evaluation>allocation",
+        "budget>allocation",
+        "allocation>projection",
+        "allocation>exploration",
+        "allocation>reserve",
+        "representations>reserve",
+        "reserve>projection",
+        "allocation>elagage",
+        "elagage>budget",
+        "allocation>test",
+        "projection>decouverte"
+      ]
+    },
+    {
+      "id": "anticiper",
+      "num": 4,
+      "nom": "Anticiper",
+      "sous": "Préparer le réseau avant que le besoin se présente",
+      "phrase": "La projection signale des besoins possibles ; chaque préparation est évaluée comme un pari ; les plus prometteuses sont amorcées, ébauchées ou protégées.",
+      "apporte": "De l’avance : quand la situation arrive, une partie du chemin est déjà faite.",
+      "sans": "Un réseau toujours en retard d’un problème, qui ne se réorganise qu’après avoir échoué.",
+      "ia": "Des phases hors ligne où le réseau s’entraîne sur des situations simulées, choisies pour leur utilité attendue.",
+      "chemin": [
+        "projection>anticipation",
+        "evaluation>anticipation",
+        "exploration>anticipation",
+        "dosage>anticipation",
+        "anticipation>routage",
+        "anticipation>plasticite",
+        "anticipation>restructuration",
+        "anticipation>entretien",
+        "retour>anticipation",
+        "metaapprentissage>anticipation"
+      ]
+    },
+    {
+      "id": "apprendre",
+      "num": 5,
+      "nom": "Apprendre",
+      "sous": "Inscrire l’expérience dans le réseau, sans tout entretenir ni tout réécrire",
+      "phrase": "L’usage et le résultat disent quoi renforcer ; la consolidation protège les acquis ; l’entretien, inégal, garde les sentiers à bas coût ; à la longue, le plan lui-même change.",
+      "apporte": "Une carte qui s’améliore : plus rapide là où l’on passe souvent, encore praticable ailleurs.",
+      "sans": "Un système qui refait indéfiniment les mêmes raisonnements, ou qui oublie l’ancien à chaque nouveauté.",
+      "ia": "L’apprentissage continu : mise à jour des poids, protection des acquis, parcimonie sous budget.",
+      "chemin": [
+        "test>retour",
+        "routage>plasticite",
+        "retour>plasticite",
+        "metaplasticite>plasticite",
+        "plasticite>connexions",
+        "retour>consolidation",
+        "consolidation>connexions",
+        "consolidation>plasticite",
+        "routage>entretien",
+        "anticipation>entretien",
+        "budget>entretien",
+        "entretien>connexions",
+        "plasticite>restructuration",
+        "assemblage>restructuration",
+        "restructuration>connexions",
+        "restructuration>representations",
+        "connexions>routage"
+      ]
+    },
+    {
+      "id": "ameliorer",
+      "num": 6,
+      "nom": "S’améliorer",
+      "sous": "Régler sa propre manière de penser et d’apprendre",
+      "phrase": "Les erreurs de confiance et de sélection remontent ; la métacognition ajuste les décisions en cours ; le méta-apprentissage révise critères, dosage, anticipation et plasticité.",
+      "apporte": "Le progrès du second ordre : mieux choisir quoi apprendre, quoi explorer, quand s’arrêter.",
+      "sans": "Un système qui apprend, mais toujours de la même façon, et répète les mêmes erreurs de jugement.",
+      "ia": "Une boucle externe d’optimisation qui règle les hyperparamètres de la boucle interne.",
+      "chemin": [
+        "retour>metacognition",
+        "budget>metacognition",
+        "metacognition>evaluation",
+        "metacognition>allocation",
+        "budget>allocation",
+        "metacognition>dosage",
+        "budget>dosage",
+        "restructuration>ebullition",
+        "metaapprentissage>ebullition",
+        "ebullition>dosage",
+        "dosage>exploitation",
+        "dosage>exploration",
+        "dosage>anticipation",
+        "metacognition>metaapprentissage",
+        "retour>metaapprentissage",
+        "metaapprentissage>evaluation",
+        "metaapprentissage>dosage",
+        "metaapprentissage>anticipation",
+        "metaapprentissage>curiosite",
+        "metaapprentissage>metaplasticite",
+        "metaplasticite>plasticite"
+      ]
+    }
+  ],
+  "principes": [
+    {
+      "titre": "Le trafic n’est pas la route",
+      "texte": "Mobiliser une connaissance est instantané et ne laisse pas forcément de trace ; modifier le réseau est lent. Le modèle sépare routage, plasticité et restructuration."
+    },
+    {
+      "titre": "Déclasser n’est pas effacer",
+      "texte": "Une voie peu entretenue reste empruntable. Une piste élaguée laisse intactes les connaissances qui l’avaient nourrie."
+    },
+    {
+      "titre": "Foisonnement n’est pas validité",
+      "texte": "Une idée fausse peut bourgeonner ; une idée féconde peut sembler pauvre. D’où plusieurs critères, et le passage par le réel."
+    },
+    {
+      "titre": "Une pensée est un assemblage",
+      "texte": "Elle tient plusieurs notions à la fois, souvent de plusieurs domaines, et les articule entre elles. Relier deux notions n’en est que le cas le plus simple."
+    },
+    {
+      "titre": "L’organisation prime sur la quantité",
+      "texte": "Ce n’est ni le réseau le plus dense ni le plus plastique qui l’emporte, mais celui qui fait communiquer les bonnes régions au bon moment."
+    },
+    {
+      "titre": "Les connaissances pertinentes, pas toutes",
+      "texte": "La mobilisation procède par élargissements successifs : d’abord le proche, puis le lointain si nécessaire."
+    },
+    {
+      "titre": "Tout a un coût",
+      "texte": "Entretenir, explorer, anticiper, se surveiller : chaque fonction puise dans le même budget."
+    },
+    {
+      "titre": "Pas de chef d’orchestre",
+      "texte": "Les fonctions du schéma ne sont ni des organes ni des modules. Ce sont des rôles, que des règles locales et des signaux diffus peuvent remplir."
+    },
+    {
+      "titre": "L’anticipation s’apprend",
+      "texte": "Préparer d’avance n’est rentable que si les paris sont corrigés par l’expérience."
+    }
+  ],
+  "nouveautes": [
+    {
+      "titre": "Les boucles deviennent visibles",
+      "texte": "La v1 montrait 21 fonctions et 48 liens à plat. La v2 les organise en six circuits que l’on peut isoler et voir circuler."
+    },
+    {
+      "titre": "Trois strates, trois vitesses",
+      "texte": "Réseau, circulation, régulation. Chaque lien porte son tempo : le temps d’une pensée, celui d’un apprentissage, celui d’une vie."
+    },
+    {
+      "titre": "Cinq fonctions ajoutées",
+      "texte": "Entretien différencié, Restructuration, Curiosité, Dosage de l’exploration ; et « Connaissances » scindé en Représentations et Connexions."
+    },
+    {
+      "titre": "Deux fonctions ajoutées depuis",
+      "texte": "Assemblage : une pensée tient plusieurs notions à la fois et les articule en toile. Jauge d’ébullition : le système mesure sa propre effervescence et la pondère."
+    },
+    {
+      "titre": "Trois sortes d’erreurs",
+      "texte": "Prédiction, sélection, confiance : le retour d’expérience n’alimente pas les mêmes boucles selon l’erreur."
+    },
+    {
+      "titre": "Les trois vues n’en font qu’une",
+      "texte": "Le réseau de routes et l’arbre d’une idée sont des zooms du système, reliés fonction par fonction, et se déroulent étape par étape."
+    },
+    {
+      "titre": "Un pont vers les réseaux artificiels",
+      "texte": "Chaque fonction a un équivalent candidat ; les étiquettes du schéma peuvent basculer sur cette lecture."
+    },
+    {
+      "titre": "Chaque fiche dit ce qui est solide",
+      "texte": "Mécanisme étudié, plausible, ou hypothèse propre au modèle."
+    }
+  ],
+  "questions": [
+    "Quelle part d’énergie réserver aux pistes qui semblent sans intérêt, et comment la faire varier selon le contexte ?",
+    "Comment distinguer une découverte féconde d’une association simplement inhabituelle, sans écarter trop tôt les idées qui ne révèlent leur valeur que plus tard ?",
+    "Comment estimer la probabilité et le bénéfice d’une liaison qui n’a encore jamais servi ?",
+    "Quel signal tient lieu de « retour » pour une exploration sans but ?",
+    "Quelles règles locales suffisent à produire ces fonctions sans chef d’orchestre ?",
+    "L’assemblage apporte-t-il plus que la somme des mécanismes pris un à un ?",
+    "Combien de notions une pensée peut-elle tenir ensemble, et que devient ce qui dépasse ?",
+    "Quel niveau d’ébullition convient, et selon quoi doit-il varier ?"
+  ],
+  "routes": {
+    "budget": 54,
+    "domaines": {
+      "bio": {
+        "nom": "Biologie",
+        "teinte": "a"
+      },
+      "flu": {
+        "nom": "Mécanique des fluides",
+        "teinte": "b"
+      },
+      "log": {
+        "nom": "Logistique",
+        "teinte": "c"
+      },
+      "neuf": {
+        "nom": "Notion nouvelle",
+        "teinte": "n"
+      }
+    },
+    "classes": [
+      {
+        "max": 0.75,
+        "nom": "Trace",
+        "texte": "Presque effacée, encore sur la carte."
+      },
+      {
+        "max": 1.5,
+        "nom": "Sentier",
+        "texte": "Liaison présente, rarement empruntée."
+      },
+      {
+        "max": 2.5,
+        "nom": "Route",
+        "texte": "Liaison disponible, empruntée de temps en temps."
+      },
+      {
+        "max": 3.5,
+        "nom": "Voie renforcée",
+        "texte": "Liaison régulière, bien entretenue."
+      },
+      {
+        "max": 9,
+        "nom": "Autoroute",
+        "texte": "Liaison familière, rapide, coûteuse à entretenir."
+      }
+    ],
+    "villes": [
+      {
+        "id": "sang",
+        "nom": "Circulation sanguine",
+        "domaine": "bio",
+        "pos": [
+          -4.6,
+          0.7,
+          -0.5
+        ],
+        "carrefour": true,
+        "texte": "Carrefour du domaine biologique : presque tout ce qu’on sait du sang passe par ici."
+      },
+      {
+        "id": "vaisseaux",
+        "nom": "Vaisseaux",
+        "domaine": "bio",
+        "pos": [
+          -6.8,
+          -0.3,
+          1
+        ],
+        "texte": "Les conduits : artères, veines, capillaires."
+      },
+      {
+        "id": "coeur",
+        "nom": "Cœur",
+        "domaine": "bio",
+        "pos": [
+          -6.4,
+          1,
+          -2.8
+        ],
+        "texte": "La pompe qui met le sang en mouvement."
+      },
+      {
+        "id": "regulation",
+        "nom": "Régulation du débit",
+        "domaine": "bio",
+        "pos": [
+          -3.5,
+          -1,
+          -2.9
+        ],
+        "texte": "Les vaisseaux changent de diamètre selon les besoins des tissus."
+      },
+      {
+        "id": "ecoulement",
+        "nom": "Écoulement",
+        "domaine": "flu",
+        "pos": [
+          -0.5,
+          0.6,
+          2.7
+        ],
+        "carrefour": true,
+        "texte": "Carrefour de la mécanique des fluides : comment un fluide se déplace dans un conduit."
+      },
+      {
+        "id": "pression",
+        "nom": "Pression",
+        "domaine": "flu",
+        "pos": [
+          -1.9,
+          -0.6,
+          5
+        ],
+        "texte": "Ce qui pousse le fluide."
+      },
+      {
+        "id": "debit",
+        "nom": "Débit",
+        "domaine": "flu",
+        "pos": [
+          1.7,
+          1,
+          4.7
+        ],
+        "texte": "La quantité qui passe par unité de temps."
+      },
+      {
+        "id": "goulot",
+        "nom": "Goulot d’étranglement",
+        "domaine": "flu",
+        "pos": [
+          1.7,
+          -0.7,
+          2.2
+        ],
+        "texte": "Un rétrécissement qui limite tout le flux en amont."
+      },
+      {
+        "id": "transport",
+        "nom": "Transport",
+        "domaine": "log",
+        "pos": [
+          4.7,
+          0.7,
+          -0.7
+        ],
+        "carrefour": true,
+        "texte": "Carrefour du domaine logistique : acheminer des marchandises d’un point à un autre."
+      },
+      {
+        "id": "congestion",
+        "nom": "Congestion",
+        "domaine": "log",
+        "pos": [
+          4.4,
+          -0.5,
+          1.6
+        ],
+        "texte": "Trop de trafic pour la capacité de la voie : le bouchon."
+      },
+      {
+        "id": "repartition",
+        "nom": "Répartition des flux",
+        "domaine": "log",
+        "pos": [
+          3.6,
+          -1,
+          -3.2
+        ],
+        "texte": "Distribuer le trafic entre plusieurs itinéraires."
+      },
+      {
+        "id": "entrepot",
+        "nom": "Entrepôt",
+        "domaine": "log",
+        "pos": [
+          7,
+          0.2,
+          -2.3
+        ],
+        "texte": "Un point de stockage et d’échange."
+      },
+      {
+        "id": "question",
+        "nom": "Question nouvelle",
+        "nomEtape": {
+          "7": "Régulation des flux"
+        },
+        "domaine": "neuf",
+        "pos": [
+          0.1,
+          3.3,
+          -1.4
+        ],
+        "de": 3,
+        "carrefourDe": 7,
+        "texte": "« Si les réseaux logistiques s’organisent pour éviter la congestion, comment le réseau sanguin s’y prend-il, et peut-on s’en inspirer ? » D’abord une question. Puis, à force de servir, une notion à part entière."
+      }
+    ],
+    "voies": [
+      {
+        "a": "sang",
+        "b": "vaisseaux",
+        "l": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "id": "sang-vaisseaux"
+      },
+      {
+        "a": "sang",
+        "b": "coeur",
+        "l": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "id": "sang-coeur"
+      },
+      {
+        "a": "sang",
+        "b": "regulation",
+        "l": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3.2,
+          3.2,
+          3.2
+        ],
+        "id": "sang-regulation"
+      },
+      {
+        "a": "vaisseaux",
+        "b": "regulation",
+        "l": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1.5,
+          1.2
+        ],
+        "id": "vaisseaux-regulation"
+      },
+      {
+        "a": "coeur",
+        "b": "regulation",
+        "l": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0.5,
+          0.4
+        ],
+        "id": "coeur-regulation"
+      },
+      {
+        "a": "ecoulement",
+        "b": "pression",
+        "l": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "id": "ecoulement-pression"
+      },
+      {
+        "a": "ecoulement",
+        "b": "debit",
+        "l": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "id": "ecoulement-debit"
+      },
+      {
+        "a": "debit",
+        "b": "goulot",
+        "l": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3.2,
+          3.2,
+          3.2
+        ],
+        "id": "debit-goulot"
+      },
+      {
+        "a": "pression",
+        "b": "goulot",
+        "l": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1.4,
+          1
+        ],
+        "id": "pression-goulot"
+      },
+      {
+        "a": "pression",
+        "b": "debit",
+        "l": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0.5,
+          0.4
+        ],
+        "id": "pression-debit"
+      },
+      {
+        "a": "transport",
+        "b": "congestion",
+        "l": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "id": "transport-congestion"
+      },
+      {
+        "a": "transport",
+        "b": "entrepot",
+        "l": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          2.6,
+          2.4
+        ],
+        "id": "transport-entrepot"
+      },
+      {
+        "a": "congestion",
+        "b": "repartition",
+        "l": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3.4,
+          3.4,
+          3.4
+        ],
+        "id": "congestion-repartition"
+      },
+      {
+        "a": "transport",
+        "b": "repartition",
+        "l": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1.6,
+          1.2
+        ],
+        "id": "transport-repartition"
+      },
+      {
+        "a": "entrepot",
+        "b": "repartition",
+        "l": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0.5,
+          0.4
+        ],
+        "id": "entrepot-repartition"
+      },
+      {
+        "a": "sang",
+        "b": "ecoulement",
+        "trans": true,
+        "l": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          2.4,
+          2.4,
+          2
+        ],
+        "id": "sang-ecoulement"
+      },
+      {
+        "a": "goulot",
+        "b": "congestion",
+        "trans": true,
+        "l": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          2.6,
+          2.6,
+          2
+        ],
+        "id": "goulot-congestion"
+      },
+      {
+        "a": "debit",
+        "b": "transport",
+        "trans": true,
+        "l": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0.6,
+          0
+        ],
+        "id": "debit-transport"
+      },
+      {
+        "a": "goulot",
+        "b": "question",
+        "trans": true,
+        "l": [
+          0,
+          0,
+          0,
+          0.6,
+          0.6,
+          1.4,
+          1.4,
+          1.8
+        ],
+        "id": "goulot-question"
+      },
+      {
+        "a": "congestion",
+        "b": "question",
+        "trans": true,
+        "l": [
+          0,
+          0,
+          0,
+          0.6,
+          0.6,
+          1.4,
+          1.4,
+          1.8
+        ],
+        "id": "congestion-question"
+      },
+      {
+        "a": "regulation",
+        "b": "repartition",
+        "trans": true,
+        "l": [
+          0,
+          0,
+          0,
+          0,
+          "e",
+          2.2,
+          2.2,
+          1.6
+        ],
+        "id": "regulation-repartition"
+      },
+      {
+        "a": "question",
+        "b": "regulation",
+        "trans": true,
+        "l": [
+          0,
+          0,
+          0,
+          0,
+          "e",
+          1.6,
+          1.6,
+          3
+        ],
+        "id": "question-regulation"
+      },
+      {
+        "a": "question",
+        "b": "repartition",
+        "trans": true,
+        "l": [
+          0,
+          0,
+          0,
+          0,
+          "e",
+          1.6,
+          1.6,
+          3
+        ],
+        "id": "question-repartition"
+      },
+      {
+        "a": "question",
+        "b": "ecoulement",
+        "trans": true,
+        "l": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        "id": "question-ecoulement"
+      }
+    ],
+    "etapes": [
+      {
+        "titre": "Le réseau au repos",
+        "court": "Au repos",
+        "texte": "Trois domaines de connaissances, reliés à l’intérieur par de grandes routes et entre eux par quelques sentiers. Tout est là, même ce qui ne sert presque jamais. Les villes les plus reliées, circulation sanguine, écoulement et transport, sont les carrefours.",
+        "fonctions": [
+          "representations",
+          "connexions"
+        ],
+        "trafic": []
+      },
+      {
+        "titre": "Résoudre : le trafic prend l’autoroute",
+        "court": "Résoudre",
+        "texte": "Un problème connu de logistique. Le routage ouvre les grandes routes du domaine ; le trafic passe, puis s’arrête. Aucune route n’a changé de largeur : on a réglé la circulation, pas la chaussée.",
+        "fonctions": [
+          "contexte",
+          "routage",
+          "exploitation"
+        ],
+        "trafic": [
+          [
+            "entrepot",
+            "transport",
+            "congestion",
+            "repartition"
+          ]
+        ]
+      },
+      {
+        "titre": "Explorer : un sentier improbable",
+        "court": "Explorer",
+        "texte": "Sans but précis, la pensée quitte les grandes routes : le sang circule comme un fluide… un fluide ralentit dans un goulot… un goulot, c’est un bouchon. Trois domaines viennent d’être traversés par deux chemins de terre.",
+        "fonctions": [
+          "curiosite",
+          "exploration",
+          "routage"
+        ],
+        "trafic": [
+          [
+            "coeur",
+            "sang",
+            "ecoulement",
+            "debit",
+            "goulot",
+            "congestion"
+          ]
+        ]
+      },
+      {
+        "titre": "Découvrir : une question que personne ne posait",
+        "court": "Découvrir",
+        "texte": "Le rapprochement fait apparaître une question : si les réseaux logistiques s’organisent pour éviter la congestion, comment le réseau sanguin s’y prend-il, et peut-on s’en inspirer ? Ce n’est pas une solution. C’est une destination nouvelle.",
+        "fonctions": [
+          "decouverte",
+          "reformulation",
+          "contexte"
+        ],
+        "trafic": [
+          [
+            "goulot",
+            "question"
+          ],
+          [
+            "congestion",
+            "question"
+          ]
+        ]
+      },
+      {
+        "titre": "Anticiper : ébaucher avant le besoin",
+        "court": "Anticiper",
+        "texte": "Aucun projet ne l’exige encore, mais la question vaut un pari. En pensée, le système ébauche les liaisons qui serviraient à y répondre. En pointillés : des voies préparées, pas encore construites. Chaque ébauche est un pari : probabilité d’utilité × bénéfice, moins le coût d’entretien et le risque de brouiller l’existant.",
+        "fonctions": [
+          "projection",
+          "anticipation"
+        ],
+        "trafic": [
+          [
+            "question",
+            "regulation"
+          ],
+          [
+            "question",
+            "repartition"
+          ],
+          [
+            "regulation",
+            "repartition"
+          ]
+        ],
+        "leger": true
+      },
+      {
+        "titre": "Tester, puis consolider",
+        "court": "Consolider",
+        "texte": "Le problème se présente pour de bon, et l’idée résiste à l’épreuve. Le retour est favorable : les sentiers empruntés deviennent des routes, l’ébauche devient une voie. Le réseau vient de s’enrichir, et son coût d’entretien dépasse le budget.",
+        "fonctions": [
+          "test",
+          "retour",
+          "plasticite",
+          "consolidation"
+        ],
+        "trafic": [
+          [
+            "sang",
+            "regulation",
+            "repartition",
+            "congestion"
+          ],
+          [
+            "sang",
+            "ecoulement",
+            "debit",
+            "goulot",
+            "congestion"
+          ]
+        ]
+      },
+      {
+        "titre": "Entretenir inégalement",
+        "court": "Entretenir",
+        "texte": "Le temps passe, et chaque route coûte à garder. Les voies qui servent gardent leur largeur ; les autres s’amincissent. Un sentier coûte peu : tant qu’il sert de temps en temps, il reste sur la carte, et c’est peut-être lui qui servira au prochain rapprochement.",
+        "fonctions": [
+          "entretien",
+          "budget"
+        ],
+        "trafic": []
+      },
+      {
+        "titre": "Restructurer : une ville de plus",
+        "court": "Restructurer",
+        "texte": "À force de servir, le rapprochement devient une notion à part entière : « régulation des flux ». Elle n’appartient à aucun des trois domaines et les relie tous : c’est un nouveau carrefour. Le réseau n’a pas seulement de meilleures routes ; il a une ville de plus, et quelques raccourcis devenus inutiles sont déclassés.",
+        "fonctions": [
+          "restructuration",
+          "representations"
+        ],
+        "trafic": [
+          [
+            "regulation",
+            "question",
+            "repartition"
+          ],
+          [
+            "goulot",
+            "question",
+            "ecoulement"
+          ]
+        ]
+      }
+    ]
+  },
+  "arbre": {
+    "idee": "Et si un réseau logistique se régulait comme un réseau sanguin ?",
+    "criteres": [
+      {
+        "id": "coherence",
+        "nom": "Cohérence",
+        "question": "Est-ce compatible avec ce qu’on sait de fiable ?"
+      },
+      {
+        "id": "explication",
+        "nom": "Pouvoir explicatif",
+        "question": "Cela explique-t-il quelque chose de mal compris ?"
+      },
+      {
+        "id": "fecondite",
+        "nom": "Fécondité",
+        "question": "Quelles questions et possibilités cela ouvre-t-il ?"
+      },
+      {
+        "id": "transversalite",
+        "nom": "Transversalité",
+        "question": "Cela relie-t-il des domaines éloignés ?"
+      },
+      {
+        "id": "verifiabilite",
+        "nom": "Vérifiabilité",
+        "question": "Peut-on en tester une conséquence ?"
+      }
+    ],
+    "destins": {
+      "tronc": {
+        "nom": "Tronc",
+        "teinte": "n"
+      },
+      "developper": {
+        "nom": "Développer",
+        "teinte": "a",
+        "regle": "Valeur élevée, jugement assez sûr : on investit."
+      },
+      "connecter": {
+        "nom": "Connecter",
+        "teinte": "b",
+        "regle": "Seule, la piste est mince ; croisée avec une autre, elle peut donner du neuf."
+      },
+      "reserver": {
+        "nom": "Réserver",
+        "teinte": "n",
+        "regle": "Valeur faible mais jugement incertain : on garde à bas coût."
+      },
+      "elaguer": {
+        "nom": "Élaguer",
+        "teinte": "n",
+        "regle": "Valeur faible et jugement sûr : on cesse d’investir."
+      },
+      "fragile": {
+        "nom": "Tester d’abord",
+        "teinte": "c",
+        "regle": "Beaucoup de branches, aucune prise sur le réel : à tester avant d’investir."
+      }
+    },
+    "branches": {
+      "A": {
+        "nom": "Des voies qui se dilatent",
+        "destin": "developper",
+        "decide": 3,
+        "scores": [
+          4,
+          3,
+          3,
+          2,
+          4
+        ],
+        "incertitude": "faible",
+        "cout": "moyen",
+        "verdict": "Cohérente, explicative, testable : on développe."
+      },
+      "B": {
+        "nom": "Une régulation sans centre",
+        "destin": "connecter",
+        "decide": 4,
+        "scores": [
+          3,
+          2,
+          3,
+          4,
+          2
+        ],
+        "incertitude": "moyenne",
+        "cout": "moyen",
+        "verdict": "Très transversale mais mince : on la croise avec un autre domaine."
+      },
+      "C": {
+        "nom": "L’entrepôt comme organe",
+        "destin": "reserver",
+        "decide": 5,
+        "scores": [
+          2,
+          2,
+          2,
+          3,
+          1
+        ],
+        "incertitude": "forte",
+        "cout": "élevé",
+        "verdict": "On ne sait pas, et le savoir coûterait cher : on réserve."
+      },
+      "D": {
+        "nom": "Camions = globules",
+        "destin": "elaguer",
+        "decide": 6,
+        "scores": [
+          1,
+          0,
+          1,
+          1,
+          0
+        ],
+        "incertitude": "faible",
+        "cout": "faible",
+        "verdict": "Pauvre, et on en est sûr : on élague."
+      },
+      "E": {
+        "nom": "Tout réseau est un organisme",
+        "destin": "fragile",
+        "decide": 3,
+        "scores": [
+          1,
+          1,
+          4,
+          4,
+          0
+        ],
+        "incertitude": "forte",
+        "cout": "élevé",
+        "verdict": "Foisonne dans tous les sens sans se laisser vérifier : à tester avant d’investir."
+      }
+    },
+    "noeuds": [
+      {
+        "id": "idee",
+        "nom": "Idée de départ",
+        "pos": [
+          0,
+          -4.4,
+          0
+        ],
+        "de": 0,
+        "branche": null,
+        "texte": "« Et si un réseau logistique se régulait comme un réseau sanguin ? » Un rapprochement né de l’exploration libre. À ce stade, personne ne sait ce qu’il vaut."
+      },
+      {
+        "id": "implications",
+        "nom": "Premières implications",
+        "pos": [
+          0,
+          -1.9,
+          0
+        ],
+        "de": 1,
+        "branche": null,
+        "texte": "Que s’ensuivrait-il si c’était vrai ? La projection déroule les premières conséquences : c’est d’ici que partent les branches."
+      },
+      {
+        "id": "a1",
+        "nom": "Des voies qui se dilatent",
+        "pos": [
+          -3.6,
+          -0.2,
+          -1.4
+        ],
+        "de": 1,
+        "branche": "A",
+        "texte": "Les vaisseaux adaptent leur diamètre au besoin. Transposé : des voies dont la capacité varie selon le trafic. Cohérent avec ce qu’on sait des deux domaines, et vérifiable."
+      },
+      {
+        "id": "a2",
+        "nom": "Hypothèse testable",
+        "pos": [
+          -5.8,
+          1.5,
+          -2.2
+        ],
+        "de": 3,
+        "branche": "A",
+        "texte": "« Des voies à capacité variable réduisent les bouchons autour d’un entrepôt. » L’intuition est devenue une affirmation que l’on peut mettre à l’épreuve."
+      },
+      {
+        "id": "a3",
+        "nom": "Test à concevoir",
+        "pos": [
+          -6.9,
+          3.3,
+          -1.3
+        ],
+        "de": 3,
+        "branche": "A",
+        "texte": "Simuler le quartier avec et sans voies variables. Le résultat reviendra vers l’évaluation et vers le réseau de connaissances."
+      },
+      {
+        "id": "a4",
+        "nom": "Problème révélé",
+        "pos": [
+          -3.7,
+          2.5,
+          -3.6
+        ],
+        "de": 3,
+        "branche": "A",
+        "texte": "En déroulant la piste, une question surgit : qui décide d’ouvrir une voie, et sur quel signal ? L’idée de départ ne la contenait pas. La projection vient de trouver un problème."
+      },
+      {
+        "id": "b1",
+        "nom": "Une régulation sans centre",
+        "pos": [
+          3.1,
+          -0.1,
+          -2.4
+        ],
+        "de": 1,
+        "branche": "B",
+        "texte": "Le réseau sanguin n’a pas de poste de commande : chaque vaisseau réagit à ce qui se passe chez lui. Seule, la remarque est mince."
+      },
+      {
+        "id": "b2",
+        "nom": "Autre domaine",
+        "pos": [
+          5.8,
+          1.5,
+          -3.7
+        ],
+        "de": 4,
+        "branche": "B",
+        "texte": "Les réseaux informatiques savent déjà faire cela : chaque nœud choisit sa route d’après l’état de ses voisins. Une connaissance venue d’ailleurs apporte un outil."
+      },
+      {
+        "id": "b3",
+        "nom": "Recombinaison",
+        "pos": [
+          0.6,
+          3.8,
+          -4.1
+        ],
+        "de": 4,
+        "branche": "B",
+        "texte": "Le problème révélé par la première branche (« qui décide ? ») rencontre l’outil de la deuxième (« personne : chacun localement »). L’idée qui en sort n’était dans aucune des deux."
+      },
+      {
+        "id": "c1",
+        "nom": "L’entrepôt comme organe",
+        "pos": [
+          -3.3,
+          -0.3,
+          2
+        ],
+        "de": 1,
+        "branche": "C",
+        "texte": "Un entrepôt joue-t-il, pour un réseau logistique, le rôle d’un organe qui stocke ? Peut-être. Trop peu d’éléments pour juger, et une étude coûteuse pour le savoir."
+      },
+      {
+        "id": "c2",
+        "nom": "Mise en réserve",
+        "pos": [
+          -5.4,
+          1.2,
+          3.1
+        ],
+        "de": 5,
+        "branche": "C",
+        "texte": "La piste est rangée avec la raison du doute. Elle ne consomme presque plus rien, et reste retrouvable."
+      },
+      {
+        "id": "cn",
+        "nom": "Connaissance nouvelle",
+        "pos": [
+          -6.6,
+          3,
+          1.8
+        ],
+        "de": 8,
+        "branche": "C",
+        "externe": true,
+        "texte": "Une lecture, des mois plus tard : certains organes, comme la rate, gardent du sang en réserve et le libèrent à l’effort."
+      },
+      {
+        "id": "c3",
+        "nom": "Reprise",
+        "pos": [
+          -4.2,
+          3.1,
+          3.6
+        ],
+        "de": 8,
+        "branche": "C",
+        "texte": "La connaissance nouvelle redonne de la valeur à la piste dormante : des stocks tampons, libérés quand le trafic monte. Elle revient dans la boucle de projection."
+      },
+      {
+        "id": "d1",
+        "nom": "Camions = globules",
+        "pos": [
+          3.3,
+          -0.5,
+          2
+        ],
+        "de": 1,
+        "branche": "D",
+        "texte": "Les camions seraient les globules du réseau. L’image est plaisante, mais elle n’explique rien et ne prédit rien."
+      },
+      {
+        "id": "d2",
+        "nom": "Arrêt",
+        "pos": [
+          5,
+          0.5,
+          2.9
+        ],
+        "de": 3,
+        "branche": "D",
+        "texte": "Chaque pas ouvre moins que le précédent : la branche s’amincit. L’investissement s’arrête ici. Rien n’est effacé de ce qu’on sait des camions ou des globules."
+      },
+      {
+        "id": "e1",
+        "nom": "Tout réseau est un organisme",
+        "pos": [
+          0.3,
+          -0.1,
+          4
+        ],
+        "de": 1,
+        "branche": "E",
+        "texte": "L’idée bourgeonne dans tous les sens (villes, internet, économie…) sans qu’aucune de ses conséquences se laisse vérifier."
+      },
+      {
+        "id": "e2",
+        "pos": [
+          -1.4,
+          1.3,
+          5.4
+        ],
+        "de": 3,
+        "branche": "E"
+      },
+      {
+        "id": "e3",
+        "pos": [
+          -0.4,
+          1.9,
+          6.1
+        ],
+        "de": 3,
+        "branche": "E"
+      },
+      {
+        "id": "e4",
+        "pos": [
+          0.9,
+          2,
+          5.9
+        ],
+        "de": 4,
+        "branche": "E"
+      },
+      {
+        "id": "e5",
+        "pos": [
+          1.9,
+          1.3,
+          5.2
+        ],
+        "de": 4,
+        "branche": "E"
+      },
+      {
+        "id": "e6",
+        "pos": [
+          0.3,
+          1,
+          6.7
+        ],
+        "de": 5,
+        "branche": "E"
+      },
+      {
+        "id": "e7",
+        "pos": [
+          -1.3,
+          0.6,
+          6.4
+        ],
+        "de": 6,
+        "branche": "E"
+      },
+      {
+        "id": "criteres",
+        "nom": "Critères d’évaluation",
+        "pos": [
+          6.4,
+          -2.6,
+          0.4
+        ],
+        "de": 2,
+        "branche": null,
+        "regulateur": true,
+        "texte": "Cinq critères notés, plus l’incertitude du jugement et le coût d’aller plus loin. Leur poids n’est pas fixe : il se règle avec l’expérience."
+      }
+    ],
+    "segments": [
+      {
+        "a": "idee",
+        "b": "implications",
+        "r": [
+          0.3,
+          0.22
+        ],
+        "destin": "tronc",
+        "k": [
+          0.7,
+          1,
+          1,
+          1.1,
+          1.2,
+          1.2,
+          1.2,
+          1.3,
+          1.35,
+          1.35
+        ],
+        "m": "nnnnnnnnnn",
+        "id": "idee-implications"
+      },
+      {
+        "a": "implications",
+        "b": "a1",
+        "r": [
+          0.17,
+          0.13
+        ],
+        "destin": "developper",
+        "k": [
+          0,
+          0.7,
+          0.7,
+          1.2,
+          1.2,
+          1.2,
+          1.2,
+          1.5,
+          1.5,
+          1.5
+        ],
+        "m": "nnnnnnnvvv",
+        "id": "implications-a1"
+      },
+      {
+        "a": "a1",
+        "b": "a2",
+        "r": [
+          0.12,
+          0.09
+        ],
+        "destin": "developper",
+        "k": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1.3,
+          1.3,
+          1.3
+        ],
+        "m": "nnnnnnnvvv",
+        "id": "a1-a2"
+      },
+      {
+        "a": "a2",
+        "b": "a3",
+        "r": [
+          0.08,
+          0.06
+        ],
+        "destin": "developper",
+        "k": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1.3,
+          1.3,
+          1.3
+        ],
+        "m": "nnnnnnnvvv",
+        "id": "a2-a3"
+      },
+      {
+        "a": "a1",
+        "b": "a4",
+        "r": [
+          0.1,
+          0.07
+        ],
+        "destin": "developper",
+        "k": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1.1,
+          1.1,
+          1.1
+        ],
+        "m": "nnnnnnnnnn",
+        "id": "a1-a4"
+      },
+      {
+        "a": "implications",
+        "b": "b1",
+        "r": [
+          0.15,
+          0.11
+        ],
+        "destin": "connecter",
+        "k": [
+          0,
+          0.7,
+          0.7,
+          0.7,
+          1.2,
+          1.2,
+          1.2,
+          1.2,
+          1.2,
+          1.2
+        ],
+        "m": "nnnnnnnnnn",
+        "id": "implications-b1"
+      },
+      {
+        "a": "b1",
+        "b": "b2",
+        "r": [
+          0.1,
+          0.07
+        ],
+        "destin": "connecter",
+        "k": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "m": "nnnnnnnnnn",
+        "id": "b1-b2"
+      },
+      {
+        "a": "b2",
+        "b": "b3",
+        "r": [
+          0.07,
+          0.055
+        ],
+        "destin": "connecter",
+        "k": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "m": "nnnnnnnnnn",
+        "id": "b2-b3"
+      },
+      {
+        "a": "a4",
+        "b": "b3",
+        "r": [
+          0.06,
+          0.055
+        ],
+        "destin": "connecter",
+        "pont": true,
+        "k": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "m": "nnnnnnnnnn",
+        "id": "a4-b3"
+      },
+      {
+        "a": "implications",
+        "b": "c1",
+        "r": [
+          0.14,
+          0.1
+        ],
+        "destin": "reserver",
+        "k": [
+          0,
+          0.7,
+          0.7,
+          0.7,
+          0.7,
+          0.5,
+          0.5,
+          0.5,
+          1.1,
+          1.1
+        ],
+        "m": "nnnnnrrrnn",
+        "id": "implications-c1"
+      },
+      {
+        "a": "c1",
+        "b": "c2",
+        "r": [
+          0.08,
+          0.06
+        ],
+        "destin": "reserver",
+        "k": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.7,
+          0.7,
+          0.7,
+          1.1,
+          1.1
+        ],
+        "m": "nnnnnrrrnn",
+        "id": "c1-c2"
+      },
+      {
+        "a": "c2",
+        "b": "c3",
+        "r": [
+          0.07,
+          0.05
+        ],
+        "destin": "reserver",
+        "k": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "m": "nnnnnnnnnn",
+        "id": "c2-c3"
+      },
+      {
+        "a": "cn",
+        "b": "c2",
+        "r": [
+          0.045,
+          0.045
+        ],
+        "destin": "reserver",
+        "apport": true,
+        "k": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "m": "nnnnnnnnnn",
+        "id": "cn-c2"
+      },
+      {
+        "a": "implications",
+        "b": "d1",
+        "r": [
+          0.14,
+          0.08
+        ],
+        "destin": "elaguer",
+        "k": [
+          0,
+          0.7,
+          0.7,
+          0.7,
+          0.7,
+          0.7,
+          0.45,
+          0.45,
+          0.45,
+          0.45
+        ],
+        "m": "nnnnnnxxxx",
+        "id": "implications-d1"
+      },
+      {
+        "a": "d1",
+        "b": "d2",
+        "r": [
+          0.07,
+          0.006
+        ],
+        "destin": "elaguer",
+        "k": [
+          0,
+          0,
+          0,
+          0.85,
+          0.85,
+          0.85,
+          0.6,
+          0.6,
+          0.6,
+          0.6
+        ],
+        "m": "nnnnnnxxxx",
+        "id": "d1-d2"
+      },
+      {
+        "a": "implications",
+        "b": "e1",
+        "r": [
+          0.15,
+          0.11
+        ],
+        "destin": "fragile",
+        "k": [
+          0,
+          0.7,
+          0.7,
+          0.9,
+          1.1,
+          1.2,
+          1.3,
+          0.6,
+          0.6,
+          0.6
+        ],
+        "m": "nnnnnnnfff",
+        "id": "implications-e1"
+      },
+      {
+        "a": "e1",
+        "b": "e2",
+        "r": [
+          0.06,
+          0.02
+        ],
+        "destin": "fragile",
+        "k": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0.6,
+          0.6,
+          0.6
+        ],
+        "m": "nnnnnnnfff",
+        "id": "e1-e2"
+      },
+      {
+        "a": "e1",
+        "b": "e3",
+        "r": [
+          0.06,
+          0.02
+        ],
+        "destin": "fragile",
+        "k": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0.6,
+          0.6,
+          0.6
+        ],
+        "m": "nnnnnnnfff",
+        "id": "e1-e3"
+      },
+      {
+        "a": "e1",
+        "b": "e4",
+        "r": [
+          0.06,
+          0.02
+        ],
+        "destin": "fragile",
+        "k": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0.6,
+          0.6,
+          0.6
+        ],
+        "m": "nnnnnnnfff",
+        "id": "e1-e4"
+      },
+      {
+        "a": "e1",
+        "b": "e5",
+        "r": [
+          0.06,
+          0.02
+        ],
+        "destin": "fragile",
+        "k": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0.6,
+          0.6,
+          0.6
+        ],
+        "m": "nnnnnnnfff",
+        "id": "e1-e5"
+      },
+      {
+        "a": "e1",
+        "b": "e6",
+        "r": [
+          0.06,
+          0.02
+        ],
+        "destin": "fragile",
+        "k": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0.6,
+          0.6,
+          0.6
+        ],
+        "m": "nnnnnnnfff",
+        "id": "e1-e6"
+      },
+      {
+        "a": "e1",
+        "b": "e7",
+        "r": [
+          0.06,
+          0.02
+        ],
+        "destin": "fragile",
+        "k": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0.6,
+          0.6,
+          0.6
+        ],
+        "m": "nnnnnnnfff",
+        "id": "e1-e7"
+      },
+      {
+        "a": "criteres",
+        "b": "a1",
+        "r": [
+          0.03,
+          0.03
+        ],
+        "destin": "tronc",
+        "critere": true,
+        "k": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "m": "nnnnnnnnnn",
+        "id": "criteres-a1"
+      },
+      {
+        "a": "criteres",
+        "b": "b1",
+        "r": [
+          0.03,
+          0.03
+        ],
+        "destin": "tronc",
+        "critere": true,
+        "k": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "m": "nnnnnnnnnn",
+        "id": "criteres-b1"
+      },
+      {
+        "a": "criteres",
+        "b": "c1",
+        "r": [
+          0.03,
+          0.03
+        ],
+        "destin": "tronc",
+        "critere": true,
+        "k": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "m": "nnnnnnnnnn",
+        "id": "criteres-c1"
+      },
+      {
+        "a": "criteres",
+        "b": "d1",
+        "r": [
+          0.03,
+          0.03
+        ],
+        "destin": "tronc",
+        "critere": true,
+        "k": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "m": "nnnnnnnnnn",
+        "id": "criteres-d1"
+      },
+      {
+        "a": "criteres",
+        "b": "e1",
+        "r": [
+          0.03,
+          0.03
+        ],
+        "destin": "tronc",
+        "critere": true,
+        "k": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "m": "nnnnnnnnnn",
+        "id": "criteres-e1"
+      }
+    ],
+    "etapes": [
+      {
+        "titre": "Une idée",
+        "court": "Idée",
+        "texte": "Tout part d’un rapprochement : « et si un réseau logistique se régulait comme un réseau sanguin ? ». Pour l’instant, c’est un tronc sans branches : rien ne dit encore ce que vaut l’idée.",
+        "fonctions": [
+          "exploration",
+          "decouverte"
+        ]
+      },
+      {
+        "titre": "Projeter",
+        "court": "Projeter",
+        "texte": "La projection déroule les premières conséquences. Cinq directions apparaissent. Impossible de toutes les suivre jusqu’au bout : il va falloir choisir.",
+        "fonctions": [
+          "projection",
+          "routage"
+        ]
+      },
+      {
+        "titre": "Évaluer",
+        "court": "Évaluer",
+        "texte": "Chaque piste est estimée sur plusieurs critères, avec une marge d’incertitude. Cliquez une branche pour voir son profil. L’évaluation ne tranche pas : elle éclaire.",
+        "fonctions": [
+          "evaluation",
+          "metacognition"
+        ]
+      },
+      {
+        "titre": "Développer",
+        "court": "Développer",
+        "texte": "« Des voies qui se dilatent » : cohérent, explicatif, testable. La piste reçoit des ressources. Elle se ramifie, produit une hypothèse testable, et révèle un problème qu’on n’avait pas vu.",
+        "fonctions": [
+          "allocation",
+          "projection"
+        ]
+      },
+      {
+        "titre": "Connecter",
+        "court": "Connecter",
+        "texte": "« Une régulation sans centre » : seule, la piste est mince. Rapprochée d’un autre domaine, puis du problème révélé par la première branche, elle donne une idée que ni l’une ni l’autre ne contenait.",
+        "fonctions": [
+          "allocation",
+          "exploration"
+        ]
+      },
+      {
+        "titre": "Réserver",
+        "court": "Réserver",
+        "texte": "« L’entrepôt comme organe » : on ne sait pas, et le savoir coûterait une étude entière. La piste est mise en réserve avec la raison du doute : ni validée, ni rejetée.",
+        "fonctions": [
+          "allocation",
+          "reserve"
+        ]
+      },
+      {
+        "titre": "Élaguer",
+        "court": "Élaguer",
+        "texte": "« Camions = globules » : chaque pas ouvre moins que le précédent. La branche s’amincit ; l’impasse est reconnue avant d’avoir tout exploré. On cesse d’investir, sans rien effacer de ce qu’on sait.",
+        "fonctions": [
+          "allocation",
+          "elagage"
+        ]
+      },
+      {
+        "titre": "Tester",
+        "court": "Tester",
+        "texte": "Le réel répond. Les voies variables réduisent bien les bouchons en simulation : la branche est confirmée. La piste « tout réseau est un organisme », elle, foisonnait, et ne résiste à aucun test précis. Foisonnement n’est pas validité.",
+        "fonctions": [
+          "test",
+          "retour"
+        ]
+      },
+      {
+        "titre": "Reprendre",
+        "court": "Reprendre",
+        "texte": "Des mois plus tard, une lecture : certains organes gardent du sang en réserve et le libèrent à l’effort. La piste dormante prend soudain de la valeur. Elle sort de réserve et rejoint l’arbre.",
+        "fonctions": [
+          "reserve",
+          "representations",
+          "projection"
+        ]
+      },
+      {
+        "titre": "Faire le bilan",
+        "court": "Bilan",
+        "texte": "Le système relit ses choix. Élaguer « camions-globules » : bonne décision. Mais la piste réservée a failli être perdue, et la piste foisonnante a coûté cher avant d’être testée. Deux leçons : garder plus volontiers les pistes transversales ; tester plus tôt ce qui bourgeonne sans se laisser vérifier. Les critères de tri viennent de changer.",
+        "fonctions": [
+          "retour",
+          "metacognition",
+          "metaapprentissage"
+        ]
+      }
+    ]
+  },
+  "parcours": [
+    {
+      "scene": "systeme",
+      "titre": "Trois strates, six boucles",
+      "texte": "Ce schéma décrit une intelligence qui ne se contente pas de résoudre : elle explore, découvre, anticipe et se réorganise. En bas, le réseau de connaissances et ses chantiers. Au milieu, la circulation des idées. En haut, ce qui règle l’ensemble. La pensée va de gauche à droite ; l’expérience revient par le bas, où elle transforme le réseau, et par le haut, où elle transforme la manière de penser."
+    },
+    {
+      "scene": "routes",
+      "etape": 0,
+      "titre": "Un réseau de routes inégales",
+      "texte": "Entrons dans la strate du bas. Les connaissances forment un réseau de transport : des autoroutes entre les notions qu’on associe sans cesse, des sentiers entre celles qu’on ne rapproche presque jamais. Rien n’oblige à entretenir toutes les routes avec la même énergie, et rien n’oblige à supprimer celles qui servent peu."
+    },
+    {
+      "scene": "routes",
+      "etape": 1,
+      "titre": "Résoudre : le trafic prend l’autoroute",
+      "texte": "Un problème connu arrive. Le trafic passe par les grandes routes du domaine, puis s’arrête. Remarquez que rien n’a changé dans le réseau : mobiliser une connaissance n’est pas modifier une route."
+    },
+    {
+      "scene": "routes",
+      "etape": 2,
+      "titre": "Explorer : un sentier improbable",
+      "texte": "Aucun problème à résoudre cette fois. Par curiosité, la pensée emprunte deux chemins de terre et traverse trois domaines : sang, fluide, bouchon. La plupart de ces promenades ne donnent rien. Celle-ci, si."
+    },
+    {
+      "scene": "routes",
+      "etape": 3,
+      "titre": "Découvrir : une question nouvelle",
+      "texte": "Le rapprochement ne fournit pas une réponse : il fait apparaître une question que personne n’avait posée. C’est l’idée centrale du modèle. Une intelligence supérieure ne résout pas seulement les problèmes : elle les trouve."
+    },
+    {
+      "scene": "systeme",
+      "boucle": "decouvrir",
+      "titre": "La boucle de découverte",
+      "texte": "Sur le schéma d’ensemble, voici le circuit qui vient de tourner. La curiosité pousse l’exploration ; l’exploration révèle une étrangeté ; la reformulation en fait un problème bien posé, qui devient un but. Sans cette boucle, le système serait excellent sur les problèmes qu’on lui donne, et incapable d’en trouver un seul."
+    },
+    {
+      "scene": "arbre",
+      "etape": 1,
+      "titre": "Projeter : l’arbre des conséquences",
+      "texte": "Que vaut cette idée ? Pour le savoir, le système en déroule les conséquences. Une idée féconde se ramifie : un tronc, de grosses branches, puis de petites. Tout explorer est impossible : il faut trier en cours de route."
+    },
+    {
+      "scene": "arbre",
+      "etape": 4,
+      "titre": "Développer, connecter",
+      "texte": "Deux pistes reçoivent des ressources. La première se développe et révèle un problème imprévu. La seconde, trop mince seule, est croisée avec un autre domaine. Leur rencontre produit une idée qui n’était dans aucune des deux."
+    },
+    {
+      "scene": "arbre",
+      "etape": 6,
+      "titre": "Réserver, élaguer",
+      "texte": "Deux autres pistes ne sont pas poursuivies, pour des raisons opposées. L’une est mise en réserve parce qu’on ne sait pas la juger. L’autre est élaguée parce qu’on sait qu’elle est pauvre : sa branche s’amincit à chaque pas. Dans les deux cas, rien n’est effacé."
+    },
+    {
+      "scene": "arbre",
+      "etape": 7,
+      "titre": "Foisonnement n’est pas validité",
+      "texte": "La cinquième piste bourgeonnait plus que toutes les autres. Mise à l’épreuve, elle ne tient pas. C’est le garde-fou le plus important du tri : le nombre de branches ne dit rien de leur solidité. D’où plusieurs critères, et le passage par le réel."
+    },
+    {
+      "scene": "routes",
+      "etape": 4,
+      "titre": "Anticiper : l’ébauche avant le besoin",
+      "texte": "Retour au réseau. La question trouvée vaut un pari : en pensée, le système prépare les liaisons qui serviraient à y répondre, avant qu’aucun projet ne l’exige. C’est le second pari du modèle : un cerveau performant ébauche ses restructurations avant qu’elles deviennent nécessaires."
+    },
+    {
+      "scene": "routes",
+      "etape": 5,
+      "titre": "Tester, puis apprendre",
+      "texte": "Le problème se présente, l’idée tient. Le trafic passe par les sentiers et par l’ébauche, et cette fois le réseau change : ce qui a servi s’élargit. Regardez la jauge : le réseau enrichi coûte plus cher à entretenir que le budget ne le permet."
+    },
+    {
+      "scene": "routes",
+      "etape": 6,
+      "titre": "Entretenir inégalement",
+      "texte": "L’entretien ramène le coût sous le budget sans rien supprimer d’un coup : les voies peu utiles s’amincissent, et un sentier qui sert de temps en temps reste sur la carte. C’est l’intuition de départ : un réseau qui n’entretient pas toutes ses routes avec la même énergie."
+    },
+    {
+      "scene": "routes",
+      "etape": 7,
+      "titre": "Une ville de plus",
+      "texte": "Dernier chantier, le plus lent. La question est devenue une notion, « régulation des flux », qui relie les trois domaines. Le système n’a pas seulement appris de meilleures routes entre ses idées : il a appris une idée nouvelle."
+    },
+    {
+      "scene": "arbre",
+      "etape": 9,
+      "titre": "Reprendre une piste, tirer les leçons",
+      "texte": "Deux choses se sont passées dans l’arbre. Une connaissance nouvelle a réveillé la piste en réserve. Et le système a relu ses propres choix : il gardera plus volontiers les pistes transversales, et testera plus tôt ce qui foisonne."
+    },
+    {
+      "scene": "systeme",
+      "boucle": "ameliorer",
+      "titre": "La boucle d’amélioration",
+      "texte": "Ce bilan est la boucle du haut. Les erreurs de confiance et de sélection remontent ; la métacognition ajuste les décisions en cours ; le méta-apprentissage révise les critères, le dosage de l’exploration, l’anticipation et la plasticité. Le système n’apprend plus seulement à résoudre : il apprend à mieux choisir quoi explorer."
+    },
+    {
+      "scene": "systeme",
+      "etiquettes": "ia",
+      "titre": "Vers un réseau artificiel",
+      "texte": "Chaque fonction a un équivalent candidat dans les réseaux de neurones artificiels : les étiquettes viennent de basculer sur cette lecture. Ce ne sont pas des recettes, mais des points de départ. Ouvrez une fiche pour le détail, ou revenez aux concepts avec le sélecteur « Étiquettes »."
+    },
+    {
+      "scene": "maquette",
+      "titre": "Voir les règles tourner",
+      "texte": "Dernière vue : une maquette exécutable. Un millier de notions, chacune avec son nom, rangées en domaines ; deux domaines sont liés quand leurs notions se supposent, comme la farine et le blé. Des pensées qui en tiennent plusieurs à la fois et les articulent en toile (leurs notions s’allument en bleu), des besoins qui naissent et s’éteignent, des carrefours qui saturent, et un système dont une part de l’activité reste libre : elle tâtonne, explore, divague, forme des notions nouvelles (en orange, à la surface, entre les domaines qu’elles relient) et se règle elle-même. Une jauge mesure cette ébullition. Lancez la simulation, puis changez les réglages pour voir ce que chaque mécanisme coûte et ce qu’il rapporte. C’est un jouet : il montre dans quelles conditions un mécanisme paie, pas que le modèle est vrai."
+    }
+  ]
+}

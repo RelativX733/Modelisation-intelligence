@@ -1,0 +1,815 @@
+# Maquette exécutable — les règles du réseau, dans un univers vaste
+
+Le modèle décrit des règles : une pensée tient plusieurs notions ensemble et les articule autour de quelques notions centrales, chaque articulation prend le chemin le moins coûteux, ce qui sert s’élargit, garder une route se paie, un carrefour a ses limites, et une part de l’activité reste libre pour chercher des liaisons, en préparer d’avance, former des notions nouvelles et se régler elle-même. Cette maquette programme ces règles dans un monde simulé, pour deux usages :
+
+- **voir** le réseau se transformer (onglet « Maquette » de la page) ;
+- **mesurer** ce que chaque mécanisme apporte, en le retirant et en comparant.
+
+C’est un jouet. Il ne dit pas si le modèle est vrai du cerveau. Il dit si ses règles tiennent debout une fois programmées, et dans quelles conditions chacune paie.
+
+**Ce que cette version représente du modèle, et ce qu’elle n’en représente pas.** Elle a été refaite plusieurs fois, chaque fois parce qu’une prémisse du modèle manquait.
+
+| Prémisse du modèle | Dans la maquette |
+|---|---|
+| Garder une liaison coûte, selon sa largeur et par sa seule existence | Oui : un prix par unité de largeur, un forfait par route, un plafond, et cinq règles d’entretien au choix, dont l’élagage |
+| Beaucoup de notions, rien qui change à heure fixe | Oui : 960 notions par défaut (288, 480 ou 960 dans la page, soit trois, cinq ou dix familles de la carte ; 1 920 dans les mesures, avec une carte tirée au hasard) ; chaque besoin naît et s’éteint à son rythme |
+| Le système ne consacre jamais tout à une tâche : une part tâtonne, explore, divague | Oui : trois formes d’activité libre, permanentes |
+| Une pensée ne relie pas deux notions : elle en articule beaucoup entre elles | Oui : une pensée tient de 3 à 16 notions, d’un à quatre domaines, par une toile d’articulations. Toutes sont traitées dans le même pas. Deux limites : la toile est donnée par le monde, et tenir beaucoup de notions à la fois ne coûte rien en soi |
+| Deux domaines dont les notions se supposent sont liés d’emblée : avoir ces notions, c’est déjà avoir le lien | Oui, depuis cette version : le monde est bâti sur une carte des liens entre domaines, écrite notion par notion. La chimie tient à la physique par « molécule » et « masse », le calendrier au travail par « semaine » et « réunion ». Ces liens de base sont des routes dès le départ, et le restent : faute d’usage, une telle route rétrécit jusqu’à un sentier, mais ne se ferme pas. Chaque domaine est organisé autour de sa notion centrale. Une limite : la carte est écrite à la main, et le moteur ne comprend pas le sens des mots |
+| Certaines notions sont centrales : les pensées s’articulent autour d’elles et y reviennent souvent | Oui : dans chaque domaine les notions ont un rang. Une pensée prend plus volontiers les plus centrales, et tisse sa toile autour d’elles. Le réseau de départ est organisé autour de la plus centrale de chaque domaine ; la section 5.8 mesure ce qui se passe quand il ne l’est pas. Une limite : le rang d’une notion est écrit dans la carte, et ne change pas |
+| L’activité libre forme des notions nouvelles, qui font le pont et s’articulent avec les autres | Oui. Une idée naît de plusieurs notions d’une pensée, et plusieurs s’y relient. Elle ne vaut pourtant ici que par les articulations qu’elle raccourcit ou qu’elle décharge |
+| Les notions sont séparées : une seule notion ne peut pas les relier toutes | Oui : chaque notion est portée par quelques unités, et ne se relie qu’à celles qui en partagent |
+| Un carrefour a des limites pour traiter l’information et pour la distribuer | Oui : une capacité de traitement et une capacité de distribution, pour toute notion. Les notions centrales butent sur la seconde |
+| Le système mesure son ébullition intellectuelle, et la pondère | Oui : une jauge de 0 à 100, faite de cinq signes pondérés, et une pondération qui tempère ou relance la part libre |
+| Couche 1 : représentations, connexions, plasticité, restructuration, consolidation, entretien, réserve | Oui, sauf la fusion et le redécoupage des notions |
+| Couche 3 : curiosité, dosage, jauge d’ébullition, métacognition, méta-apprentissage, métaplasticité, ressources limitées | Oui, chacune sous une forme simple (section 3) |
+| Couche 2 : assemblage, routage, exploration ; projection en arbre, évaluation, tri des pistes, action, test, retour d’expérience | En partie : l’assemblage, le routage, l’exploration, une projection chiffrée et l’anticipation. Pas l’arbre des idées, ni le tri, ni l’action et son retour |
+| Une trouvaille fait naître des questions nouvelles | Non. C’est la limite principale (section 7) |
+
+Les versions précédentes sont archivées : `archives/petit-monde` (24 notions), `archives/monde-vaste-v4` (480 notions, sans unités ni régulation ni limites aux carrefours), `archives/monde-vaste-v5` (960 notions, où une demande était une file de quatre notions) et `archives/monde-vaste-v6` (des pensées en toile, mais sans notion centrale : chaque notion y tenait à une, deux ou trois autres). `archives/monde-vaste-v7-noms-abstraits` garde la page d’avant les noms concrets, où une notion s’appelait « A2 » et une idée « idée 18 ».
+
+**La carte.** Chaque notion, chaque domaine et chaque idée porte un nom concret : « pain », Boulangerie, « levain × marée ». Ces noms ne sont plus un simple habillage : l’architecture du monde vient d’une carte écrite avec eux, qui dit quels domaines sont liés, et par quelles notions (section 2). Dans la version précédente, cette architecture venait de la place des domaines sur une sphère : un domaine était relié à son plus proche voisin, quel qu’il soit. `archives/monde-vaste-v7` garde cette version et ses mesures.
+
+Pour une explication pas à pas, avec des schémas : onglet « Maquette » de la page, bloc « Comprendre la maquette ».
+
+## Les mots de la maquette
+
+| Mot | Sens |
+|---|---|
+| Notion | Un point du schéma : une connaissance, qui porte un nom : « pain », « marée ». Le monde en compte 960 par défaut. |
+| Unité | Ce qui porte une notion. Chaque notion en a 6 à elle, plus une par lien de la carte qui la réunit à une notion d’un autre domaine. Deux notions qui partagent une unité peuvent être reliées directement ; les autres, non. |
+| Domaine | Douze notions qui vont ensemble : elles partagent une unité. Il y en a 80 : Boulangerie, Océan, Astronomie. |
+| Famille | Huit domaines apparentés : « Cuisine et maison », « Terre et climat ». Il y en a dix. Plus de la moitié des liens de base réunissent deux domaines d’une même famille. Un monde plus petit prend les premières familles. |
+| Carte | Ce qui dit quels domaines sont liés, et par quelles notions. Elle est écrite à la main, dans `source/vocabulaire.js`. Toute l’architecture du monde en découle. |
+| Lien de base | Un lien de la carte qui va de soi : avoir les deux notions, c’est déjà l’avoir. La farine et le blé, la molécule et l’atome. Il y en a 207. Ce sont des routes dès le départ, et elles le restent : faute d’usage, une telle route rétrécit jusqu’à un sentier, mais ne se ferme pas. |
+| Rapprochement | Un lien de la carte que rien n’impose : le miel et le sucre, le renard et la fable. Il y en a 142. Le système ne les connaît pas au départ ; il peut les trouver. |
+| Domaines liés, à deux pas, sans lien | Liés : un lien de la carte les réunit. À deux pas : deux liens de base y mènent, aucun lien direct. Sans lien : ni l’un ni l’autre. |
+| Charnière | Les deux notions par lesquelles une pensée passe d’un domaine à un domaine lié : celles du lien. |
+| Pensée | Plusieurs notions à tenir ensemble, et les articulations qu’il faut faire entre elles. De 3 à 16 notions, d’un à quatre domaines. |
+| Articulation | Deux notions d’une pensée qui doivent se tenir. Une pensée de sept notions en demande huit en moyenne. |
+| Toile | L’ensemble des articulations d’une pensée. |
+| Notion centrale | Une notion que les pensées prennent souvent, et autour de laquelle les autres s’articulent. Dans une pensée, elle tient à quatre autres en moyenne, parfois à onze ; les autres tiennent le plus souvent à une ou deux. |
+| Rang | La place d’une notion dans son domaine, de la plus centrale (rang 1) à la moins centrale (rang 12). Son poids vaut 1 divisé par son rang. |
+| Besoin | Une pensée que le monde demande régulièrement. Il naît, dure, décline et disparaît. |
+| Demande | Ce qui arrive à un pas donné : une pensée à faire, celle d’un besoin ou une pensée inédite. |
+| Notion de passage | Une notion par laquelle une articulation passe, sans faire partie de la pensée. |
+| Carrefour | Toute notion par laquelle des articulations passent sans s’y arrêter. Au départ, ce sont la notion centrale de chaque domaine, d’où partent ses routes, et les notions qui portent un lien de base vers un autre domaine. |
+| Route, voie, liaison | Une association entre deux notions. |
+| Largeur | L’état d’une route, de 0 à 4. Plus elle est large, moins elle coûte à traverser, et plus elle coûte à garder. |
+| Solidité | Ce qu’une route a gagné à force de servir, de 0 à 1. Une route solide s’érode moins vite. |
+| Pas | L’instant élémentaire de la simulation : une pensée entière, avec toutes ses articulations, et l’activité libre qui l’accompagne. |
+| Tour | Le nombre de pas qu’il faut pour que chaque besoin habituel revienne une fois en moyenne : 290 pas dans le monde de départ. Les durées et les prix sont donnés en tours. |
+| Trafic | Le nombre d’articulations que le monde demande, par notion et par tour : 2,1. C’est lui qui fixe le nombre de besoins : à trafic égal, des pensées plus amples sont moins nombreuses. |
+| Foyer | Le domaine qui concentre une part des pensées à un moment donné : le fil dominant. Il se déplace. |
+| Effort | Ce que coûte une pensée : pour chacune de ses articulations, les routes traversées, plus la traversée des carrefours chargés. C’est l’unité de mesure de toute la maquette. |
+| Dépense | Tout ce que le système dépense à un pas, en unités d’effort : la pensée, l’activité libre, les chantiers et l’entretien. |
+| Charge | Le nombre de passages qu’une notion traite par tour, quand elle sert de passage. |
+| Capacité de traitement | La charge qu’une notion supporte sans peine. Au-delà, elle ralentit tout ce qui passe par elle. |
+| Capacité de distribution | La largeur totale des routes qu’une même notion peut entretenir. |
+| Activité libre | La part de l’activité qui ne répond pas à la pensée du moment. Elle prend trois formes. |
+| Tâtonner | Chercher de quoi raccourcir une articulation qui revient et qui passe par un détour. |
+| Explorer | Essayer une liaison entre deux notions quelconques, sans raison. |
+| Divaguer | Partir d’une notion qui vient de servir, suivre ses routes, puis se demander si le départ et l’arrivée iraient ensemble. |
+| Notion créée, idée | Une notion que le système forme lui-même, avec quelques unités prises aux notions d’une pensée qu’il n’arrivait pas à articuler. Elle porte le nom des deux notions dont le rapprochement l’a fait naître : « levain × marée ». |
+| Pont, travée, nœud | Une idée reliée à deux notions fait un pont entre elles ; chacune de ses routes est une travée. Avec trois routes ou plus, c’est un nœud où plusieurs notions s’articulent. |
+| Plasticité | Une route empruntée s’élargit, tant que cela vaut son entretien. |
+| Entretien | Ce que coûte le fait de garder les routes : leur largeur totale multipliée par le prix, plus un forfait par route. |
+| Plafond | La largeur totale que le système ne peut pas dépasser, quels que soient les prix. |
+| Au juste prix | La règle d’entretien de départ : chaque route garde la largeur où sa dernière unité rapporte autant qu’elle coûte. |
+| Élagage dur | Une autre règle : supprimer des routes entières, les moins utilisées d’abord. |
+| Fermeture | La décision de retirer une route de la carte parce qu’elle coûte plus que le détour qu’elle évite. La liaison reste connue. La route d’un lien de base ne se ferme pas. |
+| Improviser | Emprunter une liaison connue mais sans route. Possible, mais lent : l’effort est de 4. |
+| Essai | Rapprocher deux notions pour savoir si elles peuvent être reliées. |
+| Chantier | Construire une route avant que le trafic l’exige. |
+| Projection | Le calcul qui décide si une liaison, ou un pont, mérite un chantier. |
+| Réserve | La mémoire des liaisons trouvées mais pas construites, des routes fermées et des idées qui n’ont pas encore servi. Elle ne coûte rien. |
+| Dosage | Le réglage de la part libre selon le contexte. |
+| Part réservée | Le minimum qu’une forme d’activité libre garde, même quand elle ne rapporte pas : un quart de son réglage de départ. |
+| Jauge d’ébullition | Une lecture, de 0 à 100, de l’activité qui cherche et qui invente. |
+| Signe | Une des cinq mesures que la jauge réunit : agitation, naissances, trouvailles, chantiers, étonnement. Chacun a un poids. |
+| Pondération | Le régulateur qui tient la jauge autour d’un niveau visé : il tempère toute la part libre quand elle le dépasse, la relance quand elle est en dessous. |
+| Indice | Un signal qui annonce un besoin à naître, à tort ou à raison. |
+| Témoin | Dans la page, un système jumeau sans aucune activité libre : il consacre tout aux pensées demandées. |
+| Monde | La carte, plus un tirage au hasard : quelles unités, quels besoins, quelles pensées. La carte est la même d’un monde à l’autre ; le tirage change. |
+| Variante | Le modèle complet privé d’un mécanisme, ou réglé autrement, pour mesurer ce que cela change. |
+
+## 1. Ce que la maquette dit, en bref
+
+Dans le monde de départ : 960 notions en 80 domaines, bâtis sur la carte. Tous les liens de base sont des routes dès le début, et le restent ; chaque domaine est organisé autour de sa notion centrale. Les carrefours ont des limites. Une pensée réunit 6,6 notions en moyenne, tenues par 7,5 articulations.
+
+**Ce que la nouvelle architecture change aux résultats.** Dans la version précédente, le monde de départ était un arbre de ponts posés d’après la géométrie, et les routes d’un domaine partaient d’une notion quelconque. Le système devait presque tout construire : sans création de notions, la dépense doublait ; sans activité libre, elle était multipliée par six. Dans un monde cohérent, ce qui va de soi est déjà relié. Le système a moins à inventer, et les mêmes mécanismes rapportent moins : 5 % pour la création, 18 % pour l’ensemble de l’activité libre. Les anciens chiffres devaient donc beaucoup à un départ incohérent. Les sections 5.7 et 5.8 redonnent des mondes peu reliés ou plus dispersés, où ces mécanismes comptent davantage.
+
+- **Le réseau doit pouvoir changer.** Figé, sans plasticité ni activité libre, il dépense 57 % de plus.
+- **Chercher autour d’un problème qui revient est ce qui rapporte le plus.** Sans tâtonnement, +15,3 % (± 0,7). Sans aucune activité libre, +17,9 % (± 1,0).
+- **Construire avant le trafic paie** : +10,5 % (± 0,4) sans projection ni chantiers.
+- **Créer des notions rapporte 5 %** (± 0,3) dans le monde de départ. Davantage quand les pensées sont plus lointaines (9 %), quand aucune liaison directe n’est possible entre deux domaines (10 %), et quand le monde est peu relié au départ (9 %). Si les deux se cumulent, un monde peu relié et aucune liaison directe possible, s’en priver multiplie la dépense par quatre.
+- **Ce qui va de soi reste relié.** Un lien de base ne se ferme jamais : faute d’usage, sa route rétrécit jusqu’à un sentier. Après 150 tours, sur 207 routes de base, de 52 à 62 ne sont plus que des sentiers, selon le monde, et de 41 à 53 sont devenues des autoroutes. Les laisser se fermer comme les autres fait économiser 0,4 % (± 0,1) : le système en fermerait alors 83 dans le premier monde.
+- **Le système retrouve une part des rapprochements de la carte.** En 150 tours, il en trouve de 36 à 37 sur 142, et de 18 à 25 deviennent des routes.
+- **Une pensée s’organise autour d’une notion centrale.** La notion la plus articulée d’une pensée tient à 4,1 autres en moyenne, et 56 % des articulations de la pensée passent par elle.
+- **Les notions centrales portent le réseau, et butent sur leurs limites.** La notion la plus centrale de chaque domaine figure dans 56 % des articulations. Elle garde 9 routes en moyenne, 13 pour la mieux reliée, contre 1,7 pour une notion ordinaire. 55 % d’entre elles ont atteint ce qu’un carrefour peut distribuer.
+- **Organiser un domaine autour de sa notion centrale vaut 8 %.** Si les routes de départ partent d’une notion quelconque, le système se réorganise, mais dépense 7,6 % de plus sur 100 tours (section 5.8).
+- **Des notions centrales rendent la pensée moins coûteuse.** À trafic égal, une articulation coûte 12 % de moins que dans un monde où toutes les notions se valent (section 5.2).
+- **Plus les pensées sont complexes, plus les idées deviennent des nœuds.** Dans un monde de paires, 2 % des idées reliées ont trois routes ou plus. Dans un monde de files de quatre notions, 8 %. Dans le monde de départ, 32 %.
+- **L’exploration au hasard ne change rien de mesurable ; la divagation coûte un peu plus qu’elle ne rapporte (0,8 % ± 0,1).** Ces deux résultats contredisent le modèle ; la section 7 dit ce qui, dans la maquette, peut les expliquer.
+- **Aucune idée ne relie tout.** Une idée reliée touche 2,2 domaines en moyenne, quatre au plus, sur 80. 34 sont reliées en même temps, et 13 % des pensées passent par l’une d’elles.
+- **La jauge d’ébullition se lit à 51 quand le système se règle seul.** La forcer vers le bouillonnement coûte de 3 à 5 %. La forcer vers le calme change peu la dépense : pour un niveau visé de 20, rien de mesurable (−0,2 % ± 0,4) ; pour un niveau visé de 35, une économie de 0,8 % (± 0,1). La pondération rapporte 0,5 % (± 0,1) au réglage de départ ; elle fait gagner 6,0 % quand la part libre est réglée dix fois trop haut. Quand elle est réglée dix fois trop bas, l’effet n’est pas mesurable (section 5.5).
+- **Les limites des carrefours coûtent 7 % et répartissent le trafic.**
+- **La régulation rapporte 3 %.** Ce qui compte : méta-apprentissage (2,2 %), métacognition (0,4 %, à la limite du mesurable), pondération de l’ébullition (0,5 %). Ne changent rien de mesurable ici : dosage, curiosité, métaplasticité. La consolidation coûte un peu plus qu’elle ne rapporte (0,4 % ± 0,2, à la limite du mesurable), ce que le modèle n’attend pas.
+- **La réserve vaut 0,8 %, la fermeture des routes inutiles 1,3 %.** L’anticipation sur indices ne change rien de mesurable.
+- **Juger chaque route sur ce qu’elle rapporte reste la meilleure règle d’entretien.** Les quatre autres coûtent de 8 à 20 % de plus. Sous un plafond serré, la même largeur pour toutes coûte 40 % de plus et l’élagage dur 21 %.
+- **Plus l’univers est vaste, plus l’activité libre compte.** S’en priver coûte 6 % à 288 notions, 13 % à 480 notions, 17 % à 960 notions, 20 % à 1 920 (carte tirée au hasard).
+- **Les ordres de grandeur ne tiennent pas au détail de la carte.** Avec une carte tirée au hasard, de même densité, une articulation coûte 0,953 au lieu de 0,956 ; sur les mêmes 100 tours, la création vaut 2,8 % au lieu de 5,0 %, l’activité libre 13,7 % au lieu de 16,5 % (section 5.8).
+
+## 2. Le monde
+
+L’architecture du monde vient d’une carte, écrite à la main (`source/vocabulaire.js`). Elle dit quels domaines sont liés, et par quelles notions. Dans la version précédente, l’architecture venait de la géométrie : chaque domaine était relié au domaine le plus proche sur la sphère, par une notion quelconque. Le calendrier se retrouvait relié à la physique mais pas au travail, et la chimie sans lien avec la physique. C’était incohérent : avoir les notions de deux domaines qui se supposent, c’est déjà avoir un lien entre eux.
+
+**Les domaines.** 960 notions en 80 domaines de douze, rangés en dix familles.
+
+| Famille | Domaines |
+|---|---|
+| Cuisine et maison | Boulangerie, Cuisine, Maison, Potager, Vignoble, Fromagerie, Pâtisserie, Couture |
+| Nature vivante | Forêt, Faune, Élevage, Vie marine, Oiseaux, Insectes, Jardinage, Agriculture |
+| Terre et climat | Météo, Océan, Montagne, Géologie, Cours d’eau, Climats, Géographie, Cycle de l’eau |
+| Corps et santé | Anatomie, Médecine, Sport, Nutrition, Cinq sens, Génétique, Pharmacie, Âges de la vie |
+| Ciel et matière | Astronomie, Physique, Chimie, Électricité, Optique, Matière, Chaleur, Calendrier |
+| Techniques et transports | Bâtiment, Automobile, Navigation, Énergie, Rail, Aviation, Menuiserie, Métaux |
+| Nombres et machines | Calcul, Géométrie, Programmation, Internet, Algèbre, Robotique, Jeux, Télécoms |
+| Société | Finance, Justice, École, Commerce, Politique, Travail, Ville, Presse |
+| Histoire et cultures | Antiquité, Moyen Âge, Mythes, Écriture, Préhistoire, Découvertes, Conflits, Traditions |
+| Arts et langage | Musique, Peinture, Littérature, Langue, Théâtre, Cinéma, Danse, Photographie |
+
+Un monde plus petit prend les premières familles du tableau : les trois premières (288 notions) ou les cinq premières (480 notions). Elles sont rangées pour que chaque début de liste forme un monde qui se tient.
+
+**Les notions centrales.** Dans chaque domaine, les douze notions ont un rang. La notion de rang 1 pèse 1, celle de rang 2 pèse 1/2, celle de rang 3 pèse 1/3, et ainsi de suite jusqu’à 1/12. Ce poids sert deux fois : pour entrer dans une pensée, et, plus fortement encore (le poids est alors porté au cube), pour que les autres notions de la pensée viennent s’articuler à elle. Le nom suit le rang : en boulangerie, « pain », puis « farine », « pâte », « four », jusqu’à « boulanger ». Sur le schéma, la notion la plus centrale est au milieu de son domaine, et la taille d’un point dit son rang.
+
+**Les liens de la carte.** Un lien réunit deux domaines par deux notions précises, une de chaque côté. Il y en a deux sortes.
+
+- *Un lien de base* va de soi : avoir les deux notions, c’est déjà avoir le lien. « farine » et « blé » entre la boulangerie et l’agriculture, « molécule » et « atome » entre la chimie et la matière, « semaine » et « réunion » entre le calendrier et le travail. La carte en compte 207 : de 2 à 10 par domaine, 5 en moyenne. 109 réunissent deux domaines d’une même famille, 98 deux domaines de familles différentes.
+- *Un rapprochement* est possible sans que rien l’impose : « miel » et « sucre », « renard » et « fable », « aile » et « avion ». La carte en compte 142 : de 0 à 8 par domaine.
+
+Un domaine a ainsi de 4 à 15 liens. Deux exemples :
+
+| Domaine | Liens de base | Rapprochements |
+|---|---|---|
+| Chimie | molécule–atome (Matière), molécule–masse (Physique), combustion–flamme (Chaleur), hydrogène–eau (Cycle de l’eau), oxygène–poumon (Anatomie), molécule–médicament (Pharmacie), catalyseur–enzyme (Génétique), carbone–charbon (Énergie) | oxygène–feuille (Forêt), acide–digestion (Nutrition), mélange–recette (Cuisine), combustion–piston (Automobile) |
+| Calendrier | année–soleil (Astronomie), horloge–pendule (Physique), année–saison (Climats), heure–méridien (Géographie), minute–horaire (Rail), semaine–réunion (Travail), date–anniversaire (Traditions) | date–examen (École) |
+
+`node source/check-vocabulaire.mjs --liens` donne la liste complète, domaine par domaine. La fiche d’un domaine, dans la page, la montre aussi, avec ce que le système en a fait.
+
+**Au départ.**
+
+- *Dans un domaine*, les routes forment une étoile autour de la notion la plus centrale, et un anneau entre les autres : 22 routes de largeur 1,5. C’est autour de sa notion centrale qu’un savoir est organisé.
+- *Entre deux domaines*, chaque lien de base est une route de largeur 2 entre ses deux notions : 207 routes. Elles s’élargissent ou rétrécissent à l’usage comme les autres, mais ne se ferment jamais : ce qui va de soi reste relié, au moins par un sentier (largeur 1). Les rapprochements ne sont pas connus du système.
+
+**Les unités.** Chaque domaine a 16 unités. Chaque notion est portée par 6 unités à elle : la première de son domaine, commune à toutes ses notions, et cinq autres tirées au hasard dans son domaine. Deux notions qu’un lien de la carte réunit portent en plus une unité l’une de l’autre : la farine tient quelque chose du blé, le blé quelque chose de la farine. Une notion porte ainsi 6,7 unités en moyenne, 9 au plus.
+
+**Ce qui peut être relié.** Deux notions peuvent être reliées directement si elles partagent au moins une unité, et seulement dans ce cas. Dans un domaine, c’est toujours possible, et connu. Entre deux domaines liés, c’est possible autour des deux notions du lien : la notion d’en face, et celles de son domaine qui portent la même unité. Cela fait 8,5 paires de notions par lien en moyenne. Entre deux domaines que la carte ne lie pas, presque jamais : il faut que deux notions portent la même unité d’un troisième domaine. Sur l’ensemble des paires de notions de domaines différents, 0,69 % sont reliables. Le système ne sait pas lesquelles : il doit les rapprocher pour le découvrir. Un essai coûte 0,2.
+
+**Une pensée** a trois choses.
+
+- *Ses notions* : 3 au moins, 7 en moyenne au réglage, 16 au plus. Elles sont tirées selon leur centralité.
+- *Ses domaines* : un seul pour deux besoins sur trois ; sinon deux, parfois trois, rarement quatre (trois chances sur dix d’en ajouter un, à chaque fois). Le domaine ajouté est tiré parmi les domaines liés au précédent 65 fois sur 100 (un lien de base compte double), parmi les domaines à deux pas 25 fois sur 100, et parmi tous les domaines 10 fois sur 100. Mesuré sur les besoins de six mondes : le domaine ajouté tient au précédent par un lien de base 49 fois sur 100, par un rapprochement 17 fois, il est à deux pas 27 fois, et sans lien 7 fois. Au total, 58 % des pensées à plusieurs domaines ne réunissent que des domaines liés, 33 % en ont un à deux pas, 9 % en ont un sans aucun lien.
+- *Sa toile* : quelles notions s’articulent avec quelles autres. Chaque notion s’articule d’abord avec une de celles qui la précèdent : la précédente une fois sur quatre, sinon une autre, de son domaine si possible, choisie d’autant plus volontiers qu’elle est centrale. Cela tient la pensée d’un seul tenant : c’est un arbre. Puis des articulations s’ajoutent entre notions qui n’étaient pas encore articulées, quatre pour dix notions en moyenne, de nouveau vers les plus centrales.
+- *Ses charnières* : quand la pensée passe d’un domaine à un domaine lié, elle prend, quatre fois sur cinq, les deux notions du lien, et c’est par elles qu’elle s’articule : « pain, pâte, farine, blé, récolte, moisson », avec « farine–blé » pour charnière. Un peu plus d’un quart des articulations entre deux domaines sont des charnières (27 %) ; les autres réunissent deux notions que rien, dans la carte, ne rapproche.
+
+**Le reste du monde.**
+
+- **Une demande** présente une pensée. Le système fait chacune de ses articulations par le chemin le moins coûteux parmi les liaisons qu’il connaît, toutes dans le même pas.
+- **L’effort** d’une pensée additionne, pour chaque articulation, les liaisons traversées et la traversée des carrefours chargés (voir plus bas). Une liaison de largeur `w` se parcourt à la vitesse `0,25 + 1,1 × w^0,8` et coûte l’inverse. Une autoroute (largeur 4) coûte 0,28 ; un sentier (largeur 1) 0,74 ; une liaison connue mais sans route, qu’il faut improviser, coûte 4.
+- **Les besoins.** Le monde demande 2,1 articulations par notion et par tour. Avec des pensées de cette ampleur, cela fait 273 besoins : 183 dans un seul domaine, 90 entre plusieurs. Chacun a un poids tiré entre 0,5 et 1,5.
+- **Rien ne change à heure fixe.** Chaque besoin a sa durée de vie : 84 tours en moyenne entre domaines (de 42 à 126), quatre fois plus dans un domaine. Il monte pendant le premier dixième de sa vie, décline pendant le dernier, et un successeur naît dans le même domaine quand il s’éteint.
+- **Les indices.** Pendant les 8 tours qui précèdent la naissance d’un besoin entre domaines, le monde émet 6 indices en moyenne. Sept sur dix désignent une articulation de la pensée à naître, entre deux domaines ; les autres une paire quelconque.
+- **Le foyer.** À chaque instant, un domaine est le foyer de l’activité. Il change en moyenne tous les 2 tours, pour un domaine tiré au hasard.
+- **Les demandes.** À chaque pas : 40 fois sur 100, un besoin qui touche le foyer ; 6 fois sur 100, une pensée inédite, dont les notions viennent de domaines pris au hasard ; sinon, un besoin quelconque. Les tirages ne tiennent pas compte de ce que fait le système.
+- **L’entretien.** Garder une route coûte 0,133 d’effort par tour et par unité de largeur, plus un forfait de 0,133 par tour. La largeur totale est plafonnée à 6 par notion.
+- **Les carrefours.** Une notion traite 60 passages par tour sans peine, et ne peut entretenir plus de 30 de largeur de routes en tout.
+- **Sur la sphère.** Les domaines sont posés sur une sphère, et rangés pour que deux domaines liés soient aussi proches que possible. Tous ne peuvent pas être voisins : un peu plus de la moitié des liens de base réunissent deux domaines dont l’un est parmi les six plus proches de l’autre, et quelques-uns traversent le monde. La place d’un domaine ne joue aucun rôle dans les règles : elle ne sert qu’à dessiner.
+- **Les idées.** Une idée porte le nom des deux notions que le système n’arrivait pas à articuler quand elle est née : « miroir × équation ».
+
+Quatre conventions sont à connaître.
+
+**Le pas et le tour.** Un pas traite une pensée entière : toutes ses notions, toutes ses articulations. Ce qui se passe « en même temps » dans un cerveau devient ici la succession rapide de pensées entières. En un tour, le monde de départ présente 290 pensées, soit environ 1 900 notions réunies et 2 200 articulations. Compter en tours garde les mêmes prix et les mêmes durées quelle que soit la taille du monde, et quelle que soit l’ampleur des pensées.
+
+**Le trafic est fixé, pas le nombre de besoins.** Si l’on demande des pensées plus amples, le monde en compte moins, pour que le nombre d’articulations par tour reste le même. C’est ce qui permet de comparer des mondes de pensées simples et de pensées complexes (section 5.2).
+
+**La carte est de moi.** J’ai choisi les domaines, leurs notions et leur ordre, et jugé ce qui va de soi (un lien de base) et ce qui n’est qu’un rapprochement possible. Ma règle pour un lien de base : on ne pense pas l’une des deux notions sans l’autre. Soit l’une est une sorte de l’autre ou en est faite (un insecte est un animal, un glacier est fait de glace), soit l’une sert d’abord à l’autre (le four à la cuisson, la semaine aux réunions), soit un domaine fait partie de l’autre (l’optique, de la physique). J’ai relu aussi les liens absents. Dans une même famille, 109 paires de domaines sur 280 ont un lien de base, 15 un rapprochement seulement, et 156 n’ont aucun lien direct : la musique et la peinture, la médecine et la nutrition, la politique et le travail. J’ai jugé qu’aucune notion de l’un ne suppose une notion de l’autre ; un autre en jugerait autrement. Le moteur ne comprend pas le sens des mots : il reçoit la carte, et elle décide de ce qui est relié au départ, de ce qui peut l’être, et des pensées qui se présentent. Pour savoir si les mesures tiennent au détail de ces choix, la section 5.8 remplace la carte écrite par une carte tirée au hasard, de même densité.
+
+**Le reste aussi, ce sont des choix de ma part, pas des mesures.** Ce qui est construit au départ, le fait qu’un lien de base ne se ferme jamais, le nombre d’unités échangées, la part des pensées lointaines et celle des charnières, l’ampleur des pensées, la densité de leur toile et le poids des notions centrales, les capacités des carrefours, les prix, les poids et les références de la jauge. Plusieurs de ces choix décident du résultat ; les sections 5.2 et 5.5 à 5.9 les font varier.
+
+## 3. Les règles, telles qu’elles sont programmées
+
+Le code est dans `source/maquette.js`. Les valeurs sont celles de départ.
+
+### Couche 1 — le réseau et ses chantiers
+
+**Représentations.** Une notion est un ensemble de 6 unités. Une liaison n’est possible qu’entre deux notions qui partagent une unité.
+
+**R2 — Plasticité.** Chaque voie empruntée gagne `0,2 × (1 − w/4)` de largeur, si cela vaut son entretien (R4). Une liaison improvisée ou tout juste trouvée laisse une trace de largeur 0,4.
+
+**R3 — Consolidation.** Chaque voie a une solidité, de 0 à 1. Chaque passage lui en fait gagner 2 % de ce qui lui manque ; sans passage, elle retombe en 64 tours. Une voie solide s’érode jusqu’à cinq fois moins vite, et échappe à quatre revues sur cinq.
+
+**R4 — Entretien.** À chaque pas, le système paie la largeur de ses voies et un forfait par voie. Cinq règles décident de ce qu’il garde. Dans tous les cas, la largeur totale reste sous le plafond.
+
+*Au juste prix (règle de départ).* La largeur : chaque voie est jugée seule, sur ce que rapporte sa dernière unité de largeur : son trafic récent (mémoire de 8 tours) multiplié par l’effort que cette unité fait gagner à chaque passage. Si ce gain atteint le prix, la voie s’élargit à l’usage. Sinon elle rétrécit ; une voie qui ne rapporte rien perd 17 % de sa largeur par tour, et quitte la carte sous 0,05. La fermeture : tous les 1,3 tour, un quart des voies est passé en revue. Pour chacune :
+
+```
+détour = coût du meilleur chemin entre ses deux bouts sans elle (au pire, improviser la liaison : 4)
+gagne  = trafic × (détour − coût de la voie)
+coûte  = largeur × prix + forfait
+```
+
+Si `coûte` dépasse `gagne` de plus de 25 %, la voie est fermée, son trafic est reporté sur le détour, et la liaison va en réserve. Une voie en chantier, tout juste construite, ou apparue depuis moins de 5 tours n’est pas passée en revue.
+
+*Ce qui va de soi reste relié.* La voie d’un lien de base n’est jamais fermée, et ne descend jamais sous la largeur d’un sentier (1), quelle que soit la règle d’entretien. Le système paie donc son entretien même quand aucune pensée ne l’emprunte. C’est un réglage de départ (« Liens de base toujours ouverts », dans la page). La variante « Liens de base qui peuvent se fermer » mesure ce qu’il coûte, et ce que le système ferait sans lui (section 5.1).
+
+*Les quatre autres règles.* Elles ne jugent pas les voies une à une. Tout ce qui sert s’élargit, sans compter, et la règle n’intervient que lorsque la largeur totale dépasse une limite : le plafond, ou moins si le système juge que sa dernière unité de largeur ne vaut pas son prix. La moitié du dépassement est alors reprise à chaque réglage :
+
+- *érosion proportionnelle* : toutes les voies perdent la même fraction de leur largeur ;
+- *priorité à l’usage* : chaque voie cède d’autant moins qu’elle sert, ou qu’elle est neuve, ou solide ;
+- *la même largeur pour toutes* : les plus larges sont rabotées vers un niveau commun ;
+- *élagage dur* : des voies entières sont supprimées, les moins utilisées d’abord.
+
+**Restructuration : créer une notion.** Voir R6.
+
+**R8 — Réserve.** Une liaison trouvée mais non construite reste connue, comme une route fermée, comme une idée dont le pont ne valait pas son entretien. Quand une articulation pénible revient, le système réexamine ce qu’il a en réserve entre les deux domaines concernés, au plus une fois par tour pour une même liaison. Sans réserve, tout cela est oublié. Trois choses ne s’oublient jamais, avec ou sans réserve : un lien de base, une route de départ, et le fait que deux notions d’un même domaine peuvent être reliées. Se souvenir ne coûte rien dans la maquette.
+
+### Couche 2 — la circulation
+
+**R1 — Assemblage et routage.** Une pensée arrive : ses notions, et sa toile d’articulations, resserrée autour de ses notions centrales. Le système tient toutes les notions ensemble et fait chaque articulation par le chemin le moins coûteux : les liaisons traversées, plus la traversée des carrefours chargés (R10). Toutes les articulations sont faites dans le même pas. Le système ne connaît pas le rang des notions : il constate seulement que certaines reviennent sans cesse, et les routes qui y mènent s’élargissent (R2) ou se construisent (R5).
+
+**R6 — Activité libre.** Trois formes.
+
+*Tâtonner.* Quand une articulation déjà rencontrée a dû emprunter au moins deux liaisons, le système cherche mieux, une fois sur deux au départ. Entre deux domaines : il réexamine d’abord ce qu’il a en réserve (les liaisons connues entre ces deux domaines, puis les idées qui touchent les deux) ; à défaut, il essaie la liaison directe entre les deux bouts ; si elle a déjà été essayée, une liaison qui garde l’un des deux bouts, vers une autre notion du domaine d’en face ou vers une idée qui y mène déjà. Si rien n’est possible, il peut former une notion nouvelle. Dans un domaine, la liaison directe est connue : il refait seulement le calcul de la projection. C’est ainsi que des routes directes se construisent autour des notions centrales.
+
+*Explorer.* Pour chaque articulation d’une pensée, il a 0,7 % de chances, au départ, d’essayer en plus une liaison entre deux notions quelconques, idées comprises : une quinzaine d’essais par tour.
+
+*Divaguer.* Pour chaque articulation, il a 3 % de chances, au départ, de partir en plus pour une marche libre : une soixantaine par tour. Il part d’une des cent dernières notions traversées, et suit ses routes : à chaque notion, il prend une route au hasard, d’autant plus volontiers qu’elle est large, sans revenir sur ses pas. La marche compte au moins deux routes, trois en moyenne, et coûte l’effort de ses traversées. À l’arrivée, il se demande si le départ et l’arrivée iraient ensemble.
+
+*Créer.* Quand un rapprochement échoue parce que les deux notions n’ont aucune unité en commun, il donne naissance, trois fois sur dix au départ, à une notion nouvelle. Elle coûte 0,6 d’effort.
+
+- Elle est portée par 6 unités, comme toute notion, prises une à une, tour à tour, aux notions réunies. Pour un tâtonnement : d’abord les deux notions qu’il fallait articuler, puis celles qui s’articulent avec elles dans la pensée, puis les autres. Pour un essai au hasard : ses deux notions. Pour une marche : toutes celles qu’elle a traversées.
+- Elle peut être reliée aux notions qui partagent ses unités : celles dont elle est née, et leurs voisines. À rien d’autre. Plus elle réunit de choses, moins elle garde de chacune : née de deux notions, elle tient trois unités de chacune ; née de six, une seule.
+- Elle fait d’abord le pont entre les deux notions rapprochées, en deux travées. Dès que ces deux travées sont en chantier, le système juge une à une les travées vers les autres notions dont elle est née (au plus une par domaine tant qu’un chantier y mène). Plus tard, d’autres notions s’y relient en tâtonnant.
+- Elle devient une notion à part entière : les pensées passent par elle, les marches aussi, et elle peut entrer dans une idée nouvelle.
+- Elle ne coûte rien tant qu’elle n’a pas de route. Une idée restée 42 tours sans aucune route est oubliée (5 tours sans la réserve). La mémoire des idées a une taille : une idée pour deux notions du monde, soit 480.
+
+**R5 — Projection et chantier.** Une liaison trouvée ou réexaminée est évaluée :
+
+```
+V = B − C − R
+B : effort économisé sur les articulations rencontrées au moins deux fois et sur les besoins annoncés, sur 21 tours, charge des carrefours comprise
+C : coût du chantier (0,5 par unité de largeur construite)
+R : ce que la voie coûtera à garder sur 21 tours : sa largeur et son forfait
+```
+
+Si `V` dépasse de 25 % la somme `C + R`, un chantier s’ouvre et la voie se construit à raison de 0,57 de largeur par tour, sans attendre le trafic. Une voie ne se construit pas si l’un de ses bouts a atteint sa capacité de distribution. Une idée est d’abord jugée comme un pont : ses deux travées ensemble, avec deux largeurs à payer et deux forfaits.
+
+**R5 — Anticipation.** À chaque indice, le système tâtonne entre les deux notions désignées et évalue ce qu’il trouve, en comptant le besoin annoncé parmi ses articulations. Il apprend la fiabilité de ses indices.
+
+### Couche 3 — la régulation
+
+**Dosage.** La part libre suit le contexte. Le système compare l’effort d’une articulation sur le dernier tour à sa moyenne sur seize tours. Des articulations 10 % plus chères que d’habitude augmentent de 20 % toute la part libre ; des articulations moins chères la réduisent. Elle reste entre la moitié et le double.
+
+**Méta-apprentissage (R9).** À chaque tour, chaque forme d’activité libre est jugée sur ce qu’elle a rapporté et sur ce qu’elle a coûté pendant les derniers tours. Ce qu’elle a rapporté : la valeur `V` des chantiers ouverts grâce à elle. Sa part monte de 10 % si elle a rapporté plus qu’elle n’a coûté, descend de 10 % sinon. Elle ne passe jamais sous un quart du réglage de départ, la part réservée, ni au-dessus de quatre fois ce réglage. La chance de créer est réglée de la même façon.
+
+**Curiosité.** Chaque domaine a un niveau de curiosité. Il monte quand une articulation jamais vue le concerne, quand une articulation connue coûte tout autre chose que la dernière fois, et quand une trouvaille y ouvre un chantier ; il retombe en 4 tours. L’exploration tire sa première notion dans un domaine d’autant plus volontiers qu’il intrigue, et la divagation part, entre trois notions actives, de celle dont le domaine intrigue le plus.
+
+**Métacognition.** Deux jugements sur ses propres jugements. Quand une voie construite passe pour la première fois en revue, le système compare ce qu’elle fait gagner à ce que sa projection en attendait, et corrige d’autant le bénéfice de ses projections suivantes. Et après 8 essais manqués entre deux domaines, sans un seul réussi, il cesse d’y chercher une liaison directe.
+
+**Métaplasticité.** Une voie neuve s’élargit une fois et demie plus vite que la plasticité de base, une voie solide deux fois moins vite.
+
+**R11 — Jauge d’ébullition.** À chaque pas, le système lit cinq signes, lissés sur 2 tours :
+
+| Signe | Ce qu’il mesure | Poids | Vaut 50 sur 100 à |
+|---|---|---:|---:|
+| Agitation | La part de l’effort passée en activité libre | 20 % | 1,5 % de l’effort |
+| Naissances | Les notions nouvelles | 25 % | 1,25 par tour pour 100 notions |
+| Trouvailles | Les liaisons trouvées | 15 % | 0,21 par tour pour 100 notions |
+| Chantiers | Les routes mises en construction | 20 % | 0,75 par tour pour 100 notions |
+| Étonnement | Les articulations nouvelles, ou qui coûtent tout autre chose que la dernière fois (20 % d’écart) | 20 % | 5 % des articulations |
+
+```
+note d’un signe = x / (x + référence)        0,5 à la référence, 0,75 au triple, 0,25 au tiers
+jauge           = 100 × moyenne des notes, pondérée par les poids
+```
+
+Les références ont été calibrées pour que le modèle complet, sans pondération, se lise à 50 en moyenne dans le monde de départ. 50 n’est donc pas « le bon niveau » : c’est celui où ce système se place de lui-même dans ce monde. Elles ont été recalibrées pour cette version, parce que le monde a changé. La jauge ne change rien par elle-même.
+
+**R11 — Pondération.** Elle tient la jauge autour d’un niveau visé : 50, à 15 points près. Tant que la jauge reste dans cette zone, elle ne touche à rien. Au-dessus, elle réduit toute la part libre (tâtonner, explorer, divaguer, créer) d’un même facteur ; en dessous, elle l’augmente. Un écart de 10 points au-delà de la zone change ce facteur de 20 % par tour. Il reste entre un dixième et huit.
+
+**R10 — Limites des carrefours (ressources limitées).** Elles valent pour toute notion, créée ou non.
+
+```
+traiter :     effort ajouté à chaque passage par une notion = 0,25 × (charge / 60)³
+distribuer :  largeur totale de ses voies ≤ 30
+```
+
+La charge d’une notion est le nombre de passages par tour qui la traversent sans s’y arrêter, mesuré sur deux tours. À la moitié de sa capacité, un passage coûte 0,03 de plus ; à sa capacité, 0,25 ; au double, 2. Quand la largeur totale des voies d’une notion dépasse sa limite, toutes ses voies cèdent la même fraction, et aucune voie nouvelle ne peut s’y raccorder. Une notion centrale où une pensée s’arrête n’est pas comptée dans la charge : seule compte une notion qu’on traverse. C’est la seconde limite, celle de la distribution, qui arrête les notions centrales.
+
+**Non simulé.** L’arbre des idées et le tri des pistes (R7), l’action, le test et le retour d’expérience, la fusion et le redécoupage des notions. Une limite à ce qu’une pensée peut tenir à la fois (la mémoire de travail), que le modèle prévoit : ici, tenir seize notions ne coûte rien de plus que la somme de leurs articulations.
+
+## 4. Protocole
+
+<!-- AUTO:PROTOCOLE -->
+Tous les mondes ont 960 notions en 80 domaines, sauf dans le tableau des tailles. Tableau des variantes : 6 mondes, 150 tours par monde. Autres tableaux : 3 mondes, 100 tours. Tous les tours sont comptés, y compris ceux du début, où le réseau se construit. Monde de départ : la carte écrite, soit 207 liens de base et 142 rapprochements entre 80 domaines ; tous les liens de base sont des routes dès le départ, et aucune ne se ferme ensuite (faute d’usage, elle rétrécit jusqu’à un sentier) ; dans chaque domaine les routes partent de la notion la plus centrale ; chaque notion est portée par 6 unités à elle, et deux notions qu’un lien réunit portent en plus 1 unité l’une de l’autre ; une pensée réunit de 3 à 16 notions (7 en moyenne au réglage, un peu moins en pratique parce qu’un domaine n’en compte que 12), d’un à 4 domaines, tenues par une toile d’articulations ; quand elle prend un domaine de plus, il est lié au précédent 65 % du temps, à deux pas 25 % du temps, quelconque sinon, et 80 % du temps elle passe de l’un à l’autre par les deux notions du lien ; dans chaque domaine les notions ont un rang, et une pensée prend ses notions et tisse sa toile d’autant plus volontiers autour d’une notion qu’elle est centrale (poids 1 / rang) ; le monde demande 2,1 articulations par notion et par tour ; le foyer prend 40 % des demandes. Système de départ : pour chaque articulation, il a 3,0 % de chances de partir en plus pour une marche libre et 0,7 % d’essayer une liaison au hasard ; il tâtonne une fois sur deux quand une articulation qui revient fait un détour, et un rapprochement impossible donne naissance à une notion 30 % du temps ; ces quatre parts sont ensuite réglées par le système lui-même, et la pondération tient sa jauge d’ébullition à 50 ± 15. Une unité de largeur coûte 0,133 d’effort par tour, chaque route un forfait de 0,133, et la largeur totale est plafonnée à 6 par notion. Une notion traite 60 passages par tour sans peine, et ne peut entretenir plus de 30 de largeur de voies. Dans un même monde, toutes les variantes vivent exactement la même suite de pensées et d’indices. Les écarts sont des moyennes de différences appariées, suivies de leur erreur type. Dans chaque tableau, la ligne en gras est le réglage de départ.
+<!-- /AUTO:PROTOCOLE -->
+
+La dépense par pas additionne quatre postes : l’effort de la pensée demandée, l’activité libre (essais, marches, notions créées), les chantiers (construction et projections) et l’entretien. Moins, c’est mieux. Un pas étant une pensée entière, c’est la dépense rapportée à une articulation qui se compare d’une version à l’autre, ou d’un monde à l’autre quand les pensées n’y ont pas la même taille : 1,16 quand une demande était une file de quatre notions, 1,11 avec des toiles sans notion centrale, 1,01 avec des notions centrales dans un monde bâti sur la géométrie, 0,93 maintenant.
+
+**Lire un écart.** `+5 %` : la variante dépense 5 % de plus que le modèle complet, donc le mécanisme retiré rapportait. `−5 %` : elle dépense moins, donc il coûtait plus qu’il ne rapportait, ou bien c’est une contrainte qu’on a levée. Un écart plus petit que deux fois son erreur type n’est pas un résultat.
+
+**Deux façons de compter l’activité libre.** Comme une dépense en plus, ou comme une part d’activité qui existe de toute façon : dans ce second cas, on compare les dépenses sans le poste « activité libre ». Le tableau des variantes donne les deux.
+
+## 5. Résultats
+
+### 5.1 Retirer un mécanisme à la fois
+
+<!-- AUTO:VARIANTES -->
+| Variante | Dépense par pas | dont tâches | dont activité libre | dont chantiers | dont entretien | Routes | Pensées passant par une idée | Écart au modèle complet | Le même, sans compter l’activité libre | Mondes où elle fait moins bien |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **Modèle complet** | 6,968 | 4,512 | 0,096 | 0,044 | 2,316 | 1398 | 13,4 % | référence | référence | — |
+| Sans création de notions | 7,318 | 4,868 | 0,169 | 0,033 | 2,247 | 1336 | 0,0 % | +5,0 % ± 0,3 | +4,0 % ± 0,2 | 6 sur 6 |
+| Sans création en tâtonnant | 7,288 | 4,883 | 0,128 | 0,033 | 2,244 | 1332 | 0,4 % | +4,6 % ± 0,2 | +4,2 % ± 0,2 | 6 sur 6 |
+| Idées simples ponts à la naissance | 6,975 | 4,521 | 0,098 | 0,043 | 2,313 | 1396 | 13,6 % | +0,1 % ± 0,2 | +0,1 % ± 0,2 | 5 sur 6 |
+| Sans divagation | 6,909 | 4,514 | 0,042 | 0,043 | 2,310 | 1391 | 13,2 % | −0,8 % ± 0,1 | −0,1 % ± 0,1 | 0 sur 6 |
+| Sans exploration au hasard | 6,968 | 4,506 | 0,096 | 0,044 | 2,322 | 1400 | 13,9 % | −0,0 % ± 0,1 | +0,0 % ± 0,1 | 2 sur 6 |
+| Sans tâtonnement | 8,037 | 5,546 | 0,291 | 0,010 | 2,191 | 1293 | 0,7 % | +15,3 % ± 0,7 | +12,7 % ± 0,7 | 6 sur 6 |
+| Sans aucune activité libre | 8,216 | 6,149 | 0,000 | 0,000 | 2,067 | 1194 | 0,0 % | +17,9 % ± 1,0 | +19,6 % ± 0,9 | 6 sur 6 |
+| Sans anticipation | 6,979 | 4,544 | 0,092 | 0,042 | 2,301 | 1385 | 13,1 % | +0,2 % ± 0,1 | +0,2 % ± 0,1 | 3 sur 6 |
+| Sans réserve | 7,027 | 4,558 | 0,110 | 0,031 | 2,328 | 1437 | 12,9 % | +0,8 % ± 0,2 | +0,7 % ± 0,2 | 6 sur 6 |
+| Sans projection ni chantiers | 7,698 | 5,363 | 0,140 | 0,000 | 2,195 | 1376 | 15,8 % | +10,5 % ± 0,4 | +10,0 % ± 0,5 | 6 sur 6 |
+| Sans fermeture de routes | 7,057 | 4,453 | 0,106 | 0,036 | 2,462 | 1656 | 11,1 % | +1,3 % ± 0,1 | +1,2 % ± 0,2 | 6 sur 6 |
+| Liens de base qui peuvent se fermer | 6,941 | 4,512 | 0,096 | 0,045 | 2,287 | 1363 | 14,5 % | −0,4 % ± 0,1 | −0,4 % ± 0,1 | 0 sur 6 |
+| Sans limite aux carrefours | 6,495 | 4,004 | 0,096 | 0,048 | 2,347 | 1354 | 15,0 % | −6,8 % ± 0,3 | −6,9 % ± 0,3 | 0 sur 6 |
+| Sans consolidation | 6,940 | 4,501 | 0,098 | 0,046 | 2,295 | 1396 | 13,8 % | −0,4 % ± 0,2 | −0,4 % ± 0,2 | 1 sur 6 |
+| Sans aucune régulation | 7,183 | 4,562 | 0,303 | 0,033 | 2,285 | 1390 | 12,3 % | +3,1 % ± 0,2 | +0,1 % ± 0,1 | 6 sur 6 |
+| Sans dosage selon le contexte | 6,980 | 4,511 | 0,105 | 0,045 | 2,319 | 1400 | 13,7 % | +0,2 % ± 0,2 | +0,0 % ± 0,2 | 3 sur 6 |
+| Sans méta-apprentissage | 7,122 | 4,576 | 0,209 | 0,028 | 2,309 | 1395 | 12,5 % | +2,2 % ± 0,2 | +0,6 % ± 0,2 | 6 sur 6 |
+| Sans curiosité | 6,967 | 4,512 | 0,095 | 0,043 | 2,317 | 1396 | 13,3 % | −0,0 % ± 0,2 | +0,0 % ± 0,2 | 2 sur 6 |
+| Sans métacognition | 6,999 | 4,551 | 0,109 | 0,042 | 2,297 | 1384 | 12,6 % | +0,4 % ± 0,2 | +0,3 % ± 0,2 | 4 sur 6 |
+| Sans métaplasticité | 6,970 | 4,531 | 0,095 | 0,044 | 2,301 | 1391 | 13,6 % | +0,0 % ± 0,2 | +0,1 % ± 0,2 | 3 sur 6 |
+| Sans pondération de l’ébullition | 7,003 | 4,532 | 0,111 | 0,045 | 2,315 | 1396 | 13,5 % | +0,5 % ± 0,1 | +0,3 % ± 0,1 | 6 sur 6 |
+| Entretien : érosion proportionnelle | 8,220 | 4,483 | 0,106 | 0,055 | 3,576 | 2329 | 7,1 % | +18,0 % ± 0,3 | +18,1 % ± 0,3 | 6 sur 6 |
+| Entretien : priorité à l’usage | 7,656 | 4,776 | 0,112 | 0,051 | 2,717 | 1899 | 8,7 % | +9,9 % ± 0,6 | +9,8 % ± 0,6 | 6 sur 6 |
+| Entretien : la même largeur pour toutes | 8,362 | 4,610 | 0,109 | 0,060 | 3,583 | 2336 | 7,0 % | +20,0 % ± 0,4 | +20,1 % ± 0,4 | 6 sur 6 |
+| Entretien : élagage dur | 7,552 | 4,842 | 0,101 | 0,054 | 2,554 | 1399 | 9,7 % | +8,4 % ± 0,8 | +8,4 % ± 0,8 | 6 sur 6 |
+| Réseau figé | 10,921 | 8,621 | 0,000 | 0,000 | 2,299 | 1967 | 0,0 % | +56,7 % ± 1,6 | +58,9 % ± 1,5 | 6 sur 6 |
+<!-- /AUTO:VARIANTES -->
+
+<!-- AUTO:DETAIL -->
+Dans le modèle complet, un monde de 960 notions compte 273 besoins habituels et 290 pas par tour. Une pensée réunit 6,6 notions en moyenne, de 1,63 domaines, et les articule par 7,5 articulations, dont 16 % entre deux domaines. Pour les faire, elle emprunte 1,75 voies par articulation et traverse 1,8 notions qui ne sont pas les siennes. Une articulation coûte 0,48 dans un domaine et 1,24 entre deux domaines. Par pas (une pensée), le système dépense 4,512 sur les tâches (dont 0,252 dus à la charge des carrefours traversés), 0,096 en activité libre (0,029 à tâtonner, 0,006 à explorer au hasard, 0,061 à divaguer ; la création de notions compte pour 0,018 dans ces trois postes), 0,044 en chantiers et projections, et 2,316 en entretien (1,676 pour la largeur, 0,640 de forfaits). L’activité libre fait 1,4 % de la dépense, l’entretien 33 %. Il garde en moyenne 3660 de largeur (3,8 par notion) sur 1398 routes, ouvre 760 chantiers et ferme 1861 routes. En moyenne, 1,0 notions sont chargées au-delà de leur capacité de traitement, et 49 ont atteint leur limite de largeur. Toute la dépense, rapportée à une articulation : 0,934.
+<!-- /AUTO:DETAIL -->
+
+**Le réseau doit pouvoir changer.** Figé, sans plasticité ni activité libre, il dépense 56,7 % de plus (± 1,6) : il garde toutes ses routes de départ à leur largeur de départ, paie leur entretien, et n’élargit rien de ce qui sert.
+
+**Chercher autour d’un problème qui revient est ce qui rapporte le plus.** Sans tâtonnement, +15,3 % (± 0,7). Sans aucune activité libre, +17,9 % (± 1,0). L’essentiel du gain vient donc de la recherche guidée par une articulation pénible : elle trouve 295 liaisons par monde, et ouvre 679 des 760 chantiers.
+
+**La création de notions rapporte 5 %.** Sans elle, +5,0 % (± 0,3) ; en gardant le tâtonnement mais en lui interdisant de créer, +4,6 % (± 0,2). Dans la version précédente, la dépense doublait. La différence tient au monde : il était alors un arbre de ponts, entre des domaines que la géométrie avait rapprochés. Deux domaines qu’une pensée réunissait étaient souvent loin l’un de l’autre, sans liaison directe possible, et seule une notion nouvelle pouvait raccourcir le chemin. Ici, deux domaines qu’une pensée réunit sont le plus souvent liés par la carte, et la route existe déjà. La création garde son rôle là où la carte ne propose pas de lien direct (sections 5.3, 5.7 et 5.8).
+
+**L’exploration au hasard ne change rien de mesurable** (0,0 % ± 0,1) : 502 essais par monde, 6 liaisons trouvées. **La divagation coûte un peu plus qu’elle ne rapporte** : la retirer fait économiser 0,8 % (± 0,1). Elle trouve pourtant 147 liaisons par monde, mais 16 seulement donnent lieu à un chantier : en suivant les routes existantes, elle rapproche des notions déjà proches. Le système l’a d’ailleurs réduite de lui-même à sa part réservée (section 5.4). Ces deux résultats contredisent le modèle ; la section 7 dit ce qui, dans la maquette, peut les expliquer.
+
+**Faire naître les idées simples ponts ne change rien de mesurable (+0,1 % ± 0,2).** Une idée qui reçoit ses deux premières travées se relie aussitôt, si cela vaut la peine, aux autres notions dont elle est née ; mais cela n’arrive que 10 fois par monde, pour 74 idées construites.
+
+**Construire avant le trafic paie** : se priver de projection et de chantiers coûte 10,5 % (± 0,4). Se priver de la réserve coûte 0,8 % (± 0,2) ; de la fermeture des routes inutiles, 1,3 % (± 0,1). Se priver de l’anticipation sur indices ne change rien de mesurable (+0,2 % ± 0,1).
+
+**Laisser les liens de base se fermer fait économiser 0,4 % (± 0,1).** Au réglage de départ, la route d’un lien de base ne se ferme jamais : faute d’usage, elle rétrécit jusqu’à un sentier, et le système paie son entretien. Si on la laisse se fermer comme une autre, il en ferme 83 sur 207 en 150 tours, dans le premier monde. Garder relié ce qui va de soi a donc un prix, faible : 0,4 % de la dépense. C’est le prix d’une prémisse du modèle, pas un gain que la maquette aurait trouvé.
+
+**La consolidation coûte un peu plus qu’elle ne rapporte** (−0,4 % ± 0,2 sans elle, à la limite de ce que ces mesures distinguent). Elle ralentit l’érosion et la revue des routes qui ont beaucoup servi. Explication probable, que je n’ai pas isolée : dans ce monde, un besoin qui disparaît ne revient pas, et protéger une route qui ne resservira pas retarde seulement sa fermeture. Le modèle attend qu’elle rapporte : la mesure ne le confirme pas ici.
+
+**Les limites des carrefours** coûtent 7 % (section 5.6). **La régulation** est reprise en section 5.4, **la jauge d’ébullition** en section 5.5, **les règles d’entretien** en section 5.11.
+
+### 5.2 La complexité des pensées, et leurs notions centrales
+
+<!-- AUTO:CENTRALITE -->
+Dans le modèle complet, la notion la plus articulée d’une pensée tient à 4,1 autres en moyenne : 56 % des articulations de la pensée passent par elle. D’une pensée à l’autre, la notion la plus centrale de chaque domaine figure dans 56 % des articulations ; les trois plus centrales prennent 54 % des bouts d’articulation, alors qu’elles ne sont que trois sur douze. À la fin, une notion de rang 1 garde 9,2 routes en moyenne (13 pour la mieux reliée, en moyenne d’un monde à l’autre), pour 27,9 de largeur en tout, et 55 % d’entre elles ont atteint leur limite de distribution (30). Une notion de rang 2 ou 3 garde 3,2 routes, une notion ordinaire (rangs 4 à 12) 1,7.
+<!-- /AUTO:CENTRALITE -->
+
+Huit mondes, bâtis sur la même carte, qui demandent tous le même trafic : 2,1 articulations par notion et par tour. Seule change la façon dont ces articulations sont regroupées en pensées, et le poids des notions centrales. La part des besoins entre domaines a été réglée, monde par monde, pour que la part des articulations entre domaines reste voisine de 16 %. Trois lignes ne diffèrent que par la centralité : sans notion centrale, avec des notions centrales (le monde de départ), avec des notions très centrales. Dans chaque monde, la référence est le modèle complet.
+
+<!-- AUTO:PENSEES -->
+| Monde | Notions par pensée | Articulations par pensée | La notion la plus articulée tient à | Articulations entre domaines | Besoins habituels | Dépense par articulation | dans un domaine | entre deux domaines | Sans création | Sans aucune activité libre |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Paires : deux notions, une articulation | 2,0 | 1,0 | 1,0 autres | 15,5 % | 2016 | 0,969 ± 0,009 | 0,47 | 1,54 | +2,2 % ± 0,2 | +14,0 % ± 0,4 |
+| Files de quatre notions | 3,8 | 2,8 | 1,7 autres | 16,3 % | 714 | 0,978 ± 0,006 | 0,53 | 1,16 | +3,0 % ± 0,4 | +15,9 % ± 0,6 |
+| Arbres de sept notions (sans articulation en plus) | 6,6 | 5,6 | 3,4 autres | 14,4 % | 359 | 0,889 ± 0,004 | 0,47 | 1,13 | +2,7 % ± 0,4 | +14,4 % ± 1,0 |
+| Toiles de sept notions, sans notion centrale (la version précédente) | 6,5 | 7,3 | 3,2 autres | 15,0 % | 273 | 1,088 ± 0,014 | 0,60 | 1,32 | +3,3 % ± 0,7 | +24,2 % ± 3,3 |
+| **Toiles de sept notions, à notions centrales** | 6,4 | 7,2 | 4,0 autres | 16,8 % | 273 | 0,956 ± 0,012 | 0,49 | 1,25 | +5,0 % ± 1,1 | +16,5 % ± 1,7 |
+| Toiles de sept notions, à notions très centrales | 6,4 | 7,2 | 4,2 autres | 17,0 % | 273 | 0,921 ± 0,005 | 0,46 | 1,25 | +5,0 % ± 0,6 | +14,8 % ± 1,9 |
+| Toiles serrées de sept notions | 6,5 | 10,0 | 5,1 autres | 17,7 % | 200 | 1,005 ± 0,011 | 0,51 | 1,37 | +5,5 % ± 1,0 | +18,0 % ± 0,7 |
+| Toiles amples (jusqu’à 24 notions) | 11,0 | 13,6 | 6,4 autres | 14,7 % | 149 | 0,952 ± 0,005 | 0,50 | 1,37 | +3,4 % ± 0,7 | +15,4 % ± 2,1 |
+<!-- /AUTO:PENSEES -->
+
+Ce que le réseau fait des notions centrales :
+
+<!-- AUTO:CENTRALES -->
+| Monde | Articulations où figure la notion la plus centrale d’un domaine | Routes qu’elle garde, à la fin | dont la mieux reliée | Sa largeur de routes | Celles qui ont atteint leur limite | Routes d’une notion de rang 2 ou 3 | Routes d’une notion ordinaire (rangs 4 et plus) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Paires : deux notions, une articulation | 55 % | 9,2 ± 0,1 | 13 | 29,0 | 71 % | 2,8 | 1,7 ± 0,0 |
+| Files de quatre notions | 40 % | 8,9 ± 0,1 | 12 | 27,9 | 56 % | 3,1 | 1,8 ± 0,0 |
+| Arbres de sept notions (sans articulation en plus) | 60 % | 9,6 ± 0,2 | 13 | 28,1 | 65 % | 2,9 | 1,7 ± 0,0 |
+| Toiles de sept notions, sans notion centrale (la version précédente) | 17 % | 8,7 ± 0,1 | 14 | 25,8 | 48 % | 3,1 | 2,5 ± 0,1 |
+| **Toiles de sept notions, à notions centrales** | 56 % | 9,2 ± 0,0 | 14 | 27,8 | 57 % | 3,2 | 1,7 ± 0,1 |
+| Toiles de sept notions, à notions très centrales | 65 % | 9,2 ± 0,1 | 13 | 27,9 | 58 % | 2,9 | 1,5 ± 0,0 |
+| Toiles serrées de sept notions | 51 % | 8,8 ± 0,1 | 13 | 27,0 | 51 % | 3,4 | 1,6 ± 0,0 |
+| Toiles amples (jusqu’à 24 notions) | 59 % | 9,7 ± 0,1 | 14 | 27,7 | 65 % | 3,1 | 1,8 ± 0,0 |
+<!-- /AUTO:CENTRALES -->
+
+Et ce que deviennent les idées :
+
+<!-- AUTO:PENSEES_IDEES -->
+| Monde | Idées qui ont reçu une route | Routes par idée reliée | Idées à trois routes ou plus | Pensées passant par une idée | Idées traversées par pensée | Jauge d’ébullition |
+|---|---:|---:|---:|---:|---:|---:|
+| Paires : deux notions, une articulation | 41 | 2,02 ± 0,01 | 2 % ± 1 | 1,8 % | 0,02 | 50 |
+| Files de quatre notions | 61 | 2,09 ± 0,03 | 8 % ± 3 | 6,7 % | 0,07 | 50 |
+| Arbres de sept notions (sans articulation en plus) | 51 | 2,18 ± 0,07 | 16 % ± 4 | 10,7 % | 0,11 | 49 |
+| Toiles de sept notions, sans notion centrale (la version précédente) | 68 | 2,53 ± 0,09 | 38 % ± 5 | 13,0 % | 0,16 | 52 |
+| **Toiles de sept notions, à notions centrales** | 52 | 2,37 ± 0,07 | 32 % ± 4 | 11,7 % | 0,13 | 51 |
+| Toiles de sept notions, à notions très centrales | 45 | 2,28 ± 0,06 | 28 % ± 5 | 11,5 % | 0,14 | 49 |
+| Toiles serrées de sept notions | 57 | 2,40 ± 0,05 | 31 % ± 5 | 13,7 % | 0,19 | 50 |
+| Toiles amples (jusqu’à 24 notions) | 51 | 2,36 ± 0,15 | 30 % ± 10 | 14,8 % | 0,19 | 50 |
+<!-- /AUTO:PENSEES_IDEES -->
+
+**Des notions centrales rendent la pensée moins coûteuse.** À trafic égal, la dépense par articulation passe de 1,088 (± 0,014) dans le monde où toutes les notions se valent à 0,956 (± 0,012) avec des notions centrales, et à 0,921 (± 0,005) quand elles sont très centrales : 12 % et 15 % de moins. Explication probable, que je n’ai pas isolée : les mêmes articulations reviennent plus souvent, donc moins de routes différentes suffisent (1 388 contre 1 545), et elles sont plus larges.
+
+**Les notions centrales portent le réseau.** Dans le monde de départ, la notion de rang 1 d’un domaine figure dans 56 % des articulations. Elle part avec 11 routes dans son domaine, et en garde 9,2 en tout à la fin, la mieux reliée 14, quand une notion ordinaire n’en garde que 1,7. Dans le monde où toutes les notions se valent, la notion d’où partent les routes de départ ne figure que dans 17 % des articulations, comme n’importe quelle autre ; elle garde pourtant 8,7 routes : le système continue à se servir de l’étoile qu’on lui a donnée, même quand rien dans les pensées ne la justifie.
+
+**Elles butent sur ce qu’un carrefour peut distribuer.** Une notion de rang 1 entretient 28 de largeur de routes en moyenne, pour une limite de 30, et 57 % d’entre elles l’ont atteinte (55 % dans la mesure de référence, plus longue). Au-delà, plus aucune route ne peut s’y raccorder : c’est la règle R10 qui empêche une notion centrale de tout relier.
+
+**Des pensées complexes ne coûtent pas plus cher par articulation.** Avec des notions centrales, la dépense par articulation va de 0,89 à 1,00 dans les six mondes qui ne diffèrent que par la forme des pensées : 0,97 pour des paires, 0,98 pour des files, 0,89 pour des arbres, puis 0,96 pour des toiles, 1,00 pour des toiles serrées et 0,95 pour des toiles amples. Dans un domaine, une articulation coûte de 0,47 à 0,53 ; entre deux domaines, de 1,13 à 1,37, et 1,54 dans le monde de paires. Explication probable de ce dernier chiffre, que je n’ai pas isolée : dans un monde de paires, une pensée entre deux domaines ne prend jamais la charnière de la carte avec d’autres notions autour, et une pensée inédite est tout entière une liaison entre deux domaines pris au hasard.
+
+**Plus les pensées sont complexes, plus les idées deviennent des nœuds.** La part des idées qui ont trois routes ou plus passe de 2 % dans le monde de paires à 8 % dans celui des files, 16 % dans celui des arbres, 32 % dans le monde de départ, et 31 % (± 5) dans celui des toiles serrées.
+
+**La création et l’activité libre comptent dans tous ces mondes, modérément.** Se priver de création coûte de 2,2 à 5,5 % ; se priver de toute activité libre, de 14 à 24 %.
+
+Ces lignes reposent sur 3 mondes et 100 tours chacune.
+
+### 5.3 Les notions créées
+
+<!-- AUTO:IDEES -->
+Dans le modèle complet, 1312 notions nouvelles naissent par monde en 150 tours : 601 en tâtonnant, 293 en explorant au hasard, 417 en divaguant. 74 reçoivent au moins une route (70 nées du tâtonnement, 1 de l’exploration, 3 de la divagation). En moyenne, 339 idées sont en mémoire, dont 34 reliées au réseau ; 59 fois, une notion de plus s’est révélée pouvoir s’y relier. À la fin, une idée reliée a 2,36 routes en moyenne (la plus reliée en a 5, en moyenne d’un monde à l’autre), et 27 % en ont trois ou plus : ce ne sont plus des ponts entre deux notions, mais des nœuds où plusieurs s’articulent. 10 travées de plus que les deux premières ont été ouvertes dès la naissance. 13,4 % des pensées passent par au moins une notion créée.
+<!-- /AUTO:IDEES -->
+
+Ce que chaque forme d’activité libre coûte, ce qu’elle trouve, et la part que le système lui a laissée :
+
+<!-- AUTO:FORMES -->
+| Forme d’activité libre | Dépense par pas | Essais par monde | Liaisons trouvées | Chantiers ouverts à cette occasion | Idées nées | Idées qui ont reçu une route | Part apprise, à la fin |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Tâtonner | 0,029 | 4573 | 295 | 679 | 601 | 70,3 | × 4,00 |
+| Explorer au hasard | 0,006 | 502 | 6 | 2 | 293 | 1,0 | × 0,25 |
+| Divaguer | 0,061 | 726 | 147 | 16 | 417 | 2,7 | × 0,25 |
+<!-- /AUTO:FORMES -->
+
+**Une idée sur dix-huit reçoit une route.** Sur 1 312 idées nées par monde, 74 sont construites. Presque toutes viennent du tâtonnement (70) : elles naissent d’une articulation qui revient, entre les notions mêmes qu’elle doit relier. L’exploration au hasard et la divagation en font naître 710 à elles deux, et 3,7 seulement, en moyenne par monde, reçoivent une route.
+
+**Où naissent les idées utiles.** Surtout là où la carte ne propose pas de lien direct. Sur les 115 idées reliées de trois mondes, après 150 tours, 59 sont nées entre deux domaines à deux pas l’un de l’autre (un troisième les relie), 32 entre deux domaines sans lien, et 24 entre deux domaines que la carte lie déjà (18 par un lien de base, 6 par un rapprochement), mais entre deux notions que ce lien ne réunit pas. Le plus souvent, une idée raccourcit donc un détour par un troisième domaine. Les plus empruntées de chaque sorte : « appel × masse » (Télécoms et Physique, à deux pas), « diagnostic × scie » (Médecine et Menuiserie, sans lien), « tracteur × cueillette » (Agriculture et Préhistoire, que la carte rapproche), « journaliste × sonnerie » (Presse et Télécoms, liés par un lien de base). Ce ne sont pas des concepts que le système aurait compris. Ce sont des notions nouvelles par lesquelles une pensée qui revient peut passer.
+
+**Une idée est un nœud, pas seulement un pont.** À la fin, une idée reliée a 2,4 routes en moyenne, 6 au plus dans les trois mondes regardés, et 27 % en ont trois ou plus. 59 fois par monde, une notion de plus s’est révélée pouvoir s’y relier.
+
+**Aucune ne devient un carrefour universel.** Dans trois mondes, après 150 tours, de 31 à 48 idées ont au moins une vraie route. Elles touchent 2,2 domaines en moyenne : deux pour 79 % d’entre elles, trois pour 17 %, quatre au plus, sur 80 domaines. C’est la conséquence directe des unités : une idée ne tient que six unités, prises aux notions dont elle est née. Une idée traite de 1 à 4 passages par tour en moyenne, selon le monde ; la plus chargée en traite 58.
+
+**Il en faut moins qu’avant.** En moyenne, 34 idées sont reliées au réseau en même temps, et 13,4 % des pensées passent par l’une d’elles au moins. Dans le monde bâti sur la géométrie, il en fallait 83, et une pensée sur trois y passait : la carte fait une part du travail que les idées faisaient.
+
+**Ce que la création ne fait pas ici.** Une idée ne raccourcit que des articulations, et ne décharge que des carrefours. Elle ne dispense pas de parcourir les notions qu’elle réunit, et elle n’ouvre aucune question nouvelle (section 7).
+
+### 5.4 La régulation
+
+<!-- AUTO:REGULATION -->
+Dans le modèle complet, la dose de la part libre vaut en moyenne 0,95 fois le réglage de départ. À la fin, le système a multiplié la part du tâtonnement par 4,00, celle de l’exploration au hasard par 0,25, celle de la divagation par 0,25 et la chance de créer par 2,13. Il a vérifié 651 projections par monde : les routes construites donnent en moyenne 1,03 fois ce qu’il en attendait. Il a cessé de chercher une liaison directe entre 154 paires de domaines. Sa jauge d’ébullition vaut 49 en moyenne ; la pondération a multiplié la part libre par 0,83 en moyenne, et la jauge a passé 2 % du temps à plus de 15 points du niveau visé.
+<!-- /AUTO:REGULATION -->
+
+**Ce que le système règle de lui-même.** Il multiplie la part du tâtonnement par 4,0, la chance de créer par 2,1, et réduit l’exploration au hasard et la divagation à 0,25 et 0,25 fois leur réglage de départ : leur part réservée, ou presque. Il retrouve ainsi ce que les mesures de la section 5.1 montrent de l’extérieur.
+
+**Ce que la régulation rapporte.** Retirer les six régulateurs à la fois coûte 3,1 % (± 0,2). Ce qui compte : sans méta-apprentissage, +2,2 % (± 0,2) ; sans métacognition, +0,4 % (± 0,2), à la limite de ce que ces mesures distinguent ; sans pondération de l’ébullition, +0,5 % (± 0,1). Ne changent rien de mesurable : dosage +0,2 % (± 0,2), curiosité 0,0 % (± 0,2), métaplasticité 0,0 % (± 0,2).
+
+**D’où vient le gain.** Le méta-apprentissage économise l’activité libre qui ne rapportait pas : sans lui, elle coûte 0,209 par pas au lieu de 0,096. Si l’on ne compte pas l’activité libre dans la dépense, retirer toute la régulation ne change plus rien de mesurable (+0,1 % ± 0,1) : la régulation ne rend pas le réseau meilleur, elle évite de chercher pour rien.
+
+**La métacognition compte à peine.** Dans la version précédente, elle valait 2,1 % ; ici, 0,4 % (± 0,2), à la limite de ce que ces mesures distinguent. Elle fait toujours cesser la recherche d’une liaison directe entre 154 paires de domaines par monde, et les routes construites donnent 1,03 fois ce que leur projection en attendait. Mais dans un monde où les domaines qu’une pensée réunit sont le plus souvent liés, les recherches qui tournent en rond sont plus rares, et y renoncer rapporte moins.
+
+**La réserve.** S’en priver coûte 0,8 % (± 0,2). Sans elle, le système oublie ce qu’il a trouvé et le retrouve sans cesse : sa jauge d’ébullition passe de 49 à 56, et son signe « trouvailles » de 50 à 81. Il n’oublie jamais un lien de base, ni une liaison à l’intérieur d’un domaine.
+
+**Pourquoi plusieurs régulateurs ne se voient pas.** Les raisons tiennent au monde simulé. Rien n’y presse jamais, alors que le dosage du modèle sert surtout à réduire l’exploration quand le temps manque. Une trouvaille n’y vaut que par les articulations qu’elle raccourcit : la curiosité ne peut pas y mener à une question nouvelle, et l’exploration qu’elle oriente est déjà réduite au minimum. La métaplasticité change la vitesse à laquelle une route s’élargit, pas la largeur où elle se stabilise.
+
+### 5.5 La jauge d’ébullition
+
+Les cinq signes, dans le modèle complet :
+
+<!-- AUTO:SIGNES -->
+| Signe | Poids dans la jauge | Référence (vaut 50 sur 100) | Valeur moyenne, modèle complet | Note moyenne sur 100 |
+|---|---:|---:|---:|---:|
+| Agitation | 0,20 | 1,40 % de l’effort | 1,41 % de l’effort | 48 |
+| Naissances | 0,25 | 0,93 par tour pour 100 notions | 0,92 par tour pour 100 notions | 48 |
+| Trouvailles | 0,15 | 0,28 par tour pour 100 notions | 0,32 par tour pour 100 notions | 50 |
+| Chantiers | 0,20 | 0,43 par tour pour 100 notions | 0,52 par tour pour 100 notions | 50 |
+| Étonnement | 0,20 | 4,6 % des articulations | 5,4 % des articulations | 49 |
+<!-- /AUTO:SIGNES -->
+
+La jauge, variante par variante :
+
+<!-- AUTO:EBULLITION -->
+| Variante | Jauge moyenne | Agitation | Naissances | Trouvailles | Chantiers | Étonnement | Pondération moyenne de la part libre | Dépense : écart au modèle complet |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **Modèle complet** | 49 | 48 | 48 | 50 | 50 | 49 | × 0,83 | référence |
+| Sans création de notions | 39 | 60 | 0 | 59 | 43 | 49 | × 2,37 | +5,0 % ± 0,3 |
+| Sans création en tâtonnant | 42 | 54 | 19 | 55 | 42 | 49 | × 1,54 | +4,6 % ± 0,2 |
+| Idées simples ponts à la naissance | 49 | 49 | 49 | 50 | 49 | 49 | × 0,83 | +0,1 % ± 0,2 |
+| Sans divagation | 44 | 30 | 46 | 42 | 50 | 50 | × 1,18 | −0,8 % ± 0,1 |
+| Sans exploration au hasard | 48 | 48 | 45 | 50 | 49 | 49 | × 0,88 | −0,0 % ± 0,1 |
+| Sans tâtonnement | 47 | 69 | 33 | 56 | 33 | 50 | × 1,43 | +15,3 % ± 0,7 |
+| Sans aucune activité libre | 10 | 0 | 0 | 0 | 0 | 50 | × 7,82 | +17,9 % ± 1,0 |
+| Sans anticipation | 48 | 47 | 48 | 46 | 48 | 50 | × 0,84 | +0,2 % ± 0,1 |
+| Sans réserve | 56 | 52 | 58 | 81 | 47 | 49 | × 0,66 | +0,8 % ± 0,2 |
+| Sans projection ni chantiers | 40 | 55 | 36 | 70 | 0 | 50 | × 1,65 | +10,5 % ± 0,4 |
+| Sans fermeture de routes | 48 | 51 | 48 | 50 | 43 | 48 | × 0,88 | +1,3 % ± 0,1 |
+| Liens de base qui peuvent se fermer | 49 | 48 | 48 | 49 | 51 | 50 | × 0,83 | −0,4 % ± 0,1 |
+| Sans limite aux carrefours | 48 | 50 | 47 | 51 | 47 | 47 | × 0,89 | −6,8 % ± 0,3 |
+| Sans consolidation | 50 | 49 | 48 | 50 | 52 | 50 | × 0,84 | −0,4 % ± 0,2 |
+| Sans aucune régulation | 59 | 75 | 59 | 65 | 49 | 49 | × 1,00 | +3,1 % ± 0,2 |
+| Sans dosage selon le contexte | 50 | 51 | 50 | 51 | 50 | 49 | × 0,86 | +0,2 % ± 0,2 |
+| Sans méta-apprentissage | 53 | 67 | 45 | 58 | 48 | 49 | × 0,74 | +2,2 % ± 0,2 |
+| Sans curiosité | 49 | 48 | 49 | 50 | 50 | 49 | × 0,81 | −0,0 % ± 0,2 |
+| Sans métacognition | 50 | 52 | 49 | 51 | 49 | 49 | × 0,82 | +0,4 % ± 0,2 |
+| Sans métaplasticité | 49 | 48 | 48 | 49 | 50 | 49 | × 0,80 | +0,0 % ± 0,2 |
+| Sans pondération de l’ébullition | 51 | 52 | 52 | 51 | 50 | 50 | × 1,00 | +0,5 % ± 0,1 |
+| Entretien : érosion proportionnelle | 49 | 47 | 50 | 48 | 55 | 45 | × 0,86 | +18,0 % ± 0,3 |
+| Entretien : priorité à l’usage | 51 | 50 | 52 | 49 | 56 | 48 | × 0,83 | +9,9 % ± 0,6 |
+| Entretien : la même largeur pour toutes | 49 | 47 | 50 | 48 | 57 | 44 | × 0,87 | +20,0 % ± 0,4 |
+| Entretien : élagage dur | 52 | 48 | 53 | 50 | 60 | 48 | × 0,85 | +8,4 % ± 0,8 |
+| Réseau figé | 9 | 0 | 0 | 0 | 0 | 43 | × 7,82 | +56,7 % ± 1,6 |
+<!-- /AUTO:EBULLITION -->
+
+**Ce que la jauge lit.** Dans le modèle complet, elle vaut 49 en moyenne (51 quand la pondération est coupée : c’est ainsi qu’elle a été calibrée, dans ce monde), et monte jusqu’à 61 après les premiers tours. Sans aucune activité libre, elle tombe à 10 : il ne reste que l’étonnement, qui vient du monde. Sans création, 39. Sans projection ni chantiers, 40. Sans réserve, 56 : le système retrouve sans cesse ce qu’il a oublié. Sans aucune régulation, 59.
+
+**Une ébullition plus haute n’est pas une meilleure ébullition.** Les variantes qui dépensent le plus ne sont ni les plus calmes ni les plus agitées. La jauge mesure une quantité d’activité, pas ce qu’elle vaut.
+
+Que se passe-t-il si l’on force le niveau ? Ici la pondération tient la jauge à un niveau visé, à 5 points près. La référence est le système sans pondération, qui trouve son niveau tout seul.
+
+<!-- AUTO:NIVEAUX -->
+| Pondération | Jauge obtenue | Pondération moyenne de la part libre | Dépense par pas | dont activité libre | Idées nées | Idées qui ont reçu une route | Écart à « sans pondération » |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Sans pondération | 51 | × 1,00 | 6,911 | 0,109 | 1006 | 51 | référence |
+| **Réglage de départ (50 ± 15)** | 51 | × 0,98 | 6,861 | 0,107 | 1004 | 52 | −0,7 % ± 0,4 |
+| Niveau visé 20 (± 5) | 34 | × 0,11 | 6,899 | 0,031 | 145 | 36 | −0,2 % ± 0,4 |
+| Niveau visé 35 (± 5) | 37 | × 0,19 | 6,857 | 0,041 | 233 | 49 | −0,8 % ± 0,1 |
+| Niveau visé 50 (± 5) | 50 | × 0,85 | 6,877 | 0,096 | 864 | 55 | −0,5 % ± 0,2 |
+| Niveau visé 65 (± 5) | 61 | × 4,56 | 7,123 | 0,330 | 1626 | 52 | +3,1 % ± 0,0 |
+| Niveau visé 80 (± 5) | 64 | × 7,37 | 7,270 | 0,499 | 1845 | 52 | +5,2 % ± 0,4 |
+<!-- /AUTO:NIVEAUX -->
+
+**Bouillonner davantage coûte.** Forcer la jauge vers le haut coûte 3,1 % (± 0,0) à 65 et 5,2 % (± 0,4) à 80. La part libre est alors multipliée par 5 à 7, les idées naissent en masse (de 1 630 à 1 850 par monde au lieu de 1 006), mais il n’y en a pas plus qui reçoivent une route (52 contre 51). Bouillonner davantage ne produit pas plus d’idées utiles.
+
+**Se calmer.** Visée à 20, la jauge descend à 34, la part libre est divisée par 9, et la dépense ne bouge pas de façon mesurable (−0,2 % ± 0,4). Visée à 35, la jauge descend à 37, la part libre est divisée par 5, et la dépense baisse de 0,8 % (± 0,1). La jauge ne descend pas plus bas : l’étonnement et les chantiers ne dépendent pas de la part libre.
+
+**Tenir la jauge serrée à son niveau naturel** (50, à 5 points près) rapporte un peu : −0,5 % (± 0,2).
+
+À quoi sert alors la pondération ? À rattraper une part libre mal réglée :
+
+<!-- AUTO:GARDEFOU -->
+| Réglage de la part libre | Sans pondération : dépense | jauge | Avec pondération : dépense | jauge | pondération moyenne | Ce que la pondération change |
+|---|---:|---:|---:|---:|---:|---:|
+| Part libre au réglage de départ | 6,911 | 51 | 6,861 | 51 | × 0,98 | −0,7 % ± 0,4 |
+| Part libre réglée dix fois trop haut | 7,523 | 66 | 7,075 | 57 | × 0,28 | −6,0 % ± 0,7 |
+| Part libre réglée dix fois trop bas | 6,939 | 32 | 6,863 | 40 | × 3,24 | −1,1 % ± 0,9 |
+<!-- /AUTO:GARDEFOU -->
+
+**Elle rattrape un excès.** Avec une part libre réglée dix fois trop haut, la jauge se lit à 66 et la dépense monte de 9 %. La pondération ramène la jauge à 57, en divisant la part libre par 4, et fait gagner 6,0 % (± 0,7).
+
+**Pour un défaut, l’effet n’est pas mesurable.** Avec une part libre réglée dix fois trop bas, la jauge se lit à 32. La pondération la remonte à 40, en multipliant la part libre par 3, et ne change rien de mesurable (−1,1 % ± 0,9).
+
+**Au réglage de départ, elle rapporte peu.** Sur les 6 mondes et les 150 tours de la section 5.1, la retirer coûte 0,5 % (± 0,1). Sur les 3 mondes de ce tableau, l’écart n’est pas mesurable (−0,7 % ± 0,4).
+
+Ces lignes reposent sur 3 mondes et 100 tours chacune. Les poids et les références de la jauge sont des choix de ma part ; les références ont été recalculées pour ce monde. La page permet de changer les poids, le niveau visé et la tolérance.
+
+### 5.6 Les limites des carrefours
+
+<!-- AUTO:CARREFOURS -->
+| Réglage | Dépense par pas | dont charge des carrefours | Notions au-delà de leur capacité | Notions à leur limite de largeur | Routes | Idées qui ont reçu une route | Pensées passant par une idée | Écart |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **Réglage de départ** | 6,861 | 0,236 | 1,0 | 46 | 1388 | 52 | 11,7 % | référence |
+| Traitement deux fois plus limité | 7,160 | 0,435 | 3,5 | 46 | 1432 | 70 | 14,0 % | +4,4 % ± 0,5 |
+| Traitement deux fois moins limité | 6,719 | 0,101 | 0,2 | 46 | 1373 | 48 | 11,4 % | −2,1 % ± 0,1 |
+| Distribution plus limitée (20) | 7,162 | 0,188 | 0,9 | 83 | 1459 | 48 | 13,3 % | +4,4 % ± 0,8 |
+| Distribution moins limitée (45) | 6,738 | 0,268 | 1,1 | 5 | 1388 | 76 | 14,5 % | −1,8 % ± 0,6 |
+| Sans aucune limite | 6,436 | 0,000 | 0,0 | 0 | 1351 | 59 | 13,3 % | −6,2 % ± 0,6 |
+| Réglage de départ, sans création | 7,201 | 0,335 | 1,5 | 46 | 1332 | 0 | 0,0 % | +5,0 % ± 1,1 |
+| Sans aucune limite, sans création | 6,637 | 0,000 | 0,0 | 0 | 1287 | 0 | 0,0 % | −3,2 % ± 1,1 |
+<!-- /AUTO:CARREFOURS -->
+
+**Ces limites coûtent 7 %, et changent la forme du réseau.** Sans elles, la dépense baisse de 6,2 % (± 0,6) dans les mondes de ce tableau (100 tours), et le trafic se concentre. Dans le premier monde, au cent-cinquantième tour, les notions les plus chargées voient alors passer, par tour : « grotte » (66), « digestion » (66), « pain » (30). Avec les limites : « digestion » (44), l’idée « protéine × boulanger » (24), « maladie » (23), et aucune ne dépasse sa capacité (60). Les cinq plus chargées, avec les limites : quatre notions centrales et une idée. Dans les deux autres mondes regardés, aucune notion ne dépasse sa capacité.
+
+**La création compte à peu près autant avec ou sans ces limites.** Avec elles, se priver de création coûte 5,0 % (± 1,1) ; sans elles, 3,1 % (6,64 contre 6,44 par pas). Dans la version précédente, la création comptait surtout sous ces limites (121 % contre 21 %), parce que tout le trafic passait par quelques carrefours de départ, que les idées déchargeaient. Ici le trafic est réparti dès le départ sur beaucoup de liens.
+
+**Les deux capacités comptent, à peu près autant.** Diviser par deux ce qu’une notion peut traiter coûte 4,4 % (± 0,5) ; le doubler fait gagner 2,1 % (± 0,1). Réduire d’un tiers ce qu’elle peut distribuer coûte 4,4 % (± 0,8) : 83 notions butent alors sur leur limite au lieu de 46, à commencer par les notions centrales. L’augmenter de moitié fait gagner 1,8 % (± 0,6) : presque plus aucune notion n’est limitée (5).
+
+Le niveau de ces limites est un réglage de ma part, comme leur forme. Ce tableau dit ce qu’elles changent, pas où elles se situent dans un cerveau.
+
+### 5.7 Selon le monde : ce qui est construit au départ
+
+Le même système, placé dans neuf mondes bâtis sur la même carte. Ce qui change : ce qui est déjà construit au départ (juste de quoi tout relier, soit 79 routes entre domaines ; tous les liens de base, soit 207 ; ou les rapprochements aussi, soit 349), et le nombre d’unités que deux notions liées s’échangent (sans échange, aucune liaison directe n’est possible entre deux domaines, hors les routes de départ). Dans chaque monde, la référence est le modèle complet.
+
+Le premier de ces mondes ne respecte pas la prémisse « ce qui va de soi est relié », et c’est voulu : il sert à mesurer ce qu’elle vaut. Les liens de base qui n’y sont pas construits au départ ne sont pas connus du système. Il doit les trouver, et leurs routes peuvent ensuite se fermer comme les autres.
+
+<!-- AUTO:MONDES -->
+| Construit au départ | Unités échangées par lien | Dépense du modèle complet | Articulation entre deux domaines | Liaisons trouvées | Idées qui ont reçu une route | Pensées passant par une idée | Sans création | Sans aucune activité libre |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| De quoi tout relier, sans plus | 0 | 7,236 | 1,55 | 66 | 135 | 37,0 % | +285,8 % ± 37,0 | +308,1 % ± 36,3 |
+| De quoi tout relier, sans plus | 1 | 6,914 | 1,35 | 354 | 76 | 20,7 % | +9,2 % ± 0,8 | +452,8 % ± 61,7 |
+| De quoi tout relier, sans plus | 2 | 6,828 | 1,36 | 431 | 68 | 18,4 % | +8,1 % ± 1,6 | +477,2 % ± 202,9 |
+| Tous les liens de base | 0 | 7,058 | 1,39 | 32 | 80 | 17,6 % | +10,2 % ± 0,4 | +13,6 % ± 0,3 |
+| **Tous les liens de base** | **1** | 6,861 | 1,25 | 320 | 52 | 11,7 % | +5,0 % ± 1,1 | +16,5 % ± 1,7 |
+| Tous les liens de base | 2 | 6,800 | 1,27 | 454 | 50 | 11,3 % | +3,6 % ± 0,7 | +19,6 % ± 2,4 |
+| Les liens de base et les rapprochements | 0 | 6,915 | 1,24 | 23 | 52 | 11,0 % | +6,0 % ± 0,7 | +11,5 % ± 0,9 |
+| Les liens de base et les rapprochements | 1 | 6,898 | 1,21 | 298 | 50 | 10,2 % | +3,6 % ± 0,4 | +10,0 % ± 1,3 |
+| Les liens de base et les rapprochements | 2 | 6,829 | 1,22 | 423 | 46 | 10,7 % | +2,7 % ± 0,7 | +13,0 % ± 2,1 |
+<!-- /AUTO:MONDES -->
+
+**Le modèle complet dépense à peu près la même chose partout**, de 6,80 à 7,24 par pas. Parti d’un monde où 79 routes seulement relient les domaines, il arrive au même point qu’en partant des 207 liens de base (6,91 contre 6,86) : il construit ce qui manque, avec plus d’idées (76 contre 52). Ce sont les systèmes privés d’un mécanisme qui souffrent d’un mauvais départ.
+
+**Moins le monde est relié au départ, plus l’activité libre compte.** S’en priver coûte de 10 à 13 % quand tout est construit, de 14 à 20 % avec les liens de base, et multiplie la dépense par 4 à 6 quand le monde n’a que de quoi tout relier : rien ne se construit, et tout le trafic passe par les mêmes routes.
+
+**La création compte quand rien d’autre ne peut relier.** Dans le monde de départ, s’en priver coûte 5,0 % (± 1,1). Sans aucun échange d’unités, donc sans liaison directe possible, 10,2 % (± 0,4). Dans un monde peu relié, 9,2 % (± 0,8). Et quand les deux se cumulent, s’en priver multiplie la dépense par quatre : créer une notion est alors le seul moyen de relier deux domaines autrement que par les routes de départ.
+
+**Les liaisons trouvées suivent les unités échangées** : de 23 à 66 par monde sans échange (les seules liaisons possibles sont alors celles qui passent par une idée), de 298 à 354 avec une unité, de 423 à 454 avec deux.
+
+Ces lignes reposent sur 3 mondes et 100 tours chacune. Là où la dépense explose, l’erreur type est large : l’ordre de grandeur est sûr, le chiffre ne l’est pas.
+
+### 5.8 L’architecture : mes autres choix, un par un
+
+La carte et la façon de s’en servir sont des choix de ma part. Ce tableau en change un à la fois. Les pensées n’ont pas tout à fait la même taille d’un monde à l’autre (une pensée qui prend la charnière d’un lien contient ses deux notions) : c’est la dépense par articulation qui se compare.
+
+<!-- AUTO:ARCHITECTURE -->
+| Monde | Notions par pensée | Dépense par pas | Dépense par articulation | Articulation dans un domaine | entre deux domaines | Routes de la notion la plus centrale | Routes d’une notion ordinaire | Idées qui ont reçu une route | Pensées passant par une idée | Sans création | Sans aucune activité libre |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **Monde de départ** | 6,4 | 6,861 | 0,956 ± 0,012 | 0,49 | 1,25 | 9,2 ± 0,0 | 1,7 ± 0,1 | 52 | 11,7 % | +5,0 % ± 1,1 | +16,5 % ± 1,7 |
+| Les routes d’un domaine partent d’une notion quelconque | 6,4 | 7,382 | 1,029 ± 0,006 | 0,54 | 1,19 | 6,9 ± 0,1 | 2,1 ± 0,0 | 73 | 16,9 % | +5,0 % ± 0,1 | +26,5 % ± 0,8 |
+| Les pensées ne passent pas par les notions qui lient leurs domaines | 6,4 | 7,219 | 1,002 ± 0,014 | 0,48 | 1,47 | 9,3 ± 0,0 | 1,7 ± 0,0 | 77 | 20,3 % | +7,9 % ± 0,7 | +18,8 % ± 1,4 |
+| Pensées entre domaines liés seulement | 6,6 | 6,719 | 0,901 ± 0,019 | 0,50 | 1,05 | 9,1 ± 0,1 | 1,7 ± 0,0 | 19 | 3,6 % | +1,3 % ± 0,6 | +16,3 % ± 0,5 |
+| Pensées plus lointaines | 6,5 | 7,026 | 0,974 ± 0,006 | 0,48 | 1,39 | 9,4 ± 0,1 | 1,7 ± 0,0 | 80 | 19,5 % | +9,1 % ± 1,9 | +24,9 % ± 3,2 |
+| Carte tirée au hasard, de même densité | 6,5 | 6,898 | 0,953 ± 0,006 | 0,49 | 1,26 | 9,2 ± 0,1 | 1,7 ± 0,0 | 51 | 11,3 % | +2,8 % ± 1,0 | +13,7 % ± 1,2 |
+<!-- /AUTO:ARCHITECTURE -->
+
+**Les routes d’un domaine partent d’une notion quelconque.** C’était la version précédente. Le système dépense 7,6 % de plus (1,029 contre 0,956 par articulation, sur les mêmes pensées). Il se réorganise : la notion centrale, partie avec trois routes le plus souvent, en garde 6,9 à la fin, et une notion ordinaire 2,1. Mais il ne rattrape pas en 100 tours un domaine organisé d’emblée autour de sa notion centrale (9,2 routes). Se priver d’activité libre y coûte 27 % au lieu de 17 % : il y a plus à construire.
+
+**Les pensées ne passent pas par les notions du lien.** Une articulation entre deux domaines coûte alors 1,47 au lieu de 1,25 : la pensée réunit deux notions que rien, dans la carte, ne rapproche, et la route de base ne sert que de détour. La création y vaut 7,9 % (± 0,7), et 77 idées reçoivent une route au lieu de 52.
+
+**Pensées entre domaines liés seulement.** Tout coûte moins cher (0,901 par articulation), 19 idées seulement reçoivent une route, et la création ne vaut plus que 1,3 % (± 0,6). Le système trouve en revanche plus de liaisons (419 contre 320) : il tâtonne autour des liens de la carte. Sans pensées lointaines, il n’y a presque plus rien à inventer.
+
+**Pensées plus lointaines** (quatre fois sur dix un domaine lié, trois fois sur dix un domaine à deux pas, trois fois sur dix n’importe lequel). Une articulation coûte 2 % de plus (0,974), 80 idées reçoivent une route, et la création vaut 9,1 % (± 1,9). C’est dans ce sens que le monde précédent, où un domaine ajouté sur deux était pris n’importe où, exagérait le rôle de la création.
+
+**Une carte tirée au hasard, de même densité.** Autant de liens de base et de rapprochements, posés entre domaines voisins sur la sphère ou, quatre fois sur dix, entre deux domaines quelconques ; les notions du lien sont tirées au hasard. La dépense par articulation est la même (0,953 ± 0,006 contre 0,956 ± 0,012). La création vaut 2,8 % (± 1,0) au lieu de 5,0 % (± 1,1), l’activité libre 13,7 % (± 1,2) au lieu de 16,5 % (± 1,7). Les ordres de grandeur ne tiennent donc pas au détail de mes choix : ce qui compte est qu’il y ait une carte, avec cette densité de liens, pas que « farine » soit liée à « blé » plutôt qu’à autre chose. C’est aussi une limite : la maquette ne peut pas dire si ma carte est juste.
+
+Ces lignes reposent sur 3 mondes et 100 tours chacune.
+
+### 5.9 La taille du monde
+
+Les mondes de 3, 5 et 10 familles de la carte écrite, puis deux mondes bâtis sur une carte tirée au hasard, pour aller au-delà de ce que la carte écrite sait nommer.
+
+<!-- AUTO:TAILLE -->
+| Monde | Notions | Pas par tour | Dépense par pas | dont charge des carrefours | Routes par notion | Idées reliées | Pensées passant par une idée | Sans création | Sans aucune activité libre | Sans limite aux carrefours |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Carte écrite, 3 familles | 288 | 87 | 6,587 | 0,079 | 1,40 | 7 | 11,5 % | +3,1 % ± 0,5 | +5,6 % ± 0,2 | −5,3 % ± 0,6 |
+| Carte écrite, 5 familles | 480 | 145 | 6,565 | 0,116 | 1,43 | 13 | 9,1 % | +2,6 % ± 0,3 | +13,3 % ± 0,3 | −4,8 % ± 0,5 |
+| **Carte écrite, 10 familles** | **960** | 290 | 6,861 | 0,236 | 1,45 | 27 | 11,7 % | +5,0 % ± 1,1 | +16,5 % ± 1,7 | −6,2 % ± 0,6 |
+| Carte tirée au hasard | 960 | 290 | 6,898 | 0,287 | 1,44 | 26 | 11,3 % | +2,8 % ± 1,0 | +13,7 % ± 1,2 | −7,4 % ± 0,5 |
+| Carte tirée au hasard | 1920 | 580 | 7,100 | 0,390 | 1,44 | 55 | 13,4 % | +6,6 % ± 2,8 | +19,7 % ± 2,9 | −9,0 % ± 1,1 |
+<!-- /AUTO:TAILLE -->
+
+**Le modèle complet dépense à peu près la même chose à toutes les tailles**, de 6,57 à 7,10 par pas, et garde le même nombre de routes par notion (1,4). Le nombre d’idées reliées suit la taille du monde : 7, 13, 27, 55, soit une idée pour 35 à 39 notions.
+
+**Plus l’univers est vaste, plus l’activité libre compte.** S’en priver coûte 5,6 % (± 0,2) à 288 notions, 13,3 % (± 0,3) à 480 notions, 16,5 % (± 1,7) à 960 notions, et 19,7 % (± 2,9) à 1 920. La création, elle, vaut de 2,6 à 5,0 % dans les trois mondes de la carte écrite ; avec une carte au hasard, 2,8 % (± 1,0) à 960 notions et 6,6 % (± 2,8) à 1 920 notions.
+
+**Les limites des carrefours coûtent de 5 à 9 % selon la taille**, davantage dans un monde plus vaste.
+
+Dans la version précédente, la dépense d’un système sans création était multipliée par dix à 1 920 notions. Rien de tel ici : dans un monde cohérent, les détours ne s’allongent pas avec la taille, parce que chaque domaine reste lié à ceux dont il a besoin.
+
+Ces lignes reposent sur 3 mondes par taille, 2 pour le plus grand.
+
+### 5.10 Ce que coûte une liaison : le prix de la largeur, le forfait, le plafond
+
+Avec la règle « au juste prix ». Le prix de la largeur :
+
+<!-- AUTO:PRIX -->
+| Prix de la largeur, par tour | Largeur gardée | par notion | Routes | Dépense par pas | dont tâches | dont entretien |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0,000 | 5254 | 5,5 | 1777 | 4,632 | 3,669 | 0,814 |
+| 0,067 | 4132 | 4,3 | 1496 | 5,906 | 4,125 | 1,631 |
+| **0,133** | 3580 | 3,7 | 1388 | 6,861 | 4,436 | 2,275 |
+| 0,266 | 3069 | 3,2 | 1335 | 8,453 | 4,877 | 3,422 |
+<!-- /AUTO:PRIX -->
+
+Le forfait par route :
+
+<!-- AUTO:FORFAIT -->
+| Forfait par route, par tour | Routes | Largeur gardée | Routes fermées par décision | Dépense par pas | dont tâches | dont entretien |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0,000 | 1485 | 3685 | 1435 | 6,084 | 4,251 | 1,688 |
+| **0,133** | 1388 | 3580 | 1508 | 6,861 | 4,436 | 2,275 |
+| 0,399 | 1306 | 3528 | 1603 | 8,265 | 4,709 | 3,410 |
+<!-- /AUTO:FORFAIT -->
+
+Le plafond :
+
+<!-- AUTO:PLAFOND -->
+| Plafond, par notion | Largeur gardée | Dépense par pas | Écart |
+|---:|---:|---:|---:|
+| **6** | 3,7 par notion | 6,861 | référence |
+| 4 | 3,7 par notion | 6,900 | +0,6 % ± 0,6 |
+| 3 | 3,0 par notion | 7,315 | +6,6 % ± 1,0 |
+<!-- /AUTO:PLAFOND -->
+
+**Le prix de la largeur règle la largeur.** De zéro à deux fois le prix de départ, le système garde de 5,5 à 3,2 de largeur par notion, et de 1 777 à 1 335 routes. Les pensées coûtent alors plus cher (de 3,67 à 4,88 par pas), parce que les routes sont plus étroites. Personne ne fixe la taille du réseau : elle découle du prix.
+
+**Le forfait règle le nombre de routes, moins nettement.** De zéro à trois fois le forfait de départ, le système garde de 1 485 à 1 306 routes, et l’entretien passe de 1,69 à 3,41 par pas.
+
+**Le plafond est une limite de capacité.** Aux prix de départ, le système garde 3,7 de largeur par notion : un plafond de 6 ne joue pas. À 4, rien ne change de façon mesurable (+0,6 % ± 0,6). À 3, la dépense monte de 6,6 % (± 1,0).
+
+### 5.11 Les cinq règles d’entretien
+
+Aux prix de départ, sous deux plafonds. À chaque plafond, la référence est la règle « au juste prix ».
+
+<!-- AUTO:REGLES -->
+| Règle d’entretien | Plafond 6 : dépense | routes | largeur par notion | écart à la règle « au juste prix » | Plafond 3 : dépense | routes | largeur par notion | écart à la règle « au juste prix » |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **Au juste prix** | 6,861 | 1388 | 3,7 | référence | 7,315 | 1394 | 3,0 | référence |
+| Érosion proportionnelle | 7,929 | 2255 | 5,5 | +15,6 % ± 0,7 | 7,891 | 1900 | 3,0 | +7,9 % ± 2,1 |
+| Priorité à l’usage | 7,566 | 1978 | 4,1 | +10,3 % ± 1,2 | 7,492 | 1490 | 3,0 | +2,4 % ± 1,7 |
+| La même largeur pour toutes | 8,002 | 2250 | 5,5 | +16,7 % ± 0,8 | 10,222 | 2316 | 3,0 | +39,8 % ± 3,3 |
+| Élagage dur | 7,373 | 1414 | 4,2 | +7,5 % ± 1,4 | 8,855 | 1009 | 3,1 | +21,1 % ± 3,0 |
+<!-- /AUTO:REGLES -->
+
+**Sous le plafond de départ, que le système n’atteint pas avec la règle « au juste prix ».** Les quatre autres règles laissent le réseau grossir, puis reprennent de la largeur sans regarder ce que chaque route rapporte. L’érosion proportionnelle et la même largeur pour toutes gardent 2 255 routes au lieu de 1 388, et paient l’entretien de toutes : +15,6 % (± 0,7) et +16,7 % (± 0,8). La priorité à l’usage fait mieux (+10,3 % ± 1,2). L’élagage dur est le moins coûteux des quatre (+7,5 % ± 1,4) : il garde à peu près autant de routes (1 414), plus larges que nécessaire (4,2 de largeur par notion contre 3,7).
+
+**Sous un plafond serré, le classement change.** À 3 de largeur par notion, la priorité à l’usage ne se distingue pas de la règle « au juste prix » (+2,4 % ± 1,7) : quand il faut choisir, épargner ce qui sert revient à peu près au même que juger chaque route. L’érosion proportionnelle coûte 7,9 % (± 2,1). L’élagage dur devient coûteux (+21,1 % ± 3,0) : il supprime des routes entières dont le système a encore besoin. Il n’en garde que 1 009 contre 1 394, et l’effort des pensées passe de 5,16 à 6,82 par pas. La même largeur pour toutes est la pire (+39,8 % ± 3,3) : elle rabote les grandes routes, celles qui portent le trafic, et d’abord celles des notions centrales.
+
+Deux politiques sont donc à écarter : donner la même largeur à toutes les routes, et supprimer d’un coup les moins utilisées quand la place manque. Le tableau de la section 5.1 donne les mêmes règles sur 6 mondes et 150 tours, sous le plafond de départ : +18 %, +10 %, +20 %, +8 %.
+
+## 6. Ce que la maquette a changé dans le modèle
+
+Programmer les règles a fait apparaître plusieurs défauts des rédactions successives. Tous sont corrigés dans `MODELE.md`.
+
+1. **L’entretien.** D’abord une règle qui effaçait les sentiers, puis un budget qui ne faisait rien payer. La règle retenue fait payer chaque route, par sa largeur et par un forfait, et juge chacune sur ce qu’elle rapporte.
+2. **La projection.** Il faut compter les chantiers déjà lancés ; chiffrer ce que la voie coûtera à garder ; et recalculer le coût actuel de chaque articulation au lieu de se fier au dernier coût constaté.
+3. **La réserve.** Elle ne paie que si elle est rouverte au moment où un besoin se présente, et rouverte souvent.
+4. **L’activité libre.** Elle est une part permanente de l’activité, sous trois formes, et elle peut créer des notions (R6).
+5. **La portée d’une notion créée.** Dans une version précédente, une idée pouvait se relier à n’importe quelle notion, une fois sur trois. Trois ou quatre idées devenaient alors des carrefours universels, reliées à la moitié des domaines. Une notion est maintenant portée par des unités, et ne se relie qu’à celles qui en partagent.
+6. **Les limites des carrefours.** Rien ne bornait ce qu’une notion peut traiter ni distribuer. La règle R10 a été ajoutée au modèle.
+7. **La création en tâtonnant.** Le modèle la décrivait déjà : « à force de relier » deux notions, une notion nouvelle se forme. Elle est maintenant en service au départ.
+
+Quatre ajouts sont venus dans l’autre sens : de l’auteur du modèle vers la maquette.
+
+8. **Une pensée articule bien plus que deux notions.** Les versions précédentes traitaient une demande comme une paire, puis comme une file de notions parcourues l’une après l’autre, ce qui restait une suite de paires. La fonction **Assemblage** et la règle R1 du modèle disent maintenant qu’une pensée tient plusieurs notions à la fois et les articule en toile.
+9. **L’ébullition intellectuelle se mesure et se pondère.** La fonction **Jauge d’ébullition** et la règle R11 ont été ajoutées au modèle, puis programmées.
+10. **Certaines notions sont centrales.** Dans la version précédente, une toile était régulière : neuf notions sur dix n’y tenaient qu’à une, deux ou trois autres, et toutes revenaient aussi souvent. La règle R1 dit maintenant que les pensées s’organisent autour de quelques notions centrales, auxquelles on revient sans cesse. La maquette a été refaite sur cette base, et ses mesures aussi.
+11. **Deux domaines dont les notions se supposent sont liés d’emblée.** Jusque-là, l’architecture du monde venait de la géométrie : un domaine était relié à son plus proche voisin sur la sphère, par une notion quelconque, et les routes d’un domaine partaient d’une notion quelconque. Une fois les notions nommées, l’incohérence se voyait : la chimie n’était pas reliée à la physique, le calendrier l’était à la physique mais pas au travail. Le monde est maintenant bâti sur une carte des liens entre domaines, écrite notion par notion, et chaque domaine est organisé autour de sa notion centrale. Ce qui va de soi reste relié : la route d’un lien de base peut rétrécir jusqu’à un sentier, pas se fermer (une première rédaction la laissait se fermer faute d’usage, et la chimie se retrouvait de nouveau sans route vers la physique). Une relecture des liens absents a ensuite ajouté six liens de base oubliés : l’optique et la physique, l’insecte et l’animal, le glacier et la glace, le microscope et la lentille, l’enzyme et le catalyseur, la caténaire et le courant. Les fonctions **Représentations** et **Connexions** du modèle le disent, et la règle R4. Toutes les mesures ont été refaites, et plusieurs conclusions ont changé : la création de notions et l’activité libre comptent bien moins dans un monde cohérent que dans le monde précédent (section 1).
+
+## 7. Ce que la maquette ne dit pas
+
+- **Elle ne teste pas la découverte de problèmes.** Toute la valeur y est de l’effort économisé sur des pensées données. Une trouvaille qui ferait naître un but nouveau n’a pas de place dans ce monde.
+- **Une idée n’y est qu’un relais.** Elle ne vaut que par les articulations qu’elle raccourcit ou qu’elle décharge. Penser une idée ne dispense pas de parcourir les notions qu’elle réunit, alors qu’un concept sert justement à cela dans un esprit.
+- **La toile d’une pensée est donnée par le monde.** Le système ne choisit ni les notions à tenir ensemble ni lesquelles articuler : il choisit seulement par où passer. Dans un esprit, trouver quelles notions vont ensemble est une part du travail.
+- **La centralité est donnée par le monde, et ne change pas.** Le rang de chaque notion est écrit dans la carte, une fois pour toutes. Dans un esprit, une notion devient centrale, ou cesse de l’être. Et une notion créée par le système n’a pas de rang : elle ne devient jamais le centre d’une pensée demandée.
+- **Tenir beaucoup de notions à la fois ne coûte rien en soi.** Il n’y a pas de limite de mémoire de travail : une pensée de seize notions ne coûte que la somme de ses articulations. Le modèle prévoit cette limite, et c’est elle qui donnerait aux idées leur rôle de regroupement.
+- **Revenir à une notion ne la charge pas.** Seule une notion qu’on traverse compte dans la charge d’un carrefour. Une notion centrale où mille pensées s’arrêtent n’est limitée que par le nombre de routes qu’elle peut entretenir.
+- **La carte est écrite à la main.** Quels domaines existent, lesquels sont liés, par quelles notions, ce qui va de soi et ce qui n’est qu’un rapprochement : ces choix sont de moi, et un autre les ferait autrement. Le moteur ne comprend pas le sens des mots. Il ne peut ni juger qu’un lien manque, ni en proposer un qui ne soit pas dans la carte : ce qu’il « découvre » y était déjà inscrit comme possible. Et le nom d’une idée (« miroir × équation ») dit d’où elle vient, pas ce qu’elle signifie.
+- **Un lien de base ne se ferme jamais : c’est une décision, pas un résultat.** Elle traduit la prémisse « avoir ces notions, c’est déjà avoir le lien ». La maquette ne peut pas dire si un esprit garde ouvert ce qui ne lui sert plus. Elle mesure seulement ce que ce choix coûte, et ce que le système ferait sans lui (section 5.1).
+- **Les unités ne sont qu’un critère.** Elles disent ce qui peut être relié ; elles ne calculent rien. Les routes relient des notions, pas des unités. Ce n’est pas un réseau de neurones.
+- **Les notions ne fusionnent pas et ne se redécoupent pas**, alors que le modèle le prévoit.
+- **La divagation suit les routes existantes.** Elle rapproche donc des notions déjà proches.
+- **Une idée naît d’un détour, pas d’un sens.** Elle apparaît quand une pensée qui revient réunit deux notions sans route directe : 8 fois sur dix entre deux domaines que la carte ne lie pas directement (section 5.3). Son nom (« appel × masse ») dit d’où elle vient, pas ce qu’elle signifie. La maquette ne fait jamais naître une idée parce que deux notions se ressemblent, ni pour regrouper des notions proches.
+- **Rien ne presse jamais.** Le dosage du modèle sert surtout quand le temps manque ; ici, il ne réagit qu’au coût des articulations.
+- **Les besoins qui disparaissent ne reviennent pas.** La consolidation, qui protège ce qui a fait ses preuves contre l’oubli, a donc peu de rôle à jouer.
+- **La jauge d’ébullition mesure une quantité, pas une valeur.** Ses poids et ses références sont des choix de ma part, calibrés sur le modèle complet. Elle ne dit pas si une ébullition est féconde.
+- **Les limites des carrefours sont des réglages**, comme les prix de l’entretien. Leur forme (un coût qui croît comme le cube de la charge, une largeur totale bornée) est un choix de ma part.
+- **La simultanéité est une convention.** Une pensée entière est traitée par pas, mais une seule : deux pensées ne se font jamais en même temps.
+- **Les résultats dépendent du monde.** Les sections 5.2 et 5.6 à 5.9 le montrent. Le passage d’un monde bâti sur la géométrie à un monde bâti sur la carte a fait passer de 100 % à 5 % ce que rapporte la création de notions, et de 550 % à 18 % ce que rapporte l’activité libre.
+- **Le monde et les règles ont été ajustés en cours de route**, par moi, en regardant les résultats. Les corrections étaient motivées par des défauts identifiés ou par des prémisses du modèle qui manquaient, mais le risque de circularité existe.
+- **Le routage n’est pas une règle locale.** Le chemin le moins coûteux est calculé d’un coup, par un algorithme.
+
+## 8. Refaire les mesures
+
+```
+node source/experiences.mjs                    toutes les expériences (une demi-heure environ, sur douze processus)
+node source/experiences.mjs --rapide           mondes plus petits et moins nombreux, pour un essai
+node source/experiences.mjs --partie=pensees   une seule partie : variantes, pensees, ebullition, mondes, architecture, carrefours, prix, forfait, plafond, regles ou taille
+node source/experiences.mjs --remplir          réécrit seulement les tableaux de ce document
+node source/build.mjs                          régénère la page, avec les résultats de référence
+```
+
+```
+node source/check-vocabulaire.mjs               vérifie la carte : 960 noms différents, des liens entre notions qui existent, un monde d’un seul tenant à chaque taille
+node source/check-vocabulaire.mjs --liens       affiche, domaine par domaine, ses liens de base et ses rapprochements
+```
+
+Les phrases chiffrées des sections 1 et 5, et celles des règles dans `MODELE.md`, sont écrites par un script à partir des mesures. Il vérifie d’abord que les mesures confirment encore chaque phrase qui en dépend (« le tâtonnement est ce qui rapporte le plus », l’ordre des règles d’entretien), et s’arrête sinon, en nommant la phrase à réécrire. Après de nouvelles mesures, dans cet ordre :
+
+```
+node source/lectures/releves.cjs                refait les relevés après 150 tours dans trois mondes (quelques minutes) ; à refaire seulement si le moteur ou la carte ont changé
+node source/lectures/lectures.cjs               réécrit les lectures chiffrées de ce document
+node source/experiences.mjs --remplir           remplit ses tableaux
+node source/lectures/lectures-modele.cjs        réécrit les passages chiffrés de MODELE.md
+node source/build.mjs                           régénère la page
+```
+
+Les chiffres de la carte cités dans le lexique et dans la section 2 (nombre de liens, unités par notion, paires reliables, domaines qu’une pensée réunit) sont, eux, recopiés à la main : `node source/lectures/stats-carte.cjs` les recalcule après une retouche de la carte.
+
+Tout est déterministe : la même graine donne le même monde et la même histoire. Dans la page, l’onglet « Maquette » permet de changer en cours de route les parts de départ de l’activité libre, les régulateurs, le niveau d’ébullition visé et les poids de la jauge, les limites des carrefours, la règle d’entretien, les prix, le plafond, et le monde lui-même, y compris l’ampleur des pensées, la densité de leur toile et le poids des notions centrales.

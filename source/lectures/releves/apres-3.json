@@ -1,0 +1,151 @@
+{
+ "graine": 3,
+ "o": {},
+ "total": 6.744335054751939,
+ "capTraitement": 60,
+ "idees": {
+  "nb": 36,
+  "domaines": 2.25,
+  "domainesMax": 4,
+  "parDomaines": [
+   0,
+   29,
+   5,
+   2,
+   0
+  ],
+  "routes": 2.3333333333333335,
+  "routesMax": 4,
+  "charge": 1.3446301210449407,
+  "chargeMax": 6.7118179324924885,
+  "exemples": [
+   "tribunal × remède",
+   "orbite × fonte",
+   "saison × décimale",
+   "tracteur × cueillette",
+   "beurre × toge",
+   "argent × nuage"
+  ]
+ },
+ "chargees": [
+  {
+   "nom": "serveur",
+   "idee": false,
+   "domaine": "Internet",
+   "charge": 56.473203377506316,
+   "centrale": true,
+   "base": true
+  },
+  {
+   "nom": "programme",
+   "idee": false,
+   "domaine": "Programmation",
+   "charge": 48.398456078722894,
+   "centrale": false,
+   "base": true
+  },
+  {
+   "nom": "fichier",
+   "idee": false,
+   "domaine": "Programmation",
+   "charge": 47.23688967079364,
+   "centrale": false,
+   "base": true
+  },
+  {
+   "nom": "code",
+   "idee": false,
+   "domaine": "Programmation",
+   "charge": 41.148484372440215,
+   "centrale": true,
+   "base": false
+  },
+  {
+   "nom": "force",
+   "idee": false,
+   "domaine": "Physique",
+   "charge": 18.047829099905066,
+   "centrale": true,
+   "base": true
+  },
+  {
+   "nom": "molécule",
+   "idee": false,
+   "domaine": "Chimie",
+   "charge": 16.457261463291864,
+   "centrale": true,
+   "base": true
+  },
+  {
+   "nom": "chambre",
+   "idee": false,
+   "domaine": "Maison",
+   "charge": 16.233785149961708,
+   "centrale": true,
+   "base": false
+  },
+  {
+   "nom": "atome",
+   "idee": false,
+   "domaine": "Matière",
+   "charge": 16.20185172586816,
+   "centrale": true,
+   "base": true
+  },
+  {
+   "nom": "feu",
+   "idee": false,
+   "domaine": "Chaleur",
+   "charge": 15.92262488131073,
+   "centrale": true,
+   "base": true
+  },
+  {
+   "nom": "corps",
+   "idee": false,
+   "domaine": "Anatomie",
+   "charge": 15.311392144479104,
+   "centrale": true,
+   "base": true
+  }
+ ],
+ "auDela": [],
+ "rapprochements": {
+  "nb": 142,
+  "trouves": 37,
+  "routes": 23,
+  "exemples": [
+   "miel–sucre",
+   "équipe–cordée",
+   "carotte–vitamine",
+   "feuille–oxygène",
+   "grue–levier",
+   "casserole–cuivre",
+   "tissu–voile",
+   "damier–carré",
+   "bourse–graphique",
+   "bourse–pari",
+   "boulevard–volant",
+   "amende–contrôleur",
+   "bouteille–magasin",
+   "héros–victoire",
+   "héros–constellation",
+   "récolte–cueillette",
+   "lettre–chiffre",
+   "fonte–canon",
+   "vin–banquet",
+   "vernis–violon",
+   "athlète–danseur",
+   "héros–personnage",
+   "tambour–défilé"
+  ]
+ },
+ "base": {
+  "nb": 207,
+  "routes": 207,
+  "sentiers": 58,
+  "autoroutes": 41,
+  "fermees": 0,
+  "largeur": 2.211884400380945
+ }
+}
