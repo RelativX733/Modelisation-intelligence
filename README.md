@@ -1,5 +1,7 @@
 # Intelligence exploratoire
 
+*English version: [README.en.md](README.en.md)*
+
 Un modèle conceptuel de l’intelligence, sa représentation navigable en trois dimensions, et une maquette qui programme ses règles pour voir si elles tiennent debout.
 
 Le modèle part d’une image : les connaissances forment un réseau de routes. Une pensée réunit plusieurs notions et les articule entre elles. Ce qui sert s’élargit, garder une route se paie, un carrefour a ses limites, et une part de l’activité reste libre pour chercher des liaisons, en préparer d’avance et former des notions nouvelles. Le but déclaré de ce travail est de réfléchir à ce que pourrait être un réseau de neurones artificiel bâti sur ces principes.
@@ -57,7 +59,7 @@ Ce travail cherche des regards extérieurs. Les retours les plus utiles :
 
 Pour le fond et les idées, ouvrez une **discussion** (onglet *Discussions*). Pour une erreur précise, ouvrez une **issue**. Pour une correction toute faite, proposez une **pull request**. Le guide [`CONTRIBUTING.md`](CONTRIBUTING.md) explique comment le dépôt est organisé et quels fichiers sont générés.
 
-*English speakers are welcome: feel free to open a discussion or an issue in English.*
+*English speakers are welcome: see [README.en.md](README.en.md), and feel free to open a discussion or an issue in English.*
 
 ## Licence
 
