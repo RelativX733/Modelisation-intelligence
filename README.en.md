@@ -19,6 +19,7 @@ The model starts from one image: knowledge forms a road network. A thought bring
 | [`intelligence-exploratoire-v2.html`](intelligence-exploratoire-v2.html) | The page. Four views: the system (28 functions in three layers), the road network, the tree of an idea, and the simulation running live. [Online here](https://relativx733.github.io/Modelisation-intelligence/), or download it and open it in a browser. |
 | [`MODELE.md`](MODELE.md) | The model, in text: definition, functions, loops, links, rules, open questions. |
 | [`MAQUETTE.md`](MAQUETTE.md) | What the simulation programs, what it measures, and what it does not tell. |
+| [`TRAVAUX-PROCHES.md`](TRAVAUX-PROCHES.md) | Related work for each idea of the model, and how it differs (in French; the references are in English). |
 | [`source/`](source) | The sources. `modele.js` is the single source of truth for the model; `vocabulaire.js` is the map of the simulated world; `maquette.js` is the engine; `experiences.mjs` is the measurement protocol. |
 | [`archives/`](archives) | Earlier versions of the simulation, kept with their measurements. |
 
@@ -56,7 +57,7 @@ This work is looking for outside eyes. The most useful feedback:
 
 - a critique of the model: a rule that does not hold, a missing function;
 - a view on the measurements that contradict the model (sections 1 and 7 of [`MAQUETTE.md`](MAQUETTE.md)): is the model wrong, or the simulation?
-- existing work that resembles these ideas, with a reference;
+- existing work that resembles these ideas, with a reference; [`TRAVAUX-PROCHES.md`](TRAVAUX-PROCHES.md) lists what is already known (for instance, the slime-mold transport networks of Tero et al., 2010, are very close to the road image);
 - a different map of the simulated world, to see whether the results depend on this one.
 
 For ideas and questions of substance, open a **discussion** (*Discussions* tab). For a specific error, open an **issue**. For a ready-made fix, open a **pull request**. The guide [`CONTRIBUTING.md`](CONTRIBUTING.md) (in French) explains how the repository is organized and which files are generated; in short, edit `source/modele.js` and `source/vocabulaire.js`, never the generated page or the `<!-- AUTO:... -->` blocks, and run `node source/build.mjs` before proposing a change.

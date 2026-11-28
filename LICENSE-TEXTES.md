@@ -6,7 +6,7 @@ Cela concerne :
 
 - `MODELE.md`, le modèle conceptuel ;
 - `MAQUETTE.md`, la description de la maquette et de ses mesures ;
-- `README.md` et `CONTRIBUTING.md` ;
+- `README.md`, `README.en.md`, `CONTRIBUTING.md` et `TRAVAUX-PROCHES.md` ;
 - les textes explicatifs affichés dans la page (`intelligence-exploratoire-v2.html`), qui sont tirés de `source/modele.js`.
 
 Vous pouvez les copier, les traduire, les adapter et les republier, y compris à des fins commerciales, à condition de citer l’auteur (RelativX733), de donner un lien vers ce dépôt et de signaler ce que vous avez changé.

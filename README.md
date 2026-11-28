@@ -17,6 +17,7 @@ Le modèle part d’une image : les connaissances forment un réseau de routes. 
 | [`intelligence-exploratoire-v2.html`](intelligence-exploratoire-v2.html) | La page. Quatre vues : le système (28 fonctions en trois couches), le réseau de routes, l’arbre d’une idée, et la maquette qui tourne en direct. [En ligne ici](https://relativx733.github.io/Modelisation-intelligence/), ou à télécharger puis à ouvrir dans un navigateur. |
 | [`MODELE.md`](MODELE.md) | Le modèle, en texte : définition, fonctions, boucles, liens, règles, questions ouvertes. |
 | [`MAQUETTE.md`](MAQUETTE.md) | Ce que la maquette programme, ce qu’elle mesure, et ce qu’elle ne dit pas. |
+| [`TRAVAUX-PROCHES.md`](TRAVAUX-PROCHES.md) | Les travaux existants proches de chaque idée du modèle, et ce qui en diffère. |
 | [`source/`](source) | Les sources. `modele.js` est la seule source de vérité du modèle ; `vocabulaire.js` est la carte du monde simulé ; `maquette.js` est le moteur ; `experiences.mjs` est le protocole de mesure. |
 | [`archives/`](archives) | Les versions précédentes de la maquette, gardées avec leurs mesures. |
 
@@ -54,7 +55,7 @@ Ce travail cherche des regards extérieurs. Les retours les plus utiles :
 
 - une critique du modèle : une règle qui ne tient pas, une fonction qui manque ;
 - un avis sur les mesures qui contredisent le modèle (sections 1 et 7 de [`MAQUETTE.md`](MAQUETTE.md)) : est-ce le modèle qui a tort, ou la maquette ?
-- des travaux existants qui ressemblent à ces idées, avec une référence ;
+- des travaux existants qui ressemblent à ces idées, avec une référence : [`TRAVAUX-PROCHES.md`](TRAVAUX-PROCHES.md) dit ceux qu’on connaît déjà ;
 - une autre carte du monde simulé, pour voir si les résultats tiennent à celle-ci.
 
 Pour le fond et les idées, ouvrez une **discussion** (onglet *Discussions*). Pour une erreur précise, ouvrez une **issue**. Pour une correction toute faite, proposez une **pull request**. Le guide [`CONTRIBUTING.md`](CONTRIBUTING.md) explique comment le dépôt est organisé et quels fichiers sont générés.

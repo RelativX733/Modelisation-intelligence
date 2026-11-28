@@ -8,7 +8,7 @@ Merci de vous arrêter ici. Ce travail est un modèle conceptuel de l’intellig
 
 1. **Des critiques du modèle.** Une fonction qui manque, une règle qui ne tient pas, une boucle qui tourne à vide. Le modèle est dans [`MODELE.md`](MODELE.md) ; ses points faibles reconnus sont dans les sections 11 (« Questions ouvertes ») et 12 (« Ce qui est solide, ce qui ne l’est pas »).
 2. **Des mesures qui contredisent le modèle.** Plusieurs mesures de la maquette ne vont pas dans le sens du modèle ([`MAQUETTE.md`](MAQUETTE.md), sections 1 et 7). Est-ce le modèle qui a tort, ou la façon dont la maquette le programme ?
-3. **Des travaux proches.** Si une idée d’ici vous rappelle un article, une théorie ou un modèle existant (en neurosciences, en psychologie, en apprentissage automatique), dites-le, avec une référence. C’est le meilleur moyen de voir ce qui est déjà connu et ce qui est neuf.
+3. **Des travaux proches.** Si une idée d’ici vous rappelle un article, une théorie ou un modèle existant (en neurosciences, en psychologie, en apprentissage automatique), dites-le, avec une référence. [`TRAVAUX-PROCHES.md`](TRAVAUX-PROCHES.md) rassemble ceux qu’on connaît déjà. C’est le meilleur moyen de voir ce qui est déjà connu et ce qui est neuf.
 4. **Une autre carte du monde.** La carte du monde simulé (`source/vocabulaire.js`) est écrite à la main, et un autre l’aurait faite autrement. Une carte différente, ou une critique de celle-ci, aide à savoir si les résultats tiennent à la carte.
 5. **Des erreurs dans la page.** Un texte peu clair, un affichage cassé, une vue qui ne se charge pas.
 
