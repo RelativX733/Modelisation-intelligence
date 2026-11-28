@@ -4,11 +4,15 @@ Un modèle conceptuel de l’intelligence, sa représentation navigable en trois
 
 Le modèle part d’une image : les connaissances forment un réseau de routes. Une pensée réunit plusieurs notions et les articule entre elles. Ce qui sert s’élargit, garder une route se paie, un carrefour a ses limites, et une part de l’activité reste libre pour chercher des liaisons, en préparer d’avance et former des notions nouvelles. Le but déclaré de ce travail est de réfléchir à ce que pourrait être un réseau de neurones artificiel bâti sur ces principes.
 
+**[Ouvrir la page en ligne](https://relativx733.github.io/Modelisation-intelligence/)** : rien à installer, elle s’ouvre dans le navigateur.
+
+**Vos retours sont les bienvenus**, en particulier les critiques. Voir [Contribuer](#contribuer) plus bas.
+
 ## Ce que contient ce dépôt
 
 | Fichier | Contenu |
 |---|---|
-| [`intelligence-exploratoire-v2.html`](intelligence-exploratoire-v2.html) | La page. Quatre vues : le système (28 fonctions en trois couches), le réseau de routes, l’arbre d’une idée, et la maquette qui tourne en direct. À télécharger puis à ouvrir dans un navigateur. |
+| [`intelligence-exploratoire-v2.html`](intelligence-exploratoire-v2.html) | La page. Quatre vues : le système (28 fonctions en trois couches), le réseau de routes, l’arbre d’une idée, et la maquette qui tourne en direct. [En ligne ici](https://relativx733.github.io/Modelisation-intelligence/), ou à télécharger puis à ouvrir dans un navigateur. |
 | [`MODELE.md`](MODELE.md) | Le modèle, en texte : définition, fonctions, boucles, liens, règles, questions ouvertes. |
 | [`MAQUETTE.md`](MAQUETTE.md) | Ce que la maquette programme, ce qu’elle mesure, et ce qu’elle ne dit pas. |
 | [`source/`](source) | Les sources. `modele.js` est la seule source de vérité du modèle ; `vocabulaire.js` est la carte du monde simulé ; `maquette.js` est le moteur ; `experiences.mjs` est le protocole de mesure. |
@@ -39,3 +43,20 @@ Tout est déterministe : la même graine donne le même monde et la même histoi
 Le modèle conceptuel est celui de l’auteur de ce dépôt. La page, la maquette, la carte du monde simulé et les mesures ont été écrites à sa demande par Claude, un assistant d’intelligence artificielle d’Anthropic.
 
 Dans `MAQUETTE.md`, « je » désigne donc l’assistant, et « l’auteur du modèle » l’auteur du dépôt. Les choix de l’assistant y sont signalés comme tels : la carte, les réglages, les simplifications.
+
+## Contribuer
+
+Ce travail cherche des regards extérieurs. Les retours les plus utiles :
+
+- une critique du modèle : une règle qui ne tient pas, une fonction qui manque ;
+- un avis sur les mesures qui contredisent le modèle (sections 1 et 7 de [`MAQUETTE.md`](MAQUETTE.md)) : est-ce le modèle qui a tort, ou la maquette ?
+- des travaux existants qui ressemblent à ces idées, avec une référence ;
+- une autre carte du monde simulé, pour voir si les résultats tiennent à celle-ci.
+
+Pour le fond et les idées, ouvrez une **discussion** (onglet *Discussions*). Pour une erreur précise, ouvrez une **issue**. Pour une correction toute faite, proposez une **pull request**. Le guide [`CONTRIBUTING.md`](CONTRIBUTING.md) explique comment le dépôt est organisé et quels fichiers sont générés.
+
+*English speakers are welcome: feel free to open a discussion or an issue in English.*
+
+## Licence
+
+Le code est sous licence [MIT](LICENSE). Les textes (le modèle, la description de la maquette, les textes de la page) sont sous licence [CC BY 4.0](LICENSE-TEXTES.md) : vous pouvez les reprendre et les adapter en citant l’auteur et ce dépôt.
