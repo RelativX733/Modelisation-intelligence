@@ -29,7 +29,7 @@ A simulated world of 960 concepts, grouped into 80 named domains: Bakery, Physic
 
 You can also choose who is thinking: a generalist, who gets asked about everything, or a specialist, such as a baker, a teacher or a physicist, whose thoughts keep coming back to the same domains. One specialist does not hold the same concepts as another: through practice, each learns twelve concepts nobody else has (kneading, proofing and shaping for the baker), and these give rise to needs that only this specialist has.
 
-The concepts the system creates carry a name that tells where they come from: "city lesson", born from "lesson" and a concept of the City domain. Several of them can form a new domain.
+The concepts the system creates carry a name that tells where they come from: "city lesson", born from "lesson" and a concept of the City domain. Several of them can form a new domain, which gives rise to needs that only this system has.
 
 Then one mechanism at a time is removed, and the cost is compared. Section 1 of [`MAQUETTE.md`](MAQUETTE.md) sums up the results.
 

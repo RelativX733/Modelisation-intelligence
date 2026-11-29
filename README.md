@@ -27,7 +27,7 @@ Un monde simulé de 960 notions, rangées en 80 domaines qui portent des noms : 
 
 On choisit aussi qui pense : un généraliste, à qui l’on demande de tout, ou un spécialiste, par exemple un boulanger, un professeur ou un physicien, dont les pensées reviennent sans cesse aux mêmes domaines. Un spécialiste n’a pas les mêmes notions qu’un autre : en pratiquant, il en apprend douze que les autres n’ont pas (« pétrissage », « pointage », « façonnage » pour le boulanger), et il en naît des besoins que lui seul a.
 
-Les notions que le système crée portent un nom qui dit d’où elles viennent : « leçon de ville », née de « leçon » et d’une notion de la ville. Plusieurs peuvent former un domaine nouveau.
+Les notions que le système crée portent un nom qui dit d’où elles viennent : « leçon de ville », née de « leçon » et d’une notion de la ville. Plusieurs peuvent former un domaine nouveau, où naissent des besoins que le système est seul à avoir.
 
 On retire ensuite un mécanisme à la fois, et on compare la dépense. La section 1 de [`MAQUETTE.md`](MAQUETTE.md) résume ce que cela donne.
 

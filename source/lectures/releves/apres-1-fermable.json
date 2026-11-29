@@ -3,62 +3,46 @@
  "o": {
   "baseOuverte": false
  },
- "total": 6.893173657702569,
+ "total": 6.918172504867146,
  "capTraitement": 60,
  "idees": {
-  "nb": 38,
-  "domaines": 2.3684210526315788,
-  "domainesMax": 4,
+  "nb": 48,
+  "domaines": 2.1875,
+  "domainesMax": 3,
   "parDomaines": [
+   1,
+   37,
+   10,
    0,
-   27,
-   8,
-   3,
    0
   ],
-  "routes": 2.5526315789473686,
-  "routesMax": 5,
-  "charge": 3.0597694018461894,
-  "chargeMax": 24.041551033746728,
+  "routes": 2.5,
+  "routesMax": 4,
+  "charge": 2.6720313364333834,
+  "chargeMax": 21.707061999309076,
   "exemples": [
    "boulanger de nutrition",
    "alpage de la préhistoire",
-   "fête de travail",
-   "muscle de musique",
+   "anniversaire de travail",
    "diagnostic de menuiserie",
-   "dictée de justice"
+   "modem de physique",
+   "flamme de pâtisserie"
   ]
  },
  "chargees": [
   {
-   "nom": "grotte",
+   "nom": "digestion",
    "idee": false,
-   "domaine": "Préhistoire",
-   "charge": 26.981536446775493,
-   "centrale": true,
-   "base": false
-  },
-  {
-   "nom": "serveur",
-   "idee": false,
-   "domaine": "Internet",
-   "charge": 25.850126088685645,
+   "domaine": "Nutrition",
+   "charge": 45.55825109881287,
    "centrale": true,
    "base": true
   },
   {
-   "nom": "boulanger de nutrition",
-   "idee": true,
-   "domaine": "",
-   "charge": 24.041551033746728,
-   "centrale": false,
-   "base": false
-  },
-  {
-   "nom": "fête",
+   "nom": "grotte",
    "idee": false,
-   "domaine": "Traditions",
-   "charge": 22.858367332334776,
+   "domaine": "Préhistoire",
+   "charge": 27.847565783503217,
    "centrale": true,
    "base": false
   },
@@ -66,56 +50,72 @@
    "nom": "maladie",
    "idee": false,
    "domaine": "Médecine",
-   "charge": 22.586658550114578,
+   "charge": 22.534711770784437,
    "centrale": true,
    "base": true
   },
   {
-   "nom": "digestion",
-   "idee": false,
-   "domaine": "Nutrition",
-   "charge": 20.244549721545468,
-   "centrale": true,
-   "base": true
-  },
-  {
-   "nom": "pluie",
-   "idee": false,
-   "domaine": "Météo",
-   "charge": 15.359139581176892,
-   "centrale": true,
-   "base": true
+   "nom": "boulanger de nutrition",
+   "idee": true,
+   "domaine": "",
+   "charge": 21.707061999309076,
+   "centrale": false,
+   "base": false
   },
   {
    "nom": "métier",
    "idee": false,
    "domaine": "Travail",
-   "charge": 14.468132137585881,
+   "charge": 17.360083396387125,
    "centrale": true,
    "base": true
   },
   {
-   "nom": "alpage de la préhistoire",
-   "idee": true,
-   "domaine": "",
-   "charge": 13.558936165785857,
-   "centrale": false,
-   "base": false
+   "nom": "serveur",
+   "idee": false,
+   "domaine": "Internet",
+   "charge": 17.349008964820058,
+   "centrale": true,
+   "base": true
   },
   {
-   "nom": "vache",
+   "nom": "leçon",
    "idee": false,
-   "domaine": "Élevage",
-   "charge": 12.249636191262452,
+   "domaine": "École",
+   "charge": 15.282802880810134,
    "centrale": false,
    "base": true
+  },
+  {
+   "nom": "somme",
+   "idee": false,
+   "domaine": "Calcul",
+   "charge": 15.0811943427833,
+   "centrale": false,
+   "base": true
+  },
+  {
+   "nom": "rue",
+   "idee": false,
+   "domaine": "Ville",
+   "charge": 14.819128200102753,
+   "centrale": true,
+   "base": true
+  },
+  {
+   "nom": "fête",
+   "idee": false,
+   "domaine": "Traditions",
+   "charge": 14.751239970072556,
+   "centrale": true,
+   "base": false
   }
  ],
  "auDela": [],
  "rapprochements": {
   "nb": 142,
   "trouves": 37,
-  "routes": 25,
+  "routes": 23,
   "exemples": [
    "fromage–pain",
    "mousse–humidité",
@@ -125,10 +125,7 @@
    "tissu–voile",
    "calorie–combustible",
    "longitude–angle",
-   "brique–cube",
    "vitrine–site",
-   "bureau–clavier",
-   "facture–kilowatt",
    "amende–contrôleur",
    "juge–arbitre",
    "bouteille–magasin",
@@ -138,6 +135,7 @@
    "fonte–canon",
    "deuil–cérémonie",
    "gâteau–bougie",
+   "légume–cueillette",
    "mairie–mariage",
    "pirouette–équilibre",
    "athlète–danseur",
@@ -146,18 +144,66 @@
  },
  "domaines": {
   "nes": 7,
-  "dissous": 1,
-  "fin": 6,
-  "notions": 13,
-  "paires": 8,
-  "routes": 0,
+  "dissous": 0,
+  "fin": 7,
+  "notions": 17,
+  "paires": 13,
+  "routes": 6,
   "exemples": [
+   {
+    "nom": "École et ville",
+    "ne": 22.94908424908425,
+    "paires": 1,
+    "routes": 1,
+    "largeur": 3.9987084361918837,
+    "besoins": 2,
+    "exemple": {
+     "notions": [
+      "leçon",
+      "diplôme",
+      "élève",
+      "leçon de ville",
+      "diplôme de ville",
+      "rue",
+      "trottoir"
+     ],
+     "articulations": 8
+    },
+    "notions": [
+     {
+      "nom": "leçon de ville",
+      "de": [
+       "rue",
+       "leçon"
+      ]
+     },
+     {
+      "nom": "diplôme de ville",
+      "de": [
+       "rue",
+       "diplôme"
+      ]
+     }
+    ]
+   },
    {
     "nom": "Cours d’eau et géologie",
     "ne": 55.98336996336997,
-    "paires": 1,
-    "routes": 0,
-    "largeur": 0,
+    "paires": 3,
+    "routes": 1,
+    "largeur": 3.9954787034791726,
+    "besoins": 3,
+    "exemple": {
+     "notions": [
+      "crue",
+      "méandre",
+      "crue de géologie",
+      "méandre de géologie",
+      "séisme",
+      "roche"
+     ],
+     "articulations": 7
+    },
     "notions": [
      {
       "nom": "crue de géologie",
@@ -172,15 +218,36 @@
        "roche",
        "méandre"
       ]
+     },
+     {
+      "nom": "rive de géologie",
+      "de": [
+       "roche",
+       "rive"
+      ]
      }
     ]
    },
    {
     "nom": "Menuiserie et oiseaux",
-    "ne": 44.093919413919416,
+    "ne": 45.99802197802198,
     "paires": 3,
-    "routes": 0,
-    "largeur": 0,
+    "routes": 2,
+    "largeur": 3.771434455246389,
+    "besoins": 3,
+    "exemple": {
+     "notions": [
+      "oiseau",
+      "plume",
+      "marteau des oiseaux",
+      "tenon des oiseaux",
+      "plume de menuiserie",
+      "marteau",
+      "tenon",
+      "bois"
+     ],
+     "articulations": 11
+    },
     "notions": [
      {
       "nom": "plume de menuiserie",
@@ -197,43 +264,31 @@
       ]
      },
      {
-      "nom": "clou des oiseaux",
+      "nom": "marteau des oiseaux",
       "de": [
-       "clou",
-       "oiseau"
-      ]
-     }
-    ]
-   },
-   {
-    "nom": "Peinture et photographie",
-    "ne": 41.86959706959707,
-    "paires": 1,
-    "routes": 0,
-    "largeur": 0,
-    "notions": [
-     {
-      "nom": "portrait de photographie",
-      "de": [
-       "cadrage",
-       "portrait"
-      ]
-     },
-     {
-      "nom": "flash de peinture",
-      "de": [
-       "flash",
-       "portrait"
+       "oiseau",
+       "marteau"
       ]
      }
     ]
    },
    {
     "nom": "Matière et rail",
-    "ne": 102.1225641025641,
-    "paires": 1,
-    "routes": 0,
-    "largeur": 0,
+    "ne": 101.11369963369964,
+    "paires": 3,
+    "routes": 1,
+    "largeur": 3.9471433932730604,
+    "besoins": 3,
+    "exemple": {
+     "notions": [
+      "gare",
+      "fission du rail",
+      "isotope du rail",
+      "fission",
+      "isotope"
+     ],
+     "articulations": 6
+    },
     "notions": [
      {
       "nom": "fission du rail",
@@ -248,28 +303,81 @@
        "gare",
        "isotope"
       ]
+     },
+     {
+      "nom": "gare de la matière",
+      "de": [
+       "gare",
+       "atome"
+      ]
      }
     ]
    },
    {
-    "nom": "Agriculture et optique",
-    "ne": 87.84007326007327,
+    "nom": "Boulangerie et nutrition",
+    "ne": 134.35113553113553,
     "paires": 1,
     "routes": 0,
     "largeur": 0,
+    "besoins": 2,
+    "exemple": {
+     "notions": [
+      "boulanger",
+      "farine",
+      "boulanger de nutrition",
+      "calorie de boulangerie",
+      "protéine",
+      "calorie"
+     ],
+     "articulations": 7
+    },
     "notions": [
      {
-      "nom": "engrais d’optique",
+      "nom": "calorie de boulangerie",
       "de": [
-       "lumière",
-       "engrais"
+       "farine",
+       "calorie"
       ]
      },
      {
-      "nom": "faisceau d’agriculture",
+      "nom": "boulanger de nutrition",
       "de": [
-       "engrais",
-       "faisceau"
+       "protéine",
+       "boulanger"
+      ]
+     }
+    ]
+   },
+   {
+    "nom": "Calendrier et matière",
+    "ne": 103.92336996336996,
+    "paires": 1,
+    "routes": 0,
+    "largeur": 0,
+    "besoins": 2,
+    "exemple": {
+     "notions": [
+      "heure",
+      "sablier",
+      "atome du calendrier",
+      "sablier de la matière",
+      "atome"
+     ],
+     "articulations": 6
+    },
+    "notions": [
+     {
+      "nom": "atome du calendrier",
+      "de": [
+       "atome",
+       "heure"
+      ]
+     },
+     {
+      "nom": "sablier de la matière",
+      "de": [
+       "atome",
+       "sablier"
       ]
      }
     ]
@@ -278,8 +386,20 @@
     "nom": "École et justice",
     "ne": 122.01750915750917,
     "paires": 1,
-    "routes": 0,
-    "largeur": 0,
+    "routes": 1,
+    "largeur": 3.8441533066497926,
+    "besoins": 2,
+    "exemple": {
+     "notions": [
+      "juge",
+      "loi",
+      "dictée de justice",
+      "cahier de justice",
+      "dictée",
+      "cahier"
+     ],
+     "articulations": 7
+    },
     "notions": [
      {
       "nom": "dictée de justice",
@@ -301,10 +421,10 @@
  },
  "base": {
   "nb": 207,
-  "routes": 131,
-  "sentiers": 11,
-  "autoroutes": 44,
-  "fermees": 76,
-  "largeur": 1.8061327959439424
+  "routes": 130,
+  "sentiers": 9,
+  "autoroutes": 43,
+  "fermees": 77,
+  "largeur": 1.776624365144679
  }
 }

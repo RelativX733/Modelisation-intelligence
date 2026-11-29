@@ -1,19 +1,19 @@
 [
  {
   "graine": 1,
-  "nb": 43,
+  "nb": 38,
   "compte": {
-   "base": 8,
-   "deuxPas": 22,
-   "sansLien": 12,
-   "rapprochement": 1
+   "base": 5,
+   "deuxPas": 21,
+   "sansLien": 10,
+   "rapprochement": 2
   },
-  "chargeTot": 116.94818694303292,
+  "chargeTot": 113.67288060586375,
   "parCharge": {
-   "base": 31.721603174067766,
-   "deuxPas": 63.17205587520107,
-   "sansLien": 20.708119855671335,
-   "rapprochement": 1.3464080380927332
+   "base": 27.463439180916613,
+   "deuxPas": 62.87135931230897,
+   "sansLien": 19.537898166123767,
+   "rapprochement": 3.8001839465143994
   },
   "premieres": [
    {
@@ -25,19 +25,7 @@
     "da": "Nutrition",
     "db": "Boulangerie",
     "sorte": "base",
-    "charge": 24.04111407004523,
-    "routes": 2
-   },
-   {
-    "nom": "alpage de la préhistoire",
-    "de": [
-     "chasseur",
-     "alpage"
-    ],
-    "da": "Préhistoire",
-    "db": "Montagne",
-    "sorte": "deuxPas",
-    "charge": 13.007657580460792,
+    "charge": 22.921597227396823,
     "routes": 2
    },
    {
@@ -49,8 +37,20 @@
     "da": "Ville",
     "db": "École",
     "sorte": "deuxPas",
-    "charge": 10.540015242066207,
+    "charge": 14.153962194550767,
     "routes": 3
+   },
+   {
+    "nom": "alpage de la préhistoire",
+    "de": [
+     "chasseur",
+     "alpage"
+    ],
+    "da": "Préhistoire",
+    "db": "Montagne",
+    "sorte": "deuxPas",
+    "charge": 12.969861978643221,
+    "routes": 2
    },
    {
     "nom": "emploi des traditions",
@@ -61,7 +61,19 @@
     "da": "Traditions",
     "db": "Travail",
     "sorte": "deuxPas",
-    "charge": 7.750104727897167,
+    "charge": 8.2655832617906,
+    "routes": 2
+   },
+   {
+    "nom": "toit de forêt",
+    "de": [
+     "arbre",
+     "toit"
+    ],
+    "da": "Forêt",
+    "db": "Maison",
+    "sorte": "deuxPas",
+    "charge": 6.817770896104345,
     "routes": 2
    },
    {
@@ -73,31 +85,19 @@
     "da": "Médecine",
     "db": "Menuiserie",
     "sorte": "sansLien",
-    "charge": 6.7213501349757765,
+    "charge": 6.574608744409385,
     "routes": 2
    },
    {
-    "nom": "dictée de justice",
+    "nom": "vigne de boulangerie",
     "de": [
-     "juge",
-     "dictée"
+     "pain",
+     "vigne"
     ],
-    "da": "Justice",
-    "db": "École",
+    "da": "Boulangerie",
+    "db": "Vignoble",
     "sorte": "deuxPas",
-    "charge": 5.900606434682336,
-    "routes": 3
-   },
-   {
-    "nom": "toit de forêt",
-    "de": [
-     "arbre",
-     "toit"
-    ],
-    "da": "Forêt",
-    "db": "Maison",
-    "sorte": "deuxPas",
-    "charge": 5.613528384925711,
+    "charge": 3.881073897319165,
     "routes": 2
    },
    {
@@ -109,74 +109,74 @@
     "da": "Anatomie",
     "db": "Écriture",
     "sorte": "sansLien",
-    "charge": 4.226897304931061,
+    "charge": 3.6924937550333143,
     "routes": 3
    },
    {
-    "nom": "équilibre d’astronomie",
+    "nom": "volant de boulangerie",
     "de": [
-     "équilibre",
-     "planète"
+     "pain",
+     "volant"
     ],
-    "da": "Physique",
-    "db": "Astronomie",
-    "sorte": "base",
-    "charge": 4.089920795802439,
+    "da": "Boulangerie",
+    "db": "Automobile",
+    "sorte": "deuxPas",
+    "charge": 3.3315150820688837,
     "routes": 4
    },
    {
-    "nom": "mélodie d’anatomie",
+    "nom": "chanson d’anatomie",
     "de": [
-     "mélodie",
-     "corps"
+     "chanson",
+     "sang"
     ],
     "da": "Musique",
     "db": "Anatomie",
     "sorte": "deuxPas",
-    "charge": 3.232033374734795,
+    "charge": 3.1861637939091163,
     "routes": 2
    },
    {
-    "nom": "pigment d’anatomie",
+    "nom": "héros d’écriture",
     "de": [
-     "pigment",
-     "estomac"
-    ],
-    "da": "Peinture",
-    "db": "Anatomie",
-    "sorte": "deuxPas",
-    "charge": 3.030939625405354,
-    "routes": 3
-   },
-   {
-    "nom": "alphabet des mythes",
-    "de": [
-     "alphabet",
-     "dieu"
+     "lettre",
+     "héros"
     ],
     "da": "Écriture",
     "db": "Mythes",
     "sorte": "deuxPas",
-    "charge": 2.918427622806587,
+    "charge": 2.890406783030902,
     "routes": 3
+   },
+   {
+    "nom": "modem de physique",
+    "de": [
+     "modem",
+     "masse"
+    ],
+    "da": "Internet",
+    "db": "Physique",
+    "sorte": "sansLien",
+    "charge": 2.7738401821616816,
+    "routes": 2
    }
   ]
  },
  {
   "graine": 2,
-  "nb": 43,
+  "nb": 52,
   "compte": {
-   "deuxPas": 19,
-   "base": 10,
-   "sansLien": 12,
+   "deuxPas": 24,
+   "sansLien": 17,
+   "base": 9,
    "rapprochement": 2
   },
-  "chargeTot": 144.88164697510146,
+  "chargeTot": 160.00851562591765,
   "parCharge": {
-   "deuxPas": 116.57355154051108,
-   "base": 13.428355456935748,
-   "sansLien": 9.98873333443713,
-   "rapprochement": 4.89100664321752
+   "deuxPas": 101.58187702081354,
+   "sansLien": 47.49334744679058,
+   "base": 8.591500805771656,
+   "rapprochement": 2.3417903525419357
   },
   "premieres": [
    {
@@ -188,31 +188,67 @@
     "da": "Télécoms",
     "db": "Physique",
     "sorte": "deuxPas",
-    "charge": 63.19637711279634,
-    "routes": 6
+    "charge": 40.32041187382382,
+    "routes": 4
    },
    {
-    "nom": "fichier de maison",
+    "nom": "blog du potager",
     "de": [
-     "chambre",
-     "fichier"
+     "légume",
+     "blog"
+    ],
+    "da": "Potager",
+    "db": "Internet",
+    "sorte": "sansLien",
+    "charge": 24.300127809678713,
+    "routes": 4
+   },
+   {
+    "nom": "compost de cuisine",
+    "de": [
+     "casserole",
+     "compost"
+    ],
+    "da": "Cuisine",
+    "db": "Jardinage",
+    "sorte": "deuxPas",
+    "charge": 14.086496372770643,
+    "routes": 4
+   },
+   {
+    "nom": "réunion des télécoms",
+    "de": [
+     "appel",
+     "réunion"
+    ],
+    "da": "Télécoms",
+    "db": "Travail",
+    "sorte": "sansLien",
+    "charge": 9.858963256094945,
+    "routes": 2
+   },
+   {
+    "nom": "veine de jeu",
+    "de": [
+     "joueur",
+     "veine"
+    ],
+    "da": "Jeux",
+    "db": "Anatomie",
+    "sorte": "deuxPas",
+    "charge": 7.762455484777413,
+    "routes": 4
+   },
+   {
+    "nom": "fenêtre de programmation",
+    "de": [
+     "fenêtre",
+     "programme"
     ],
     "da": "Maison",
     "db": "Programmation",
     "sorte": "deuxPas",
-    "charge": 15.176107186163435,
-    "routes": 3
-   },
-   {
-    "nom": "emploi d’automobile",
-    "de": [
-     "moteur",
-     "emploi"
-    ],
-    "da": "Automobile",
-    "db": "Travail",
-    "sorte": "deuxPas",
-    "charge": 6.520587277529747,
+    "charge": 6.875672593723627,
     "routes": 2
    },
    {
@@ -224,147 +260,99 @@
     "da": "Justice",
     "db": "Ville",
     "sorte": "deuxPas",
-    "charge": 6.210172417424071,
-    "routes": 4
-   },
-   {
-    "nom": "aile des climats",
-    "de": [
-     "saison",
-     "aile"
-    ],
-    "da": "Climats",
-    "db": "Oiseaux",
-    "sorte": "base",
-    "charge": 5.786008298640754,
+    "charge": 6.623004296708872,
     "routes": 3
    },
    {
-    "nom": "fenêtre de programmation",
+    "nom": "roue de travail",
     "de": [
-     "fenêtre",
-     "programme"
+     "roue",
+     "métier"
     ],
-    "da": "Maison",
-    "db": "Programmation",
+    "da": "Automobile",
+    "db": "Travail",
     "sorte": "deuxPas",
-    "charge": 4.891291124440161,
-    "routes": 4
-   },
-   {
-    "nom": "sable des climats",
-    "de": [
-     "saison",
-     "sable"
-    ],
-    "da": "Climats",
-    "db": "Océan",
-    "sorte": "deuxPas",
-    "charge": 4.718851695399515,
+    "charge": 4.48585865229304,
     "routes": 2
    },
    {
-    "nom": "identité d’aviation",
+    "nom": "semis de cuisine",
+    "de": [
+     "semis",
+     "sel"
+    ],
+    "da": "Jardinage",
+    "db": "Cuisine",
+    "sorte": "deuxPas",
+    "charge": 4.361183577475073,
+    "routes": 3
+   },
+   {
+    "nom": "égalité d’aviation",
     "de": [
      "piste",
-     "identité"
+     "égalité"
     ],
     "da": "Aviation",
     "db": "Algèbre",
     "sorte": "sansLien",
-    "charge": 3.984452089680399,
+    "charge": 3.0345600245463946,
     "routes": 3
    },
    {
-    "nom": "mutation de sport",
+    "nom": "salarié d’automobile",
     "de": [
-     "match",
-     "mutation"
+     "moteur",
+     "salarié"
     ],
-    "da": "Sport",
-    "db": "Génétique",
+    "da": "Automobile",
+    "db": "Travail",
     "sorte": "deuxPas",
-    "charge": 3.727365461979795,
+    "charge": 2.881552583666313,
     "routes": 2
    },
    {
-    "nom": "arbitre de justice",
+    "nom": "auteur de la langue",
     "de": [
-     "juge",
-     "arbitre"
+     "mot",
+     "auteur"
     ],
-    "da": "Justice",
-    "db": "Sport",
-    "sorte": "rapprochement",
-    "charge": 3.4202056055965424,
-    "routes": 2
-   },
-   {
-    "nom": "capitaine du Moyen Âge",
-    "de": [
-     "capitaine",
-     "château"
-    ],
-    "da": "Navigation",
-    "db": "Moyen Âge",
-    "sorte": "deuxPas",
-    "charge": 2.509701961553147,
+    "da": "Langue",
+    "db": "Littérature",
+    "sorte": "base",
+    "charge": 2.837898853511225,
     "routes": 4
-   },
-   {
-    "nom": "uranium du Moyen Âge",
-    "de": [
-     "château",
-     "uranium"
-    ],
-    "da": "Moyen Âge",
-    "db": "Énergie",
-    "sorte": "deuxPas",
-    "charge": 2.295681852687018,
-    "routes": 2
    }
   ]
  },
  {
   "graine": 3,
-  "nb": 34,
+  "nb": 41,
   "compte": {
-   "sansLien": 9,
+   "sansLien": 13,
    "deuxPas": 21,
-   "base": 2,
+   "base": 5,
    "rapprochement": 2
   },
-  "chargeTot": 41.57021209482816,
+  "chargeTot": 42.20584093189853,
   "parCharge": {
-   "sansLien": 20.01077585817347,
-   "deuxPas": 19.13123300134003,
-   "base": 1.3181367222564842,
-   "rapprochement": 1.1100665130581633
+   "sansLien": 22.210138209542848,
+   "deuxPas": 14.801309915088293,
+   "base": 2.606313871600467,
+   "rapprochement": 2.5880789356669003
   },
   "premieres": [
    {
-    "nom": "remède de justice",
+    "nom": "tribunal des climats",
     "de": [
      "tribunal",
-     "remède"
+     "saison"
     ],
     "da": "Justice",
-    "db": "Médecine",
+    "db": "Climats",
     "sorte": "sansLien",
-    "charge": 7.3686509361017425,
+    "charge": 7.369764541233038,
     "routes": 3
-   },
-   {
-    "nom": "fonte d’astronomie",
-    "de": [
-     "orbite",
-     "fonte"
-    ],
-    "da": "Astronomie",
-    "db": "Métaux",
-    "sorte": "deuxPas",
-    "charge": 3.938095415540507,
-    "routes": 2
    },
    {
     "nom": "vote de travail",
@@ -375,19 +363,19 @@
     "da": "Politique",
     "db": "Travail",
     "sorte": "deuxPas",
-    "charge": 3.3539655598255345,
-    "routes": 3
+    "charge": 3.4640210176092827,
+    "routes": 4
    },
    {
-    "nom": "décimale des climats",
+    "nom": "fonte d’astronomie",
     "de": [
-     "saison",
-     "décimale"
+     "orbite",
+     "fonte"
     ],
-    "da": "Climats",
-    "db": "Calcul",
-    "sorte": "sansLien",
-    "charge": 2.987689693032174,
+    "da": "Astronomie",
+    "db": "Métaux",
+    "sorte": "deuxPas",
+    "charge": 3.4418181137493526,
     "routes": 2
    },
    {
@@ -399,55 +387,91 @@
     "da": "Fromagerie",
     "db": "Antiquité",
     "sorte": "sansLien",
-    "charge": 2.8424802103755065,
+    "charge": 2.8423942325168277,
     "routes": 2
    },
    {
-    "nom": "nuage de finance",
+    "nom": "monnaie de météo",
     "de": [
-     "argent",
+     "monnaie",
      "nuage"
     ],
     "da": "Finance",
     "db": "Météo",
     "sorte": "sansLien",
-    "charge": 2.7684698529353944,
+    "charge": 2.6957538763370708,
     "routes": 2
    },
    {
-    "nom": "mur de forêt",
+    "nom": "sécheresse de calcul",
     "de": [
-     "mur",
-     "arbre"
+     "sécheresse",
+     "chiffre"
     ],
-    "da": "Bâtiment",
-    "db": "Forêt",
-    "sorte": "deuxPas",
-    "charge": 2.447636445171305,
-    "routes": 2
-   },
-   {
-    "nom": "vieillesse d’optique",
-    "de": [
-     "vieillesse",
-     "miroir"
-    ],
-    "da": "Âges de la vie",
-    "db": "Optique",
-    "sorte": "deuxPas",
-    "charge": 2.1760353202740848,
+    "da": "Climats",
+    "db": "Calcul",
+    "sorte": "sansLien",
+    "charge": 2.673009112664625,
     "routes": 3
    },
    {
-    "nom": "robot de littérature",
+    "nom": "proie de forêt",
     "de": [
-     "robot",
-     "livre"
+     "arbre",
+     "proie"
+    ],
+    "da": "Forêt",
+    "db": "Faune",
+    "sorte": "base",
+    "charge": 2.5115998652153406,
+    "routes": 2
+   },
+   {
+    "nom": "sucre des cinq sens",
+    "de": [
+     "sucre",
+     "œil"
+    ],
+    "da": "Pâtisserie",
+    "db": "Cinq sens",
+    "sorte": "rapprochement",
+    "charge": 2.3612376562448443,
+    "routes": 3
+   },
+   {
+    "nom": "préface de robotique",
+    "de": [
+     "puce",
+     "préface"
     ],
     "da": "Robotique",
     "db": "Littérature",
     "sorte": "sansLien",
-    "charge": 2.061639256291627,
+    "charge": 2.056569992348731,
+    "routes": 2
+   },
+   {
+    "nom": "pré de météo",
+    "de": [
+     "pluie",
+     "pré"
+    ],
+    "da": "Météo",
+    "db": "Élevage",
+    "sorte": "deuxPas",
+    "charge": 1.847157294795466,
+    "routes": 4
+   },
+   {
+    "nom": "tribu de boulangerie",
+    "de": [
+     "pain",
+     "tribu"
+    ],
+    "da": "Boulangerie",
+    "db": "Préhistoire",
+    "sorte": "sansLien",
+    "charge": 1.8392859282471976,
     "routes": 2
    },
    {
@@ -459,32 +483,8 @@
     "da": "Géographie",
     "db": "Cycle de l’eau",
     "sorte": "deuxPas",
-    "charge": 1.5498302428854143,
+    "charge": 1.4953989751061463,
     "routes": 3
-   },
-   {
-    "nom": "caisse de pâtisserie",
-    "de": [
-     "gâteau",
-     "caisse"
-    ],
-    "da": "Pâtisserie",
-    "db": "Commerce",
-    "sorte": "deuxPas",
-    "charge": 1.2847701904332904,
-    "routes": 4
-   },
-   {
-    "nom": "acteur de cinéma",
-    "de": [
-     "caméra",
-     "acteur"
-    ],
-    "da": "Cinéma",
-    "db": "Théâtre",
-    "sorte": "base",
-    "charge": 1.2379986070192173,
-    "routes": 2
    }
   ]
  }

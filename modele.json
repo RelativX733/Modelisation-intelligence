@@ -185,7 +185,7 @@
         -3.8
       ],
       "bref": "Refait le plan du réseau : ouvre ou déclasse des voies, crée, fusionne ou redécoupe des villes, fait naître des domaines.",
-      "role": "C’est le chantier le plus lent, celui des infrastructures. À force d’ajustements, la carte elle-même change : une liaison apparaît là où il n’y en avait pas, deux notions n’en font plus qu’une, un concept nouveau devient carrefour. Le modèle suppose que la pensée peut en préparer l’ébauche avant d’en avoir besoin. Les domaines non plus ne sont pas donnés une fois pour toutes. Une pratique en ajoute un, fait des notions qu’elle apprend. Et quand plusieurs notions nouvelles naissent entre les deux mêmes domaines, elles finissent par en former un, à la frontière des deux.",
+      "role": "C’est le chantier le plus lent, celui des infrastructures. À force d’ajustements, la carte elle-même change : une liaison apparaît là où il n’y en avait pas, deux notions n’en font plus qu’une, un concept nouveau devient carrefour. Le modèle suppose que la pensée peut en préparer l’ébauche avant d’en avoir besoin. Les domaines non plus ne sont pas donnés une fois pour toutes. Une pratique en ajoute un, fait des notions qu’elle apprend. Et quand plusieurs notions nouvelles naissent entre les deux mêmes domaines, elles finissent par en former un, à la frontière des deux. Des besoins y naissent, que cet esprit est seul à avoir : il y pense, et ses notions se relient.",
       "exemple": "À force de relier régulation biologique et répartition logistique, une notion nouvelle se forme : « régulation des flux ». Elle n’appartient à aucun des deux domaines et les relie tous. Que d’autres notions naissent au même endroit, et un domaine nouveau se dessine entre la biologie et la logistique.",
       "cerveau": "Plasticité structurelle : formation et élimination de synapses, modifications de la myéline, sur des jours ou des années.",
       "ia": {
@@ -286,7 +286,7 @@
         0.6
       ],
       "bref": "La situation présente et ce que le système cherche, y compris les buts qu’il s’est donnés lui-même.",
-      "role": "Le contexte oriente tout le reste : c’est lui qui dit quelles connaissances valent d’être mobilisées. Particularité du modèle : les buts ne viennent pas seulement de l’extérieur. Une découverte peut en faire naître de nouveaux, que personne n’avait posés. Une notion apprise en fait naître aussi : qui sait ce qu’est le pointage d’une pâte se pose des questions que les autres ne se posent pas. Les besoins d’un esprit dépendent de ce qu’il sait.",
+      "role": "Le contexte oriente tout le reste : c’est lui qui dit quelles connaissances valent d’être mobilisées. Particularité du modèle : les buts ne viennent pas seulement de l’extérieur. Une découverte peut en faire naître de nouveaux, que personne n’avait posés. Une notion apprise en fait naître aussi : qui sait ce qu’est le pointage d’une pâte se pose des questions que les autres ne se posent pas. Un domaine qu’il a formé lui-même, à la frontière de deux autres, en fait naître à son tour. Les besoins d’un esprit dépendent de ce qu’il sait.",
       "exemple": "But reçu : « réduire les bouchons autour de l’entrepôt ». But né d’une découverte : « comprendre comment un organisme évite la congestion ».",
       "ia": {
         "court": "État et but courants",

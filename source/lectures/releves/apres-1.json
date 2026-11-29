@@ -1,62 +1,54 @@
 {
  "graine": 1,
  "o": {},
- "total": 6.944485507154221,
+ "total": 6.906827488842496,
  "capTraitement": 60,
  "idees": {
-  "nb": 43,
-  "domaines": 2.186046511627907,
-  "domainesMax": 4,
+  "nb": 38,
+  "domaines": 2.263157894736842,
+  "domainesMax": 3,
   "parDomaines": [
-   2,
-   32,
-   8,
-   1,
+   0,
+   28,
+   10,
+   0,
    0
   ],
-  "routes": 2.302325581395349,
+  "routes": 2.4473684210526314,
   "routesMax": 4,
-  "charge": 2.719725277744952,
-  "chargeMax": 24.04111407004523,
+  "charge": 2.991391594891152,
+  "chargeMax": 22.921597227396823,
   "exemples": [
    "boulanger de nutrition",
-   "alpage de la préhistoire",
    "immeuble d’école",
+   "alpage de la préhistoire",
    "emploi des traditions",
-   "diagnostic de menuiserie",
-   "dictée de justice"
+   "toit de forêt",
+   "diagnostic de menuiserie"
   ]
  },
  "chargees": [
   {
-   "nom": "digestion",
-   "idee": false,
-   "domaine": "Nutrition",
-   "charge": 44.12580031210136,
-   "centrale": true,
-   "base": true
+   "nom": "boulanger de nutrition",
+   "idee": true,
+   "domaine": "",
+   "charge": 22.921597227396823,
+   "centrale": false,
+   "base": false
   },
   {
    "nom": "grotte",
    "idee": false,
    "domaine": "Préhistoire",
-   "charge": 38.442153803161794,
+   "charge": 22.515708271976486,
    "centrale": true,
-   "base": false
-  },
-  {
-   "nom": "boulanger de nutrition",
-   "idee": true,
-   "domaine": "",
-   "charge": 24.04111407004523,
-   "centrale": false,
    "base": false
   },
   {
    "nom": "maladie",
    "idee": false,
    "domaine": "Médecine",
-   "charge": 22.46848604096788,
+   "charge": 22.452845417271433,
    "centrale": true,
    "base": true
   },
@@ -64,7 +56,7 @@
    "nom": "serveur",
    "idee": false,
    "domaine": "Internet",
-   "charge": 20.048829744988595,
+   "charge": 21.96863806254462,
    "centrale": true,
    "base": true
   },
@@ -72,7 +64,7 @@
    "nom": "fête",
    "idee": false,
    "domaine": "Traditions",
-   "charge": 18.835850105659414,
+   "charge": 19.205375089309218,
    "centrale": true,
    "base": false
   },
@@ -80,55 +72,61 @@
    "nom": "métier",
    "idee": false,
    "domaine": "Travail",
-   "charge": 15.527012767305989,
+   "charge": 19.056597430657185,
    "centrale": true,
    "base": true
   },
   {
-   "nom": "alpage de la préhistoire",
+   "nom": "leçon",
+   "idee": false,
+   "domaine": "École",
+   "charge": 18.173882201180184,
+   "centrale": false,
+   "base": true
+  },
+  {
+   "nom": "immeuble d’école",
    "idee": true,
    "domaine": "",
-   "charge": 13.007657580460792,
+   "charge": 14.153962194550767,
    "centrale": false,
    "base": false
   },
   {
-   "nom": "troupeau",
+   "nom": "digestion",
    "idee": false,
-   "domaine": "Élevage",
-   "charge": 12.774996783344854,
-   "centrale": true,
-   "base": false
-  },
-  {
-   "nom": "roche",
-   "idee": false,
-   "domaine": "Géologie",
-   "charge": 11.826673427057242,
+   "domaine": "Nutrition",
+   "charge": 13.700180606417062,
    "centrale": true,
    "base": true
+  },
+  {
+   "nom": "lettre",
+   "idee": false,
+   "domaine": "Écriture",
+   "charge": 13.035229048035323,
+   "centrale": true,
+   "base": false
   }
  ],
  "auDela": [],
  "rapprochements": {
   "nb": 142,
   "trouves": 36,
-  "routes": 24,
+  "routes": 22,
   "exemples": [
    "fromage–pain",
-   "semis–gel",
    "troupeau–hérédité",
-   "four–braise",
-   "tissu–voile",
+   "voile–tempête",
    "calorie–combustible",
    "longitude–angle",
-   "brique–cube",
    "vitrine–site",
    "bureau–clavier",
    "facture–kilowatt",
    "amende–contrôleur",
    "juge–arbitre",
    "bouteille–magasin",
+   "plume–encre",
    "désert–caravane",
    "stratégie–général",
    "lettre–chiffre",
@@ -147,7 +145,7 @@
   "fin": 5,
   "notions": 10,
   "paires": 5,
-  "routes": 0,
+  "routes": 1,
   "exemples": [
    {
     "nom": "École et ville",
@@ -155,6 +153,18 @@
     "paires": 1,
     "routes": 0,
     "largeur": 0,
+    "besoins": 2,
+    "exemple": {
+     "notions": [
+      "leçon",
+      "diplôme",
+      "immeuble d’école",
+      "leçon de ville",
+      "immeuble",
+      "rue"
+     ],
+     "articulations": 7
+    },
     "notions": [
      {
       "nom": "leçon de ville",
@@ -178,6 +188,18 @@
     "paires": 1,
     "routes": 0,
     "largeur": 0,
+    "besoins": 2,
+    "exemple": {
+     "notions": [
+      "plume",
+      "oiseau",
+      "plume de menuiserie",
+      "marteau des oiseaux",
+      "bois",
+      "marteau"
+     ],
+     "articulations": 7
+    },
     "notions": [
      {
       "nom": "plume de menuiserie",
@@ -199,8 +221,19 @@
     "nom": "Cours d’eau et géologie",
     "ne": 58.08717948717949,
     "paires": 1,
-    "routes": 0,
-    "largeur": 0,
+    "routes": 1,
+    "largeur": 3.8305286604167326,
+    "besoins": 2,
+    "exemple": {
+     "notions": [
+      "rivière",
+      "rive",
+      "roche des cours d’eau",
+      "rive de géologie",
+      "roche"
+     ],
+     "articulations": 6
+    },
     "notions": [
      {
       "nom": "rive de géologie",
@@ -224,6 +257,18 @@
     "paires": 1,
     "routes": 0,
     "largeur": 0,
+    "besoins": 2,
+    "exemple": {
+     "notions": [
+      "gare",
+      "quai",
+      "fission du rail",
+      "isotope du rail",
+      "fission",
+      "isotope"
+     ],
+     "articulations": 7
+    },
     "notions": [
      {
       "nom": "fission du rail",
@@ -242,24 +287,36 @@
     ]
    },
    {
-    "nom": "Calendrier et chimie",
-    "ne": 135.16373626373627,
+    "nom": "Boulangerie et nutrition",
+    "ne": 133.08747252747253,
     "paires": 1,
     "routes": 0,
     "largeur": 0,
+    "besoins": 2,
+    "exemple": {
+     "notions": [
+      "boulanger",
+      "farine",
+      "boulanger de nutrition",
+      "calorie de boulangerie",
+      "protéine",
+      "calorie"
+     ],
+     "articulations": 7
+    },
     "notions": [
      {
-      "nom": "seconde de chimie",
+      "nom": "calorie de boulangerie",
       "de": [
-       "seconde",
-       "molécule"
+       "farine",
+       "calorie"
       ]
      },
      {
-      "nom": "minute de chimie",
+      "nom": "boulanger de nutrition",
       "de": [
-       "minute",
-       "molécule"
+       "protéine",
+       "boulanger"
       ]
      }
     ]
@@ -269,9 +326,9 @@
  "base": {
   "nb": 207,
   "routes": 207,
-  "sentiers": 53,
-  "autoroutes": 46,
+  "sentiers": 52,
+  "autoroutes": 53,
   "fermees": 0,
-  "largeur": 2.2901932554634032
+  "largeur": 2.331022861636914
  }
 }

@@ -113,6 +113,7 @@
       partSpecialite: 0.55,        // parmi les besoins qui tiennent à la spécialité, part de ceux qui naissent dans ses domaines mêmes ; les autres naissent dans ses alentours
       // ---- ce qu'un métier apprend : des notions à lui, que les autres n'ont pas ----
       apprentissage: 1,            // avec un profil qui porte un savoir : ce qu'il faut de pratique, en tours, pour apprendre une notion de plus. La pratique est la part de chaque pensée qui tient à la spécialité : une pensée toute de la spécialité compte pour un pas, une pensée d'ailleurs pour rien. 0 : il n'apprend rien, et ses notions sont celles de tout le monde
+      besoinsParCreation: 1,       // une notion créée qui entre dans un domaine nouveau y fait naître N besoins, que le système est seul à avoir (un domaine de deux notions ne pèse pas plus qu’un autre)
       besoinsParNotion: 3,         // une notion apprise fait naître N besoins : des pensées qui la réunissent à ses deux appuis et à d'autres notions du métier
     },
     systeme: {
@@ -134,6 +135,7 @@
       creation: 0.3,               // R6 : chance qu'un rapprochement impossible à faire directement donne naissance à une notion nouvelle
       creationParTatonnement: true,    // le tâtonnement crée aussi : à force de buter sur une articulation qui revient, une notion se forme (faux : seules l'exploration et la divagation créent)
       articulation: true,          // une idée qui reçoit ses deux premières travées s'articule aussitôt, si cela vaut la peine, avec les autres notions dont elle est née (faux : elle naît simple pont entre deux notions)
+      besoinsDomaines: true,       // des besoins naissent dans les domaines nouveaux : chaque notion créée qui entre dans un domaine en fait naître, comme une notion apprise. Le système est seul à les avoir : à certains pas, il pense à l'un d'eux plutôt qu'à la pensée que le monde présente
       domainesNouveaux: true,      // R6 : deux notions créées et gardées entre les deux mêmes domaines forment un domaine nouveau. Elles partagent alors une unité : elles peuvent être reliées entre elles, leurs liaisons mutuelles sont connues, et le système se demande une fois si elles vont ensemble (faux : chaque notion créée reste seule)
       // ---- couche 1 : stabiliser ce qui a fait ses preuves ----
       consolidation: true,         // R3 : une voie qui a beaucoup servi devient solide ; elle s'érode moins vite et passe moins souvent en revue
@@ -764,7 +766,7 @@
       bouts: new Float64Array(65), degresMax: 0, artRang1: 0,   // la centralité : bouts d'articulation selon le rang de la notion ; à combien d'autres tient la notion la plus articulée de chaque pensée (cumul)
       ebullition: 0, ebMax: 0, ebHors: 0, temper: 0,                                                 // R11 : la jauge (cumul par pas), son plus haut niveau après les premiers tours, les pas passés loin du niveau visé, la pondération appliquée (cumul)
       eb: { agitation: 0, naissances: 0, trouvailles: 0, chantiers: 0, etonnement: 0 }, ebBrut: { agitation: 0, naissances: 0, trouvailles: 0, chantiers: 0, etonnement: 0 },   // chaque signe : sa note de 0 à 1, et sa valeur brute (cumuls par pas)
-      parType: { interne: [0, 0], transversale: [0, 0], inedite: [0, 0], recente: [0, 0] }, focal: [0, 0],
+      parType: { interne: [0, 0], transversale: [0, 0], inedite: [0, 0], recente: [0, 0], propre: [0, 0] }, focal: [0, 0],
       parZone: [[0, 0, 0], [0, 0, 0], [0, 0, 0]],  // qui pense : par zone (0 ailleurs, 1 alentours, 2 spécialité), l'effort des pensées, leurs articulations, leur nombre
       essais: { tatonnement: 0, exploration: 0, divagation: 0, indice: 0 }, trouvees: { tatonnement: 0, exploration: 0, divagation: 0, indice: 0 },
       chantiersPar: { tatonnement: 0, exploration: 0, divagation: 0, indice: 0, reserve: 0 },
@@ -773,7 +775,8 @@
       marches: 0, oublis: 0, reexamens: 0, chantiers: 0, chantiersTermines: 0, fermetures: 0, elaguees: 0, improvisations: 0, projections: 0,
       calibrations: 0, renoncements: 0, dose: 0, effortCarrefours: 0, satures: 0, pleins: 0,
       apprises: 0, effortApprentissage: 0, parSavoir: [0, 0, 0],   // ce qu'un métier apprend : notions apprises, effort pour les relier à leurs appuis ; l'effort, les articulations et le nombre des pensées nées d'une notion apprise
-      domainesNes: 0, domainesDissous: 0, domaines: 0 };           // les domaines nés des créations : formés, défaits, et présents (cumul par pas)   // … · effort dû à la charge des carrefours · notions chargées au-delà de leur capacité, et notions qui ne peuvent plus élargir leurs voies (cumuls par pas)              // vérifications de projections · paires de domaines où il a cessé de chercher · dose (cumul par pas)
+      domainesNes: 0, domainesDissous: 0, domaines: 0,
+      parPropre: [0, 0, 0], propresNes: 0, propresMorts: 0, propres: 0 };   // les besoins nés dans ces domaines : l'effort, les articulations et le nombre des pensées qui en viennent ; besoins nés, éteints, et en vie (cumul par pas)           // les domaines nés des créations : formés, défaits, et présents (cumul par pas)   // … · effort dû à la charge des carrefours · notions chargées au-delà de leur capacité, et notions qui ne peuvent plus élargir leurs voies (cumuls par pas)              // vérifications de projections · paires de domaines où il a cessé de chercher · dose (cumul par pas)
   }
   function creerSysteme(monde, options, regles, graine) {
     const o = Object.assign({}, DEFAUTS.systeme, options || {}), g = Object.assign({}, DEFAUTS.regles, regles || {}), n = monde.n, T = monde.tour;
@@ -783,6 +786,7 @@
       pontDe: new Map(), reliees: [], selIdee: 0,             // (i, j) → l'idée née de ce rapprochement · les idées qui ont une voie
       noms: new Map(),                                        // (notion qui donne son nom, domaine d'en face) → l'idée qui porte ce nom
       groupes: new Map(), nbDomaines: 0, uniteLibre: monde.D * monde.uD, aPeser: [],   // les notions créées et gardées, par paire de domaines d'origine ; à deux, elles forment un domaine nouveau, qui a son unité · les liaisons à juger entre elles
+      propres: [], rp: hasard((graine || monde.graine) * 2221 + 17), idPropre: 0,   // les besoins nés des domaines que le système a formés : lui seul les a ; leur hasard, à part de tout le reste ; leur numéro (négatif)
       appris: new Uint8Array(monde.savoir ? monde.P : 0), apprises: 0,    // ce que le système a appris du métier
       visee: o.plafond * (monde.savoir ? monde.nP : n), margeV: -1,                       // largeur totale visée (règles autres que « juste »), et ce que rapporte la dernière unité de largeur, lissé
       confirmees: new Map(),                                  // les demandes vues au moins deux fois : celles sur lesquelles on compte
@@ -1144,7 +1148,7 @@
   /* Ce que le système croit devoir faire : les trajets rencontrés, et ceux qu'annoncent les indices.
      Un trajet vu deux fois est « confirmé » : c'est sur ceux-là que comptent les projections. */
   function croire(s, a, b, cout) {
-    const k = a < b ? a * s.n + b : b * s.n + a;
+    const k = a < b ? a * s.N + b : b * s.N + a;
     let c = s.croyance.get(k);
     if (!c) { c = { a, b, f: 0, t: s.t, cout, vues: 0 }; s.croyance.set(k, c); }
     c.f = c.f * Math.exp(-(s.t - c.t) / s.tauC) + 1 / s.tauC; c.t = s.t; c.cout = cout; c.vues++;
@@ -1179,7 +1183,7 @@
     }
     if (s.o.anticipation) for (const [k, ind] of s.indices) {
       if (s.confirmees.has(k)) continue;
-      compter(ind, Math.floor(k / n), k % n, (1 - Math.pow(1 - s.pChapeau, ind.nb)) * (g.frequenceType / s.T), Infinity);
+      compter(ind, Math.floor(k / s.N), k % s.N, (1 - Math.pow(1 - s.pChapeau, ind.nb)) * (g.frequenceType / s.T), Infinity);
     }
     let best = null;
     for (let x = 0; x < 3; x++) {
@@ -1289,7 +1293,7 @@
   function garder(s, z) {
     const f = s.cree.get(z);
     if (!f) return;
-    if (!f.gardee) { f.gardee = true; s.stats.gardees[f.forme]++; if (s.o.domainesNouveaux) rejoindre(s, z); }
+    if (!f.gardee) { f.gardee = true; s.stats.gardees[f.forme]++; if (s.o.domainesNouveaux && s.o.projection) rejoindre(s, z); }      // sans projection, elle n’a encore que des traces : voir le ménage
     f.utile = s.t;
     if (!s.reliees.includes(z)) s.reliees.push(z);
   }
@@ -1325,9 +1329,12 @@
     if (G.membres.includes(z)) return;
     G.membres.push(z);
     if (G.membres.length < 2) return;
+    const neuf = G.ne < 0;
     if (G.ne < 0) { G.ne = s.t; s.nbDomaines++; s.stats.domainesNes++; s.journal.push({ t: s.t, type: "domaine", i: z, j: G.membres[0], info: G.cle }); if (s.journal.length > 80) s.journal.shift(); }
     for (const y of G.membres) { const u = s.cree.get(y).unites; if (!u.includes(G.unite)) { u.push(G.unite); u.sort((a, b) => a - b); } }
     for (const y of G.membres) if (y !== z && connue(s, y, z) === undefined) { const e = lien(s, y, z); s.origine[e] = 2; s.aPeser.push([y, z]); }
+    // des besoins y naissent : chaque notion qui entre dans un domaine nouveau en fait naître, comme une notion apprise
+    if (s.o.besoinsDomaines) { const nb = Math.round(s.monde.p.besoinsParCreation); for (const y of neuf ? G.membres.slice() : [z]) for (let x = 0; x < nb; x++) naitrePropre(s, G, y); }
   }
   function quitter(s, z, f) {
     const G = s.groupes.get(f.cleD);
@@ -1335,7 +1342,10 @@
     const p = G.membres.indexOf(z);
     if (p < 0) return;
     G.membres.splice(p, 1);
-    if (G.membres.length < 2 && G.ne >= 0) { G.ne = -1; s.nbDomaines--; s.stats.domainesDissous++; }
+    const defait = G.membres.length < 2 && G.ne >= 0;
+    if (defait) { G.ne = -1; s.nbDomaines--; s.stats.domainesDissous++; }
+    // les besoins qui réunissaient cette notion ne peuvent plus être pensés ; si le domaine se défait, tous les siens s'éteignent
+    for (let x = s.propres.length - 1; x >= 0; x--) { const q = s.propres[x]; if (q.ne === G.cle && (defait || q.notions.includes(z))) { s.propres.splice(x, 1); s.stats.propresMorts++; } }
     if (!G.membres.length) s.groupes.delete(f.cleD);
   }
   /* Les domaines nés des créations, tels qu'ils sont : les deux domaines d'origine, les notions, le pas de leur formation. */
@@ -1343,6 +1353,118 @@
     const l = [];
     for (const G of s.groupes.values()) if (G.ne >= 0) l.push({ cle: G.cle, a: G.a, b: G.b, membres: G.membres.slice(), ne: G.ne });
     return l;
+  }
+  /* ---- les besoins nés d'un domaine nouveau ---- */
+  /* Les deux notions du monde dont une notion créée est née : une dans chacun de ses deux domaines d'origine. */
+  const racinesDe = (s, z) => { const f = s.cree.get(z); return f && f.cleD >= 0 ? [f.tete, f.face] : []; };
+  /* Ce que le réseau a fait des domaines nouveaux : les paires de leurs notions, celles qu'une route réunit, leur largeur. */
+  function entreMembres(s) {
+    let paires = 0, routes = 0, largeur = 0;
+    for (const G of s.groupes.values()) if (G.ne >= 0) for (let x = 0; x < G.membres.length; x++) for (let y = x + 1; y < G.membres.length; y++) {
+      paires++;
+      const e = connue(s, G.membres[x], G.membres[y]);
+      if (e !== undefined && s.w[e] >= 0.5) { routes++; largeur += s.w[e]; }
+    }
+    return { paires, routes, largeur };
+  }
+  /* Un besoin naît dans un domaine nouveau : une pensée que seul ce système peut avoir, puisque seul il a ces notions. Elle
+     réunit la notion créée z, une ou deux autres notions du même domaine, les notions dont chacune est née (une de chaque
+     côté), puis d'autres notions des deux domaines d'origine, tirées selon leur centralité. Chaque notion créée s'y articule
+     avec les deux notions dont elle est née, et avec une autre notion de son domaine : c'est par le domaine nouveau que la
+     pensée passe d'un domaine d'origine à l'autre. De chaque côté, le reste se tisse comme dans toute pensée. Le besoin
+     apparaît aussitôt, monte peu à peu, vit et s'éteint comme un autre. Tout est tiré dans un hasard à part : l'histoire du
+     monde ne change pas. */
+  function naitrePropre(s, G, z) {
+    const m = s.monde, p = m.p, P = m.P, r = s.rp, r0 = m.r;
+    m.r = r;                                                            // l'ampleur et la toile se tirent dans le hasard de ces besoins, pas dans celui du monde
+    try {
+      const nb = ampleurAuHasard(m, 99), autres = G.membres.filter((y) => y !== z), membres = [z];
+      while (membres.length < 3 && autres.length) membres.push(autres.splice(Math.floor(r() * autres.length), 1)[0]);
+      const completer = (d, l, combien) => {                            // d'autres notions du domaine d, selon leur centralité, parmi celles que le système tient
+        const base = d * P;
+        while (l.length < combien) {
+          let tot = 0;
+          for (let q = 0; q < P; q++) { const i = base + q; if (m.tenue[i] && !l.includes(i)) tot += m.cen[i]; }
+          if (!(tot > 0)) break;
+          let tir = r() * tot, choisi = -1;
+          for (let q = 0; q < P; q++) { const i = base + q; if (!m.tenue[i] || l.includes(i)) continue; choisi = i; tir -= m.cen[i]; if (tir <= 0) break; }
+          l.push(choisi);
+        }
+      };
+      // La pensée prend la forme de celles du monde. Là où l'on ne demande que des paires, ou des files (chaque notion tient à la
+      // précédente), c'est une file de nb notions : la notion créée et une autre de son domaine au milieu, de part et d'autre les
+      // notions dont elles sont nées, puis d'autres. Là où les pensées sont des arbres, sans articulation en plus, c'en est un.
+      // Ailleurs, c'est une toile : chaque notion créée s'y articule avec ses deux notions d'origine.
+      const file = p.ampleurMax < 3 || (p.fil >= 1 && !(p.tissage > 0)), arbre = !(p.tissage > 0), liens = [];
+      let notions;
+      if (file) {
+        const y = membres[1], ra = racinesDe(s, z).find((x) => m.dom[x] === G.a), rb = racinesDe(s, y).find((x) => m.dom[x] === G.b), A = [], B = [];
+        membres.length = 2;
+        let k = Math.max(2, nb) - 2;
+        if (k > 0 && ra !== undefined) { A.push(ra); k--; }
+        if (k > 0 && rb !== undefined) { B.push(rb); k--; }
+        const vise = [A.length, B.length];
+        for (; k > 0; k--) vise[vise[0] <= vise[1] ? 0 : 1]++;
+        completer(G.a, A, vise[0]); completer(G.b, B, vise[1]);
+        notions = A.slice().reverse().concat(membres, B);
+        for (let x = 1; x < notions.length; x++) liens.push([notions[x - 1], notions[x]]);
+      } else {
+        const cotes = [[], []];
+        for (const y of membres) for (const x of racinesDe(s, y)) { const l = cotes[m.dom[x] === G.a ? 0 : 1]; if (!l.includes(x)) l.push(x); }
+        const vise = [cotes[0].length, cotes[1].length];
+        for (let reste = nb - membres.length - vise[0] - vise[1]; reste > 0; reste--) vise[vise[0] <= vise[1] ? 0 : 1]++;
+        completer(G.a, cotes[0], vise[0]); completer(G.b, cotes[1], vise[1]);
+        for (const cote of cotes) if (cote.length > 1) for (const l of tisser(m, cote, null)) liens.push(l);
+        if (arbre) {                                                          // d'un seul tenant, sans articulation en plus : les notions créées font la jonction entre les deux côtés
+          const dernier = membres[membres.length - 1], ra = racinesDe(s, z).find((x) => m.dom[x] === G.a), rb = racinesDe(s, dernier).find((x) => m.dom[x] === G.b);
+          if (ra !== undefined) liens.push([ra, z]);
+          for (let x = 1; x < membres.length; x++) liens.push([membres[x - 1], membres[x]]);
+          if (rb !== undefined) liens.push([dernier, rb]);
+        } else for (let x = 0; x < membres.length; x++) {
+          for (const i of racinesDe(s, membres[x])) liens.push([i, membres[x]]);      // la notion créée s'articule avec les deux notions dont elle est née
+          if (x > 0) liens.push([membres[x - 1], membres[x]]);                         // et avec une autre notion de son domaine
+        }
+        notions = cotes[0].concat(membres, cotes[1]);
+      }
+      const vie = p.vie * s.T * (0.5 + r()), poids = 0.5 + r();
+      const q = { id: --s.idPropre, notions, liens, charnieres: [], dmax: degreMax(liens), nd: 3, a: notions[0], b: notions[notions.length - 1], domaines: [G.a, G.b], interne: false, domaine: G.a,
+        ne: G.cle, membre: z, membres, propre: true, zone: zoneDe(m, [G.a, G.b]), poids, vie, naissance: s.t, fin: s.t + vie, annonce: s.t, relance: false };
+      for (const y of membres) s.cree.get(y).pensee = true;
+      s.propres.push(q); s.stats.propresNes++;
+      return q;
+    } finally { m.r = r0; }
+  }
+  /* À ce pas, le système pense-t-il à un de ses besoins propres ? D'abord les successions : un besoin qui s'éteint laisse la
+     place à un autre, tant que son domaine existe. Puis le tirage : ces besoins pèsent parmi tous ceux du système, ceux du
+     monde compris ; si l'un d'eux sort, c'est lui qui est pensé à la place de la pensée que le monde présente. */
+  function besoinPropre(s) {
+    const m = s.monde, t = s.t;
+    if (!s.o.besoinsDomaines) { s.stats.propresMorts += s.propres.length; s.propres.length = 0; return null; }      // le réglage vient d’être coupé : ces besoins s’éteignent
+    for (let x = s.propres.length - 1; x >= 0; x--) {
+      const q = s.propres[x];
+      if (t < q.fin) continue;
+      s.propres.splice(x, 1); s.stats.propresMorts++;
+      const G = s.groupes.get(q.ne);
+      if (G && G.ne >= 0) naitrePropre(s, G, G.membres.includes(q.membre) ? q.membre : G.membres[Math.floor(s.rp() * G.membres.length)]);
+    }
+    let W = 0;
+    const poids = [];
+    for (const q of s.propres) { const w = poidsDe(q, t); poids.push(w); W += w; }
+    if (!(W > 0)) return null;
+    const Wm = m.cumul && m.cumul.length ? m.cumul[m.cumul.length - 1] : 0;
+    if (s.rp() >= W / (W + Wm)) return null;
+    let tir = s.rp() * W, q = s.propres[s.propres.length - 1];
+    for (let x = 0; x < poids.length; x++) { tir -= poids[x]; if (tir <= 0) { q = s.propres[x]; break; } }
+    // Une notion créée qui a perdu toutes ses liaisons ne peut plus être articulée (cela arrive sans réserve, avant que le ménage ne
+    // l’oublie) : le besoin qui la réunit ne peut plus être pensé. Il s’éteint, et le système pense à ce que le monde présente.
+    for (const l of q.liens) if (!Number.isFinite(chemin(s, l[0], l[1], -1, false).cout)) { s.propres.splice(s.propres.indexOf(q), 1); s.stats.propresMorts++; return null; }
+    return q;
+  }
+  /* Rendre leurs besoins aux domaines nouveaux qui n’en ont plus (le réglage vient d’être remis en service). */
+  function besoinsDesDomaines(s) {
+    if (!s.o.besoinsDomaines) return;
+    const nb = Math.round(s.monde.p.besoinsParCreation);
+    for (const G of s.groupes.values()) if (G.ne >= 0 && !s.propres.some((q) => q.ne === G.cle)) for (const y of G.membres.slice()) for (let x = 0; x < nb; x++) naitrePropre(s, G, y);
   }
   /* R6 — créer : un rapprochement qui ne peut pas se faire directement donne naissance à une notion nouvelle,
      née des notions que l'activité libre vient de réunir. Elle peut être reliée à chacune d'elles : c'est un pont
@@ -1390,6 +1512,7 @@
     if (s.pontDe.get(f.cle) === z) s.pontDe.delete(f.cle);
     if (f.cleNom >= 0 && s.noms.get(f.cleNom) === z) s.noms.delete(f.cleNom);   // son nom est libre
     if (f.cleD >= 0) quitter(s, z, f);                                 // elle quitte le domaine qu'elle formait avec d'autres
+    if (f.pensee) for (const [k, c] of s.croyance) if (c.a === z || c.b === z) { s.croyance.delete(k); s.confirmees.delete(k); }   // ce que le système croyait devoir articuler avec elle n'a plus d'objet
     s.cree.delete(z); s.crees.splice(s.crees.indexOf(z), 1); s.places.push(z);
     for (const y of s.crees) { const l = s.cree.get(y).parents, p = l.indexOf(z); if (p >= 0) l.splice(p, 1); }
     for (let x = s.actifs.length - 1; x >= 0; x--) if (s.actifs[x] === z) s.actifs.splice(x, 1);
@@ -1412,6 +1535,9 @@
       for (const z of dormantes) { if (libres >= 8) break; effacer(s, z); libres++; }
     }
     s.reliees = s.crees.filter((z) => aDesVoies(s, z));
+    // Sans projection, une notion créée ne reçoit que deux traces à sa naissance. Elle n’entre dans un domaine nouveau que
+    // lorsque l’usage a fait de l’une d’elles une vraie route (largeur 1) : une notion à peine née n’a encore rien prouvé.
+    if (!s.o.projection && s.o.domainesNouveaux) for (const z of s.reliees) { const f = s.cree.get(z); if (f.gardee && f.cleD >= 0 && s.adj[z].some((e) => s.w[e] >= 1)) rejoindre(s, z); }
   }
   /* La liaison connue qui mène le mieux de l'idée z vers le domaine d : vers la notion voulue si possible, par une voie si possible. */
   function versDomaine(s, z, d, voulue) {
@@ -1638,7 +1764,11 @@
   /* Un pas du système, pour un événement du monde. */
   function pas(s, ev) {
     const o = s.o, g = s.g, n = s.n, m = s.monde, st = s.stats, T = s.T;
-    const t = ev.tache, L = t.notions, A = t.liens, trouvees = [], idees = [];
+    // Les besoins nés des domaines que le système a formés : lui seul les a. À ce pas, il pense à l'un d'eux plutôt qu'à la pensée
+    // que le monde présente, en proportion de leur poids parmi tous ses besoins. Le monde, lui, garde la même histoire pour tous.
+    const qp = s.propres.length ? besoinPropre(s) : null;
+    const t = qp ? { notions: qp.notions, liens: qp.liens, dmax: qp.dmax, nd: qp.nd, a: qp.a, b: qp.b, type: "propre", id: qp.id, focal: false, zone: qp.zone, savoir: -1, propre: qp.ne } : ev.tache;
+    const L = t.notions, A = t.liens, trouvees = [], idees = [];
     // Couche 3 — la part libre du moment : le réglage de départ, multiplié par la dose du contexte (dosage), par ce que
     // le système a appris de chaque forme (méta-apprentissage) et, s'il tient sa jauge d'ébullition à un niveau, par la pondération.
     const dose0 = o.dosage ? s.dose : 1, temp = o.ponderation ? s.temp : 1, D0 = dose0 * temp, M = o.metaapprentissage ? s.mult : UN;
@@ -1649,10 +1779,11 @@
     // ce que le métier vient d'apprendre entre dans le réseau avant la pensée du moment
     if (ev.apprises) { for (const z of ev.apprises) apprendre(s, z); sortie.apprises = ev.apprises; }
     sortie.savoir = t.savoir >= 0 ? t.savoir : -1;                     // la pensée est-elle née d'une notion apprise ?
+    if (qp) { sortie.propre = qp.ne; sortie.tache = t; }               // ou d'un domaine nouveau ? Alors elle n'est pas celle que le monde présentait
 
     // un indice annonce un besoin (à tort ou à raison) : on cherche et on réexamine dès maintenant
     if (ev.indice && o.anticipation && o.projection) {
-      const a = Math.min(ev.indice.a, ev.indice.b), b = Math.max(ev.indice.a, ev.indice.b), k = a * n + b;
+      const a = Math.min(ev.indice.a, ev.indice.b), b = Math.max(ev.indice.a, ev.indice.b), k = a * s.N + b;
       const ind = s.indices.get(k);
       if (ind) ind.nb++; else s.indices.set(k, { nb: 1, depuis: s.t, cout: null });
       chercher(s, a, b, "indice", g.essaisParIndice, trouvees, idees, null);
@@ -1689,13 +1820,15 @@
     for (let q = 0; q < A.length; q++) {
       const a = A[q][0], b = A[q][1], route = chemin(s, a, b, -1, false);
       sortie.effort += route.cout;
-      const sorte = m.dom[a] === m.dom[b] ? st.artInternes : st.artCroisees;
+      const sorte = (a < n && b < n ? m.dom[a] === m.dom[b] : a >= n && b >= n) ? st.artInternes : st.artCroisees;   // deux notions créées d'une même pensée sont du même domaine nouveau
       sorte[0] += route.cout; sorte[1]++;
-      s.so[a] += 1; s.so[b] += 1; st.bouts[m.rang[a]]++; st.bouts[m.rang[b]]++;       // les pensées reviennent à ces deux notions
-      if (m.rang[a] === 1 || m.rang[b] === 1) st.artRang1++;
+      s.so[a] += 1; s.so[b] += 1;                                       // les pensées reviennent à ces deux notions
+      if (a < n) st.bouts[m.rang[a]]++;                                  // une notion créée n'a pas de rang
+      if (b < n) st.bouts[m.rang[b]]++;
+      if ((a < n && m.rang[a] === 1) || (b < n && m.rang[b] === 1)) st.artRang1++;
       sortie.trajets.push({ a, b, noeuds: route.noeuds, liens: route.liens, cout: route.cout });
       for (let x = 0; x < route.noeuds.length; x++) sortie.chemin.push(route.noeuds[x]);
-      const cr = s.croyance.get(a < b ? a * n + b : b * n + a), dejaVu = !!cr;   // une articulation déjà rencontrée : elle revient
+      const cr = s.croyance.get(a < b ? a * s.N + b : b * s.N + a), dejaVu = !!cr;   // une articulation déjà rencontrée : elle revient
       // une articulation nouvelle, ou une articulation connue qui coûte tout autre chose que la dernière fois, surprend :
       // la jauge d'ébullition le compte, et la curiosité s'éveille pour ses domaines
       const inattendu = dejaVu && Math.abs(route.cout - cr.cout) > 0.2 * cr.cout;
@@ -1722,7 +1855,8 @@
       if (route.liens.length >= 2) {
         sortie.detour = true;
         if (pTat > 0 && dejaVu && s.r() < pTat) {
-          if (m.dom[a] !== m.dom[b]) chercher(s, a, b, "tatonnement", 1, trouvees, idees, t);
+          if (a >= n || b >= n) { const e = connue(s, a, b); if (e !== undefined && s.w[e] < 1 && s.reste[e] <= 0 && s.t - s.evalT[e] >= g.attente * T) trouvees.push([e, "tatonnement"]); }   // un bout est une notion créée : si leur liaison est connue, on refait le calcul
+          else if (m.dom[a] !== m.dom[b]) chercher(s, a, b, "tatonnement", 1, trouvees, idees, t);
           else { const e = lien(s, a, b); if (s.w[e] < 1 && s.reste[e] <= 0 && s.t - s.evalT[e] >= g.attente * T) trouvees.push([e, "tatonnement"]); }   // dans un domaine, la liaison directe est connue : on refait le calcul
         }
       }
@@ -1732,6 +1866,7 @@
     if (t.focal) { st.focal[0] += sortie.effort; st.focal[1]++; }
     { const z = st.parZone[t.zone || 0]; z[0] += sortie.effort; z[1] += A.length; z[2]++; }
     if (t.savoir >= 0) { const z = st.parSavoir; z[0] += sortie.effort; z[1] += A.length; z[2]++; }
+    if (qp) { const z = st.parPropre; z[0] += sortie.effort; z[1] += A.length; z[2]++; }
     st.trajets += A.length; st.notionsReunies += L.length; st.domainesReunis += t.nd || 1; st.voiesParcourues += sortie.liens.length; st.surprises += surprises; st.degresMax += t.dmax || 0;
     // Couche 3 — dosage : quand les articulations coûtent plus cher que d'habitude, les chemins connus ne suffisent pas, et la part libre augmente
     const eff = sortie.effort / nbA;
@@ -1796,7 +1931,7 @@
     const largeur = s.largeurTotale, routes = s.routes.length;
     sortie.entretien = prixPas(s) * largeur + forfaitPas(s) * routes;
     st.largeur += largeur; st.routes += routes; st.visee += limite(s); st.effortLargeur += prixPas(s) * largeur; st.effortForfait += forfaitPas(s) * routes;
-    st.idees += s.crees.length; st.ideesReliees += s.reliees.length; st.satures += s.satures || 0; st.pleins += s.pleins || 0; st.domaines += s.nbDomaines;
+    st.idees += s.crees.length; st.ideesReliees += s.reliees.length; st.satures += s.satures || 0; st.pleins += s.pleins || 0; st.domaines += s.nbDomaines; st.propres += s.propres.length;
     // R11 — la jauge d'ébullition lit ce pas, et la pondération règle la part libre du suivant
     jauger(s, surprises, A.length);
     sortie.ebullition = s.ebullition;
@@ -1886,6 +2021,7 @@
     const pz = parZone(s), largeurZ = Math.max(1e-9, pz.zones[0].largeur + pz.zones[1].largeur + pz.zones[2].largeur), mt = metier(s);
     let enDomaine = 0;
     for (const G of s.groupes.values()) if (G.ne >= 0) enDomaine += G.membres.length;
+    const dn = entreMembres(s);
     const r1 = parRang(s, 1, 1), r23 = parRang(s, 2, 3), r4 = parRang(s, 4, 999), nbBouts = Math.max(1, 2 * st.trajets);
     const libre = (st.effortTatonnement + st.effortExploration + st.effortDivagation) / e, construction = (st.effortChantier + st.effortEvaluation + st.effortApprentissage) / e;      // apprendre une notion du métier, c'est construire ses deux premiers sentiers
     const entretien = (st.effortLargeur + st.effortForfait) / e, taches = st.effortTaches / e, total = taches + libre + construction + entretien;
@@ -1951,10 +2087,15 @@
       appuis: pz.appuis.nb, appuisSentiers: pz.appuis.sentiers, appuisLargeur: pz.appuis.nb ? pz.appuis.largeur / pz.appuis.nb : NaN,
       // les domaines nés des créations : combien se sont formés, combien se sont défaits, combien sont là en moyenne et à la fin, et combien de notions ils réunissent alors
       domainesNes: st.domainesNes, domainesDissous: st.domainesDissous, domaines: st.domaines / e, domainesFin: s.nbDomaines, notionsEnDomaine: enDomaine,
+      // les besoins nés dans ces domaines : combien sont nés, combien vivent en moyenne et à la fin ; la part des pensées qui en viennent et ce que coûte
+      // une de leurs articulations ; puis ce que le réseau a fait de ces domaines, à la fin : les paires de leurs notions, celles qu'une route réunit, leur largeur
+      besoinsPropresNes: st.propresNes, besoinsPropres: st.propres / e, besoinsPropresFin: s.propres.length, partPropre: st.parPropre[2] / e, coutPropre: moy(st.parPropre),
+      coutMonde: (st.effortTaches - st.parPropre[0]) / Math.max(1, st.trajets - st.parPropre[1]),      // ce que coûte une articulation d’une pensée que le monde demande, celles-là mises à part
+      pairesDomaines: dn.paires, routesDomaines: dn.routes, largeurDomaines: dn.routes ? dn.largeur / dn.routes : NaN,
     };
   }
   function classes(s) {
-    const c = { trace: 0, sentier: 0, route: 0, renforcee: 0, autoroute: 0, largeur: s.largeurTotale, routes: s.routes.length, connues: 0, enReserve: 0, chantiers: s.chantiers.length, domaines: s.nbDomaines, apprises: s.apprises,
+    const c = { trace: 0, sentier: 0, route: 0, renforcee: 0, autoroute: 0, largeur: s.largeurTotale, routes: s.routes.length, connues: 0, enReserve: 0, chantiers: s.chantiers.length, domaines: s.nbDomaines, apprises: s.apprises, propres: s.propres.length,
       idees: s.crees.length, ideesReliees: 0, limite: limite(s), plafond: plafondDe(s) };
     for (const e of s.routes) { const w = s.w[e]; if (w < 0.75) c.trace++; else if (w < 1.5) c.sentier++; else if (w < 2.5) c.route++; else if (w < 3.5) c.renforcee++; else c.autoroute++; }
     for (let e = 0; e < s.m; e++) if (!s.interne[e] && !s.depart[e]) { c.connues++; if (s.w[e] < 1 && s.reste[e] <= 0) c.enReserve++; }
@@ -1971,6 +2112,7 @@
     { id: "creation-libre", nom: "Sans création en tâtonnant", o: { creationParTatonnement: false } },
     { id: "idees-ponts", nom: "Idées simples ponts à la naissance", o: { articulation: false } },
     { id: "sans-domaines", nom: "Sans domaines nés des créations", o: { domainesNouveaux: false } },
+    { id: "sans-besoins-domaines", nom: "Sans besoins dans les domaines nouveaux", o: { besoinsDomaines: false } },
     { id: "sans-divagation", nom: "Sans divagation", o: { divagation: 0 } },
     { id: "sans-exploration", nom: "Sans exploration au hasard", o: { exploration: 0 } },
     { id: "sans-tatonnement", nom: "Sans tâtonnement", o: { tatonnement: 0 } },
@@ -2016,5 +2158,5 @@
 
   return { DEFAUTS, VARIANTES, SIGNES, creerMonde, carteAuHasard, evenement, possible, poidsDe, creerSysteme, pas, bilan, classes, nouvellesStats, experience, vitesse, hasard, chemin, examiner, rapporte, connue, usage, protection, trafic, prixPas, forfaitPas,
     ceder, limite, plafondDe, utilite, posDe, domDe, aDesVoies, unitesDe, communes, solidite, curiosite, travees, parRang, ampleurMoyenne, articulationsDe, tisser, degreMax, chargeDe: (s, i) => (s.ch[i] * s.T) / s.tauH, sollicitationsDe: (s, i) => (s.so[i] * s.T) / s.tauH,
-    profilDe, zoneDe, parZone, penseeNouvelle, questions, couter, interroger, apprendre, tenues, metier, domainesNes, souche };
+    profilDe, zoneDe, parZone, penseeNouvelle, questions, couter, interroger, apprendre, tenues, metier, domainesNes, souche, racinesDe, entreMembres, besoinsDesDomaines };
 });

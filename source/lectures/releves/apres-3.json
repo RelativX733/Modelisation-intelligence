@@ -1,46 +1,54 @@
 {
  "graine": 3,
  "o": {},
- "total": 6.7396963531072025,
+ "total": 6.794597771838836,
  "capTraitement": 60,
  "idees": {
-  "nb": 34,
-  "domaines": 2.176470588235294,
-  "domainesMax": 3,
+  "nb": 41,
+  "domaines": 2.1951219512195124,
+  "domainesMax": 4,
   "parDomaines": [
    0,
-   28,
+   34,
    6,
-   0,
+   1,
    0
   ],
-  "routes": 2.2941176470588234,
+  "routes": 2.5121951219512195,
   "routesMax": 4,
-  "charge": 1.22265329690671,
-  "chargeMax": 7.3686509361017425,
+  "charge": 1.029410754436549,
+  "chargeMax": 7.369764541233038,
   "exemples": [
-   "remède de justice",
-   "fonte d’astronomie",
+   "tribunal des climats",
    "vote de travail",
-   "décimale des climats",
+   "fonte d’astronomie",
    "toge de fromagerie",
-   "nuage de finance"
+   "monnaie de météo",
+   "sécheresse de calcul"
   ]
  },
  "chargees": [
   {
+   "nom": "programme",
+   "idee": false,
+   "domaine": "Programmation",
+   "charge": 50.518723057263436,
+   "centrale": false,
+   "base": true
+  },
+  {
    "nom": "serveur",
    "idee": false,
    "domaine": "Internet",
-   "charge": 63.41562678064156,
+   "charge": 46.03338341287217,
    "centrale": true,
    "base": true
   },
   {
-   "nom": "programme",
+   "nom": "fichier",
    "idee": false,
    "domaine": "Programmation",
-   "charge": 53.62745936529887,
+   "charge": 45.60816624572349,
    "centrale": false,
    "base": true
   },
@@ -48,39 +56,23 @@
    "nom": "code",
    "idee": false,
    "domaine": "Programmation",
-   "charge": 52.6949328517396,
+   "charge": 40.938921978147356,
    "centrale": true,
    "base": false
   },
   {
-   "nom": "fichier",
+   "nom": "force",
    "idee": false,
-   "domaine": "Programmation",
-   "charge": 49.8908608958071,
-   "centrale": false,
+   "domaine": "Physique",
+   "charge": 17.925468024805145,
+   "centrale": true,
    "base": true
-  },
-  {
-   "nom": "logiciel",
-   "idee": false,
-   "domaine": "Programmation",
-   "charge": 23.485230818991504,
-   "centrale": false,
-   "base": false
   },
   {
    "nom": "feu",
    "idee": false,
    "domaine": "Chaleur",
-   "charge": 18.26657121412386,
-   "centrale": true,
-   "base": true
-  },
-  {
-   "nom": "atome",
-   "idee": false,
-   "domaine": "Matière",
-   "charge": 17.762094404622786,
+   "charge": 16.981808468845244,
    "centrale": true,
    "base": true
   },
@@ -88,44 +80,44 @@
    "nom": "molécule",
    "idee": false,
    "domaine": "Chimie",
-   "charge": 15.939211061578462,
+   "charge": 16.903055979940955,
    "centrale": true,
    "base": true
+  },
+  {
+   "nom": "logiciel",
+   "idee": false,
+   "domaine": "Programmation",
+   "charge": 16.70992518703296,
+   "centrale": false,
+   "base": false
   },
   {
    "nom": "chambre",
    "idee": false,
    "domaine": "Maison",
-   "charge": 15.724536819410922,
+   "charge": 15.703934667518062,
    "centrale": true,
    "base": false
   },
   {
-   "nom": "corps",
+   "nom": "électron",
    "idee": false,
-   "domaine": "Anatomie",
-   "charge": 15.407261688196234,
-   "centrale": true,
+   "domaine": "Matière",
+   "charge": 15.270953615762423,
+   "centrale": false,
    "base": true
   }
  ],
- "auDela": [
-  {
-   "nom": "serveur",
-   "idee": false,
-   "charge": 63.41562678064156
-  }
- ],
+ "auDela": [],
  "rapprochements": {
   "nb": 142,
-  "trouves": 38,
-  "routes": 24,
+  "trouves": 37,
+  "routes": 20,
   "exemples": [
    "miel–sucre",
    "équipe–cordée",
-   "carotte–vitamine",
    "feuille–oxygène",
-   "four–braise",
    "grue–levier",
    "poisson–port",
    "casserole–cuivre",
@@ -136,9 +128,7 @@
    "boulevard–volant",
    "amende–contrôleur",
    "bouteille–magasin",
-   "héros–victoire",
    "héros–constellation",
-   "récolte–cueillette",
    "lettre–chiffre",
    "fonte–canon",
    "vin–banquet",
@@ -148,20 +138,180 @@
   ]
  },
  "domaines": {
-  "nes": 5,
-  "dissous": 2,
-  "fin": 3,
-  "notions": 6,
-  "paires": 3,
-  "routes": 0,
+  "nes": 6,
+  "dissous": 0,
+  "fin": 6,
+  "notions": 13,
+  "paires": 8,
+  "routes": 5,
   "exemples": [
    {
-    "nom": "Élevage et météo",
-    "ne": 23.995824175824175,
+    "nom": "Âges de la vie et optique",
+    "ne": 8.511648351648352,
+    "paires": 1,
+    "routes": 1,
+    "largeur": 3.506101041336553,
+    "besoins": 2,
+    "exemple": {
+     "notions": [
+      "vieillesse",
+      "enfance",
+      "vieillesse d’optique",
+      "photon des âges de la vie",
+      "miroir",
+      "photon"
+     ],
+     "articulations": 7
+    },
+    "notions": [
+     {
+      "nom": "vieillesse d’optique",
+      "de": [
+       "vieillesse",
+       "miroir"
+      ]
+     },
+     {
+      "nom": "photon des âges de la vie",
+      "de": [
+       "enfance",
+       "photon"
+      ]
+     }
+    ]
+   },
+   {
+    "nom": "Préhistoire et théâtre",
+    "ne": 50.704908424908425,
     "paires": 1,
     "routes": 0,
     "largeur": 0,
+    "besoins": 2,
+    "exemple": {
+     "notions": [
+      "silex",
+      "tribu",
+      "décor de la préhistoire",
+      "costume de la préhistoire",
+      "décor",
+      "costume"
+     ],
+     "articulations": 7
+    },
     "notions": [
+     {
+      "nom": "décor de la préhistoire",
+      "de": [
+       "silex",
+       "décor"
+      ]
+     },
+     {
+      "nom": "costume de la préhistoire",
+      "de": [
+       "costume",
+       "tribu"
+      ]
+     }
+    ]
+   },
+   {
+    "nom": "Calendrier et traditions",
+    "ne": 17.384835164835167,
+    "paires": 1,
+    "routes": 1,
+    "largeur": 2.508312397429653,
+    "besoins": 2,
+    "exemple": {
+     "notions": [
+      "défilé",
+      "lampion",
+      "défilé du calendrier",
+      "lampion du calendrier",
+      "heure",
+      "année"
+     ],
+     "articulations": 7
+    },
+    "notions": [
+     {
+      "nom": "lampion du calendrier",
+      "de": [
+       "lampion",
+       "année"
+      ]
+     },
+     {
+      "nom": "défilé du calendrier",
+      "de": [
+       "heure",
+       "défilé"
+      ]
+     }
+    ]
+   },
+   {
+    "nom": "Calcul et climats",
+    "ne": 45.24051282051282,
+    "paires": 1,
+    "routes": 1,
+    "largeur": 3.9986944513327543,
+    "besoins": 2,
+    "exemple": {
+     "notions": [
+      "sécheresse",
+      "saison",
+      "sécheresse de calcul",
+      "décimale des climats",
+      "chiffre",
+      "décimale"
+     ],
+     "articulations": 7
+    },
+    "notions": [
+     {
+      "nom": "décimale des climats",
+      "de": [
+       "saison",
+       "décimale"
+      ]
+     },
+     {
+      "nom": "sécheresse de calcul",
+      "de": [
+       "sécheresse",
+       "chiffre"
+      ]
+     }
+    ]
+   },
+   {
+    "nom": "Élevage et météo",
+    "ne": 23.995824175824175,
+    "paires": 3,
+    "routes": 2,
+    "largeur": 3.992883924630978,
+    "besoins": 3,
+    "exemple": {
+     "notions": [
+      "pré",
+      "vache",
+      "pré de météo",
+      "vache de météo",
+      "nuage d’élevage",
+      "pluie",
+      "nuage"
+     ],
+     "articulations": 10
+    },
+    "notions": [
+     {
+      "nom": "vache de météo",
+      "de": [
+       "pluie",
+       "vache"
+      ]
+     },
      {
       "nom": "pré de météo",
       "de": [
@@ -179,47 +329,35 @@
     ]
    },
    {
-    "nom": "Commerce et couture",
-    "ne": 100.45604395604396,
+    "nom": "Matière et océan",
+    "ne": 89.26556776556777,
     "paires": 1,
     "routes": 0,
     "largeur": 0,
+    "besoins": 2,
+    "exemple": {
+     "notions": [
+      "marée",
+      "plage",
+      "marée de la matière",
+      "radioactivité de l’océan",
+      "radioactivité"
+     ],
+     "articulations": 6
+    },
     "notions": [
      {
-      "nom": "bouton de commerce",
+      "nom": "marée de la matière",
       "de": [
-       "client",
-       "bouton"
+       "radioactivité",
+       "marée"
       ]
      },
      {
-      "nom": "épingle de commerce",
+      "nom": "radioactivité de l’océan",
       "de": [
-       "client",
-       "épingle"
-      ]
-     }
-    ]
-   },
-   {
-    "nom": "Internet et programmation",
-    "ne": 149.05369963369964,
-    "paires": 1,
-    "routes": 0,
-    "largeur": 0,
-    "notions": [
-     {
-      "nom": "onglet de programmation",
-      "de": [
-       "programme",
-       "onglet"
-      ]
-     },
-     {
-      "nom": "blog de programmation",
-      "de": [
-       "programme",
-       "blog"
+       "plage",
+       "radioactivité"
       ]
      }
     ]
@@ -229,9 +367,9 @@
  "base": {
   "nb": 207,
   "routes": 207,
-  "sentiers": 66,
+  "sentiers": 61,
   "autoroutes": 37,
   "fermees": 0,
-  "largeur": 2.148282790532016
+  "largeur": 2.149661514063469
  }
 }

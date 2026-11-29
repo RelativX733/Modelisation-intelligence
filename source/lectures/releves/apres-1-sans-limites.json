@@ -3,54 +3,54 @@
  "o": {
   "carrefours": false
  },
- "total": 6.435287362842585,
+ "total": 6.445130501560574,
  "capTraitement": 60,
  "idees": {
-  "nb": 44,
-  "domaines": 2.2045454545454546,
+  "nb": 52,
+  "domaines": 2.1923076923076925,
   "domainesMax": 4,
   "parDomaines": [
    1,
-   35,
-   6,
-   2,
+   41,
+   9,
+   1,
    0
   ],
-  "routes": 2.3636363636363638,
+  "routes": 2.326923076923077,
   "routesMax": 4,
-  "charge": 2.438249998657047,
-  "chargeMax": 12.997266147293415,
+  "charge": 2.180725478820981,
+  "chargeMax": 12.614177612301015,
   "exemples": [
    "alpage de la préhistoire",
    "immeuble d’école",
-   "fête de travail",
+   "emploi des traditions",
    "diagnostic de menuiserie",
-   "équilibre de géologie",
-   "baguette du vignoble"
+   "flamme de pâtisserie",
+   "tonneau de boulangerie"
   ]
  },
  "chargees": [
   {
-   "nom": "grotte",
-   "idee": false,
-   "domaine": "Préhistoire",
-   "charge": 66.28090363448038,
-   "centrale": true,
-   "base": false
-  },
-  {
    "nom": "digestion",
    "idee": false,
    "domaine": "Nutrition",
-   "charge": 66.21837857613221,
+   "charge": 76.32130531028943,
    "centrale": true,
    "base": true
+  },
+  {
+   "nom": "grotte",
+   "idee": false,
+   "domaine": "Préhistoire",
+   "charge": 45.549513012856515,
+   "centrale": true,
+   "base": false
   },
   {
    "nom": "pain",
    "idee": false,
    "domaine": "Boulangerie",
-   "charge": 29.563568753925974,
+   "charge": 28.09847962264393,
    "centrale": true,
    "base": true
   },
@@ -58,31 +58,23 @@
    "nom": "féculent",
    "idee": false,
    "domaine": "Nutrition",
-   "charge": 24.152195787507427,
+   "charge": 24.229006948143798,
    "centrale": false,
    "base": true
   },
   {
-   "nom": "fête",
+   "nom": "roche",
    "idee": false,
-   "domaine": "Traditions",
-   "charge": 23.7621336193874,
+   "domaine": "Géologie",
+   "charge": 23.711194751125284,
    "centrale": true,
-   "base": false
+   "base": true
   },
   {
    "nom": "maladie",
    "idee": false,
    "domaine": "Médecine",
-   "charge": 22.871539466781215,
-   "centrale": true,
-   "base": true
-  },
-  {
-   "nom": "serveur",
-   "idee": false,
-   "domaine": "Internet",
-   "charge": 21.74224351036127,
+   "charge": 22.106363779053325,
    "centrale": true,
    "base": true
   },
@@ -90,7 +82,23 @@
    "nom": "métier",
    "idee": false,
    "domaine": "Travail",
-   "charge": 19.991716915761792,
+   "charge": 20.056265951839123,
+   "centrale": true,
+   "base": true
+  },
+  {
+   "nom": "serveur",
+   "idee": false,
+   "domaine": "Internet",
+   "charge": 19.901369162404432,
+   "centrale": true,
+   "base": true
+  },
+  {
+   "nom": "pluie",
+   "idee": false,
+   "domaine": "Météo",
+   "charge": 18.651890408403833,
    "centrale": true,
    "base": true
   },
@@ -98,46 +106,33 @@
    "nom": "troupeau",
    "idee": false,
    "domaine": "Élevage",
-   "charge": 19.241147537942755,
-   "centrale": true,
-   "base": false
-  },
-  {
-   "nom": "château",
-   "idee": false,
-   "domaine": "Moyen Âge",
-   "charge": 17.896599371537846,
+   "charge": 18.296158291268718,
    "centrale": true,
    "base": false
   }
  ],
  "auDela": [
   {
-   "nom": "grotte",
-   "idee": false,
-   "charge": 66.28090363448038
-  },
-  {
    "nom": "digestion",
    "idee": false,
-   "charge": 66.21837857613221
+   "charge": 76.32130531028943
   }
  ],
  "rapprochements": {
   "nb": 142,
-  "trouves": 36,
+  "trouves": 38,
   "routes": 23,
   "exemples": [
    "fromage–pain",
+   "mousse–humidité",
+   "semis–gel",
    "troupeau–hérédité",
    "four–braise",
    "voile–tempête",
    "tissu–voile",
-   "calorie–combustible",
    "longitude–angle",
    "vitrine–site",
    "bureau–clavier",
-   "facture–kilowatt",
    "amende–contrôleur",
    "match–reportage",
    "bouteille–magasin",
@@ -154,11 +149,11 @@
   ]
  },
  "domaines": {
-  "nes": 5,
+  "nes": 4,
   "dissous": 0,
-  "fin": 5,
-  "notions": 10,
-  "paires": 5,
+  "fin": 4,
+  "notions": 8,
+  "paires": 4,
   "routes": 0,
   "exemples": [
    {
@@ -167,6 +162,18 @@
     "paires": 1,
     "routes": 0,
     "largeur": 0,
+    "besoins": 2,
+    "exemple": {
+     "notions": [
+      "crue",
+      "méandre",
+      "crue de géologie",
+      "méandre de géologie",
+      "séisme",
+      "roche"
+     ],
+     "articulations": 7
+    },
     "notions": [
      {
       "nom": "crue de géologie",
@@ -190,6 +197,21 @@
     "paires": 1,
     "routes": 0,
     "largeur": 0,
+    "besoins": 2,
+    "exemple": {
+     "notions": [
+      "oiseau",
+      "nid",
+      "aile",
+      "plume",
+      "évaporation des oiseaux",
+      "goutte des oiseaux",
+      "évaporation",
+      "goutte",
+      "eau"
+     ],
+     "articulations": 12
+    },
     "notions": [
      {
       "nom": "évaporation des oiseaux",
@@ -213,6 +235,18 @@
     "paires": 1,
     "routes": 0,
     "largeur": 0,
+    "besoins": 2,
+    "exemple": {
+     "notions": [
+      "roche",
+      "magma",
+      "roche de géographie",
+      "pays de géologie",
+      "carte",
+      "pays"
+     ],
+     "articulations": 7
+    },
     "notions": [
      {
       "nom": "roche de géographie",
@@ -232,46 +266,34 @@
    },
    {
     "nom": "Matière et rail",
-    "ne": 105.35230769230769,
+    "ne": 101.11369963369964,
     "paires": 1,
     "routes": 0,
     "largeur": 0,
+    "besoins": 2,
+    "exemple": {
+     "notions": [
+      "gare",
+      "fission du rail",
+      "isotope du rail",
+      "fission",
+      "isotope"
+     ],
+     "articulations": 6
+    },
     "notions": [
-     {
-      "nom": "isotope du rail",
-      "de": [
-       "gare",
-       "isotope"
-      ]
-     },
      {
       "nom": "fission du rail",
       "de": [
        "gare",
        "fission"
       ]
-     }
-    ]
-   },
-   {
-    "nom": "Commerce et justice",
-    "ne": 122.0381684981685,
-    "paires": 1,
-    "routes": 0,
-    "largeur": 0,
-    "notions": [
-     {
-      "nom": "délit de commerce",
-      "de": [
-       "client",
-       "délit"
-      ]
      },
      {
-      "nom": "preuve de commerce",
+      "nom": "isotope du rail",
       "de": [
-       "client",
-       "preuve"
+       "gare",
+       "isotope"
       ]
      }
     ]
@@ -281,9 +303,9 @@
  "base": {
   "nb": 207,
   "routes": 207,
-  "sentiers": 62,
-  "autoroutes": 49,
+  "sentiers": 57,
+  "autoroutes": 48,
   "fermees": 0,
-  "largeur": 2.198202420037532
+  "largeur": 2.190954470967785
  }
 }
