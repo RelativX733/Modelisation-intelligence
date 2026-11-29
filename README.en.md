@@ -27,7 +27,9 @@ The model starts from one image: knowledge forms a road network. A thought bring
 
 A simulated world of 960 concepts, grouped into 80 named domains: Bakery, Physics, Calendar (the names are in French in the code and the page). A hand-written map says which domains are related, and through which concepts: chemistry connects to physics through "molecule" and "mass". The world asks for thoughts; the system links their concepts along the cheapest path, maintains its roads, and spends part of its activity on trial and error, exploring, wandering and creating new concepts.
 
-You can also choose who is thinking: a generalist, who gets asked about everything, or a specialist, such as a baker, a woodcutter or a physicist, whose thoughts keep coming back to the same domains.
+You can also choose who is thinking: a generalist, who gets asked about everything, or a specialist, such as a baker, a teacher or a physicist, whose thoughts keep coming back to the same domains. One specialist does not hold the same concepts as another: through practice, each learns twelve concepts nobody else has (kneading, proofing and shaping for the baker), and these give rise to needs that only this specialist has.
+
+The concepts the system creates carry a name that tells where they come from: "city lesson", born from "lesson" and a concept of the City domain. Several of them can form a new domain.
 
 Then one mechanism at a time is removed, and the cost is compared. Section 1 of [`MAQUETTE.md`](MAQUETTE.md) sums up the results.
 

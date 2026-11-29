@@ -29,6 +29,13 @@
 
    `profils` dit qui peut penser dans ce monde : un boulanger, un bûcheron, un physicien.
    Un profil nomme les domaines d'une spécialité ; le moteur y fait naître plus de besoins.
+   Il dit aussi ce que ce métier apprend : douze notions à lui, que les autres n'ont pas
+   (le pétrissage, le pointage), chacune appuyée sur deux notions déjà acquises. Elles
+   forment un domaine nouveau, qui n'existe que chez lui.
+
+   `complements` sert à nommer ce que le système crée lui-même : une notion née du
+   rapprochement de « levure » et d'une notion de la fromagerie s'appelle « levure de
+   fromagerie ».
    ============================================================================ */
 const VOCABULAIRE = (() => {
   const F = (id, nom, domaines) => ({ id, nom, domaines: domaines.map((d) => ({ nom: d[0], notions: d[1].split(" ") })) });
@@ -281,32 +288,133 @@ const VOCABULAIRE = (() => {
     reserves: ("pensée idée notion domaine famille route réseau carrefour pont voie chantier foyer trafic sentier trace autoroute largeur unité monde tour pas besoin jauge ébullition toile articulation liaison signe poids budget réserve plafond prix forfait effort charge limite rang " +
       "projection exploration curiosité consolidation entretien plasticité anticipation dosage dose pondération création divagation tâtonnement régulation représentation connexion assemblage routage témoin système maquette modèle mesure travée indice usage élagage érosion capacité traitement distribution " +
       "agitation naissance trouvaille étonnement rapprochement pivot centre centrale règle relais partie part légende strate boucle fonction lien tempo vitesse essai marche marché dépense note hasard " +
-      "profil spécialité spécialiste généraliste spécialisation alentours question").split(" "),
+      "profil spécialité spécialiste généraliste spécialisation alentours question savoir appui origine apprentissage pratique").split(" "),
 
     /* Qui pense ? Un généraliste, à qui l'on demande de tout, ou un spécialiste. Une spécialité, ce sont deux ou trois
        domaines où ses pensées reviennent bien plus qu'ailleurs. Le reste vient de la carte : les domaines qu'un lien réunit
        à ceux de la spécialité forment ses alentours. Un profil n'est proposé que dans un monde qui contient tous ses domaines.
+
+       `savoir` : ce qu'on apprend en pratiquant ce métier. Ce sont des notions que personne n'a au départ, et que les
+       autres n'auront pas : le pétrissage, le pointage, l'apprêt. Elles s'apprennent dans l'ordre de la liste : les
+       premières sont les plus centrales du savoir, les suivantes s'appuient sur elles. Chacune repose sur deux notions que
+       l'on a déjà, ses appuis : une notion de la spécialité, ou une notion du savoir apprise avant elle.
+       « pointage < Boulangerie:pâte + Boulangerie:levain » : le pointage s'appuie sur la pâte et sur le levain.
+       Ensemble, elles forment un domaine nouveau, qui porte le nom du savoir et n'existe que chez celui qui apprend.
+       `complement` : ce qu'on ajoute au nom d'une notion pour dire qu'elle tient à ce savoir (« caillé du fournil »).
+
        Ces listes sont écrites à la main, comme la carte. */
     profils: [
-      { id: "boulanger", nom: "Boulanger", un: "un boulanger", specialite: ["Boulangerie", "Pâtisserie"] },
-      { id: "bucheron", nom: "Bûcheron", un: "un bûcheron", specialite: ["Forêt", "Menuiserie"] },
-      { id: "physicien", nom: "Physicien", un: "un physicien", specialite: ["Physique", "Matière", "Algèbre"] },
-      { id: "agriculteur", nom: "Agriculteur", un: "un agriculteur", specialite: ["Agriculture", "Élevage"] },
-      { id: "marin", nom: "Marin", un: "un marin", specialite: ["Navigation", "Océan"] },
-      { id: "medecin", nom: "Médecin", un: "un médecin", specialite: ["Médecine", "Anatomie", "Pharmacie"] },
-      { id: "programmeur", nom: "Programmeur", un: "un programmeur", specialite: ["Programmation", "Internet"] },
-      { id: "commercant", nom: "Commerçant", un: "un commerçant", specialite: ["Commerce", "Finance"] },
-      { id: "historien", nom: "Historien", un: "un historien", specialite: ["Antiquité", "Moyen Âge", "Écriture"] },
-      { id: "musicien", nom: "Musicien", un: "un musicien", specialite: ["Musique", "Danse"] },
+      { id: "boulanger", nom: "Boulanger", un: "un boulanger", specialite: ["Boulangerie", "Pâtisserie"],
+        savoir: { nom: "Fournil", complement: "du fournil", notions: [
+          "pétrissage < Boulangerie:pâte + Boulangerie:pétrin", "pointage < Boulangerie:pâte + Boulangerie:levain", "façonnage < Boulangerie:pâte + Boulangerie:baguette",
+          "apprêt < façonnage + Boulangerie:levure", "grigne < façonnage + Boulangerie:croûte", "enfournement < apprêt + Boulangerie:four",
+          "autolyse < pétrissage + Boulangerie:farine", "poolish < Boulangerie:levure + Boulangerie:farine", "tourage < façonnage + Boulangerie:brioche",
+          "feuilletage < tourage + Pâtisserie:tarte", "dorure < Pâtisserie:glaçage + Boulangerie:brioche", "ressuage < enfournement + Boulangerie:mie"] } },
+      { id: "bucheron", nom: "Bûcheron", un: "un bûcheron", specialite: ["Forêt", "Menuiserie"],
+        savoir: { nom: "Bûcheronnage", complement: "de bûcheronnage", notions: [
+          "abattage < Forêt:arbre + Menuiserie:scie", "grume < abattage + Forêt:tronc", "ébranchage < abattage + Forêt:branche",
+          "entaille < Forêt:tronc + Menuiserie:scie", "tronçonnage < grume + Menuiserie:scie", "billon < tronçonnage + Menuiserie:planche",
+          "stère < tronçonnage + Menuiserie:bois", "débardage < grume + Forêt:lisière", "cubage < grume + stère",
+          "martelage < Forêt:arbre + Menuiserie:marteau", "éclaircie < martelage + Forêt:clairière", "layon < éclaircie + Forêt:lisière"] } },
+      { id: "physicien", nom: "Physicien", un: "un physicien", specialite: ["Physique", "Matière", "Algèbre"],
+        savoir: { nom: "Théorie", complement: "théorique", notions: [
+          "potentiel < Physique:force + Algèbre:formule", "relativité < Physique:gravité + Physique:masse", "quanta < Matière:atome + Matière:rayonnement",
+          "entropie < Physique:équilibre + Matière:particule", "spin < quanta + Matière:électron", "symétrie < potentiel + Algèbre:égalité",
+          "hamiltonien < quanta + Algèbre:équation", "incertitude < quanta + Physique:trajectoire", "lagrangien < potentiel + Physique:inertie",
+          "tenseur < relativité + Algèbre:coefficient", "invariance < symétrie + lagrangien", "boson < spin + symétrie"] } },
+      { id: "agriculteur", nom: "Agriculteur", un: "un agriculteur", specialite: ["Agriculture", "Élevage"],
+        savoir: { nom: "Exploitation", complement: "de l’exploitation", notions: [
+          "labour < Agriculture:champ + Agriculture:charrue", "semailles < labour + Agriculture:blé", "assolement < Agriculture:champ + Agriculture:jachère",
+          "fenaison < Élevage:foin + Élevage:pré", "lactation < Élevage:vache + Élevage:étable", "fumure < Agriculture:engrais + Élevage:étable",
+          "hersage < labour + Agriculture:sillon", "vêlage < Élevage:vache + Élevage:troupeau", "rendement < assolement + Agriculture:récolte",
+          "irrigation < semailles + Agriculture:champ", "désherbage < semailles + hersage", "ensilage < fenaison + Agriculture:grange"] } },
+      { id: "marin", nom: "Marin", un: "un marin", specialite: ["Navigation", "Océan"],
+        savoir: { nom: "Manœuvre", complement: "de manœuvre", notions: [
+          "cap < Navigation:gouvernail + Navigation:proue", "amure < cap + Navigation:voile", "drisse < Navigation:mât + Navigation:cordage",
+          "écoute < Navigation:voile + Navigation:cordage", "virement < amure + Navigation:gouvernail", "ris < Navigation:voile + Océan:houle",
+          "mouillage < Navigation:ancre + Océan:île", "amer < Océan:phare + Océan:falaise", "louvoyage < virement + cap",
+          "empannage < amure + écoute", "estime < cap + amer", "accostage < mouillage + Navigation:port"] } },
+      { id: "medecin", nom: "Médecin", un: "un médecin", specialite: ["Médecine", "Anatomie", "Pharmacie"],
+        savoir: { nom: "Clinique", complement: "clinique", notions: [
+          "anamnèse < Médecine:symptôme + Médecine:médecin", "auscultation < Anatomie:cœur + Anatomie:poumon", "palpation < Anatomie:corps + Médecine:symptôme",
+          "posologie < Pharmacie:médicament + Médecine:ordonnance", "pronostic < Médecine:diagnostic + Médecine:maladie", "perfusion < Anatomie:veine + Pharmacie:seringue",
+          "suture < Anatomie:peau + Pharmacie:pansement", "antécédent < anamnèse + Médecine:maladie", "dépistage < auscultation + Médecine:diagnostic",
+          "biopsie < palpation + dépistage", "prescription < posologie + pronostic", "rechute < pronostic + Médecine:guérison"] } },
+      { id: "programmeur", nom: "Programmeur", un: "un programmeur", specialite: ["Programmation", "Internet"],
+        savoir: { nom: "Génie logiciel", complement: "de génie logiciel", notions: [
+          "itération < Programmation:algorithme + Programmation:variable", "débogage < Programmation:bogue + Programmation:code", "module < Programmation:code + Programmation:fichier",
+          "pointeur < Programmation:variable + Programmation:octet", "requête < Internet:serveur + Programmation:donnée", "récursion < itération + Programmation:algorithme",
+          "dépendance < module + Programmation:logiciel", "assertion < débogage + Programmation:programme", "traçage < débogage + Programmation:fichier",
+          "verrou < requête + Programmation:donnée", "héritage < module + Programmation:code", "déploiement < dépendance + Internet:hébergeur"] } },
+      { id: "commercant", nom: "Commerçant", un: "un commerçant", specialite: ["Commerce", "Finance"],
+        savoir: { nom: "Négoce", complement: "de négoce", notions: [
+          "marge < Commerce:marchandise + Finance:argent", "inventaire < Commerce:stock + Commerce:magasin", "remise < Commerce:client + Commerce:soldes",
+          "devis < Commerce:client + Commerce:facture", "fournisseur < Commerce:marchandise + Commerce:facture", "enseigne < Commerce:boutique + Commerce:vitrine",
+          "étiquette < marge + Commerce:vitrine", "acompte < devis + Finance:monnaie", "créance < Commerce:facture + Finance:dette",
+          "rayon < inventaire + Commerce:étal", "chaland < enseigne + Commerce:client", "invendu < inventaire + remise"] } },
+      { id: "historien", nom: "Historien", un: "un historien", specialite: ["Antiquité", "Moyen Âge", "Écriture"],
+        savoir: { nom: "Archives", complement: "d’archives", notions: [
+          "chronique < Écriture:manuscrit + Moyen Âge:roi", "charte < Écriture:parchemin + Moyen Âge:seigneur", "vestige < Antiquité:temple + Moyen Âge:rempart",
+          "chronologie < Antiquité:empire + Moyen Âge:roi", "registre < Écriture:scribe + Antiquité:empire", "sceau < charte + Moyen Âge:blason",
+          "fouille < vestige + Antiquité:pyramide", "annales < chronique + chronologie", "datation < fouille + chronologie",
+          "généalogie < registre + Moyen Âge:roi", "inscription < vestige + Écriture:alphabet", "paléographie < charte + Écriture:calligraphie"] } },
+      { id: "musicien", nom: "Musicien", un: "un musicien", specialite: ["Musique", "Danse"],
+        savoir: { nom: "Harmonie", complement: "d’harmonie", notions: [
+          "solfège < Musique:partition + Musique:gamme", "tonalité < Musique:gamme + Musique:accord", "octave < Musique:gamme + Musique:piano",
+          "arpège < Musique:accord + Musique:piano", "nuance < Musique:mélodie + Musique:orchestre", "métronome < Musique:rythme + Danse:cadence",
+          "timbre < Musique:violon + Musique:orchestre", "dièse < solfège + octave", "legato < nuance + Musique:mélodie",
+          "modulation < tonalité + arpège", "contrepoint < tonalité + Musique:mélodie", "transposition < modulation + Musique:gamme"] } },
+      { id: "professeur", nom: "Professeur", un: "un professeur", specialite: ["École", "Langue"],
+        savoir: { nom: "Pédagogie", complement: "pédagogique", notions: [
+          "consigne < École:leçon + Langue:phrase", "exercice < École:devoir + École:leçon", "notation < École:examen + École:élève",
+          "séquence < École:leçon + École:classe", "correction < exercice + École:cahier", "exposé < École:élève + Langue:phrase",
+          "barème < notation + correction", "progression < séquence + notation", "lacune < notation + Langue:orthographe",
+          "remédiation < lacune + exercice", "tutorat < lacune + École:maître", "bulletin < barème + École:classe"] } },
     ],
+
+    /* Le complément de chaque domaine. Il sert à nommer une notion que le système crée lui-même : née du rapprochement de
+       « levure » et d'une notion de la fromagerie, elle s'appelle « levure de fromagerie ». Le nom dit ainsi d'où elle vient. */
+    complements: {
+      "Boulangerie": "de boulangerie", "Cuisine": "de cuisine", "Maison": "de maison", "Potager": "du potager", "Vignoble": "du vignoble", "Fromagerie": "de fromagerie", "Pâtisserie": "de pâtisserie", "Couture": "de couture",
+      "Forêt": "de forêt", "Faune": "de la faune", "Élevage": "d’élevage", "Vie marine": "de la vie marine", "Oiseaux": "des oiseaux", "Insectes": "des insectes", "Jardinage": "de jardinage", "Agriculture": "d’agriculture",
+      "Météo": "de météo", "Océan": "de l’océan", "Montagne": "de montagne", "Géologie": "de géologie", "Cours d’eau": "des cours d’eau", "Climats": "des climats", "Géographie": "de géographie", "Cycle de l’eau": "du cycle de l’eau",
+      "Anatomie": "d’anatomie", "Médecine": "de médecine", "Sport": "de sport", "Nutrition": "de nutrition", "Cinq sens": "des cinq sens", "Génétique": "de génétique", "Pharmacie": "de pharmacie", "Âges de la vie": "des âges de la vie",
+      "Astronomie": "d’astronomie", "Physique": "de physique", "Chimie": "de chimie", "Électricité": "d’électricité", "Optique": "d’optique", "Matière": "de la matière", "Chaleur": "de chaleur", "Calendrier": "du calendrier",
+      "Bâtiment": "du bâtiment", "Automobile": "d’automobile", "Navigation": "de navigation", "Énergie": "d’énergie", "Rail": "du rail", "Aviation": "d’aviation", "Menuiserie": "de menuiserie", "Métaux": "des métaux",
+      "Calcul": "de calcul", "Géométrie": "de géométrie", "Programmation": "de programmation", "Internet": "d’internet", "Algèbre": "d’algèbre", "Robotique": "de robotique", "Jeux": "de jeu", "Télécoms": "des télécoms",
+      "Finance": "de finance", "Justice": "de justice", "École": "d’école", "Commerce": "de commerce", "Politique": "de politique", "Travail": "de travail", "Ville": "de ville", "Presse": "de presse",
+      "Antiquité": "de l’Antiquité", "Moyen Âge": "du Moyen Âge", "Mythes": "des mythes", "Écriture": "d’écriture", "Préhistoire": "de la préhistoire", "Découvertes": "des découvertes", "Conflits": "des conflits", "Traditions": "des traditions",
+      "Musique": "de musique", "Peinture": "de peinture", "Littérature": "de littérature", "Langue": "de la langue", "Théâtre": "de théâtre", "Cinéma": "de cinéma", "Danse": "de danse", "Photographie": "de photographie",
+    },
+    // les noms de domaine qui gardent leur majuscule au milieu d'un nom : « Bâtiment et Moyen Âge »
+    nomsPropres: ["Moyen Âge", "Antiquité"],
   };
 
   /* Lire un lien « Domaine:notion ~ Domaine:notion ». */
   V.lire = (texte) => { const c = texte.split(" ~ ").map((x) => x.split(":")); return c.length === 2 && c[0].length === 2 && c[1].length === 2 ? { da: c[0][0], na: c[0][1], db: c[1][0], nb: c[1][1] } : null; };
 
+  /* Lire une notion de savoir : « pointage < Boulangerie:pâte + Boulangerie:levain » → son nom et ses deux appuis.
+     Un appui écrit sans domaine est une notion du même savoir, apprise avant elle. */
+  V.lireSavoir = (texte) => {
+    const c = String(texte).split(" < ");
+    if (c.length !== 2) return null;
+    const appuis = c[1].split(" + ").map((x) => { const q = x.split(":"); return q.length === 2 ? { domaine: q[0], notion: q[1] } : q.length === 1 ? { domaine: null, notion: q[0] } : null; });
+    return appuis.length === 2 && appuis.every(Boolean) ? { nom: c[0], appuis } : null;
+  };
+  /* Le complément d'un domaine : celui de la carte, ou celui d'un savoir. */
+  V.complementDe = (domaine) => { if (V.complements[domaine]) return V.complements[domaine]; const p = V.profils.find((x) => x.savoir && x.savoir.nom === domaine); return p ? p.savoir.complement : "de " + String(domaine).toLowerCase(); };
+  /* Le nom d'une notion que le système a créée : une des deux notions rapprochées, et le domaine de l'autre.
+     « levure », rapprochée d'une notion de la fromagerie : « levure de fromagerie ». */
+  V.nomIdee = (notion, domaineEnFace) => notion + " " + V.complementDe(domaineEnFace);
+  /* Le nom d'un domaine né de notions créées entre deux domaines, dans l'ordre alphabétique : « École et ville ». */
+  V.nomDomaineNe = (a, b) => { const l = [a, b].sort((x, y) => x.localeCompare(y, "fr")); return l[0] + " et " + (V.nomsPropres.includes(l[1]) ? l[1] : l[1].charAt(0).toLowerCase() + l[1].slice(1)); };
+
   /* Le monde des `nb` premières familles, tel que le moteur l'attend :
        domaines  : les domaines, dans l'ordre de leur place sur la sphère ;
-       relations : [domaine a, domaine b, rang de la notion de a, rang de la notion de b, 1 pour un lien de base ou 0 pour un rapprochement].
+       relations : [domaine a, domaine b, rang de la notion de a, rang de la notion de b, 1 pour un lien de base ou 0 pour un rapprochement] ;
+       profils   : qui peut penser dans ce monde. `specialite` : les numéros de ses domaines. `savoir` : ce que ce métier
+                   apprend : son nom, ses notions dans l'ordre où elles s'apprennent, et pour chacune ses deux appuis,
+                   sous la forme [domaine, rang] (domaine −1 : une notion du savoir lui-même, de ce rang dans sa liste).
      Les places sont celles du moteur (des points répartis régulièrement sur une sphère). On y range les domaines pour que
      deux domaines reliés soient aussi proches que possible, un lien de base comptant double, et que les domaines d'une
      même famille restent groupés. La recherche part d'un tirage qui ne dépend que de la taille du monde : la même carte
@@ -365,7 +473,15 @@ const VOCABULAIRE = (() => {
       domaines: occupant.map((x) => doms[x]),
       relations: liens.map((l) => [garde[l.a], garde[l.b], l.ra, l.rb, l.base]),
       // les profils dont tous les domaines sont dans ce monde ; `specialite` : les numéros de ces domaines, tels que le moteur les attend
-      profils: (V.profils || []).filter((p) => p.specialite.every((d) => parNom.has(d))).map((p) => ({ id: p.id, nom: p.nom, un: p.un, specialite: p.specialite.map((d) => garde[parNom.get(d)]) })) };
+      profils: (V.profils || []).filter((p) => p.specialite.every((d) => parNom.has(d))).map((p) => {
+        const profil = { id: p.id, nom: p.nom, un: p.un, specialite: p.specialite.map((d) => garde[parNom.get(d)]), savoir: null };
+        if (p.savoir) {
+          const lus = p.savoir.notions.map(V.lireSavoir), noms = lus.map((x) => x.nom);
+          const numero = (a) => (a.domaine ? [garde[parNom.get(a.domaine)], doms[parNom.get(a.domaine)].notions.indexOf(a.notion) + 1] : [-1, noms.indexOf(a.notion) + 1]);
+          profil.savoir = { nom: p.savoir.nom, complement: p.savoir.complement, famille: doms[parNom.get(p.specialite[0])].famille, notions: noms, appuis: lus.map((x) => x.appuis.map(numero)) };
+        }
+        return profil;
+      }) };
     cartes.set(nb, carte);
     return carte;
   };

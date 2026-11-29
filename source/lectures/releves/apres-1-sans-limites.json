@@ -3,7 +3,7 @@
  "o": {
   "carrefours": false
  },
- "total": 6.435285067369259,
+ "total": 6.435287362842585,
  "capTraitement": 60,
  "idees": {
   "nb": 44,
@@ -21,12 +21,12 @@
   "charge": 2.438249998657047,
   "chargeMax": 12.997266147293415,
   "exemples": [
-   "chasseur × alpage",
-   "immeuble × leçon",
-   "fête × métier",
-   "diagnostic × scie",
-   "équilibre × roche",
-   "baguette × vin"
+   "alpage de la préhistoire",
+   "immeuble d’école",
+   "fête de travail",
+   "diagnostic de menuiserie",
+   "équilibre de géologie",
+   "baguette du vignoble"
   ]
  },
  "chargees": [
@@ -151,6 +151,131 @@
    "pirouette–équilibre",
    "mot–code",
    "athlète–danseur"
+  ]
+ },
+ "domaines": {
+  "nes": 5,
+  "dissous": 0,
+  "fin": 5,
+  "notions": 10,
+  "paires": 5,
+  "routes": 0,
+  "exemples": [
+   {
+    "nom": "Cours d’eau et géologie",
+    "ne": 55.98336996336997,
+    "paires": 1,
+    "routes": 0,
+    "largeur": 0,
+    "notions": [
+     {
+      "nom": "crue de géologie",
+      "de": [
+       "séisme",
+       "crue"
+      ]
+     },
+     {
+      "nom": "méandre de géologie",
+      "de": [
+       "roche",
+       "méandre"
+      ]
+     }
+    ]
+   },
+   {
+    "nom": "Cycle de l’eau et oiseaux",
+    "ne": 56.97501831501832,
+    "paires": 1,
+    "routes": 0,
+    "largeur": 0,
+    "notions": [
+     {
+      "nom": "évaporation des oiseaux",
+      "de": [
+       "oiseau",
+       "évaporation"
+      ]
+     },
+     {
+      "nom": "goutte des oiseaux",
+      "de": [
+       "oiseau",
+       "goutte"
+      ]
+     }
+    ]
+   },
+   {
+    "nom": "Géographie et géologie",
+    "ne": 58.08717948717949,
+    "paires": 1,
+    "routes": 0,
+    "largeur": 0,
+    "notions": [
+     {
+      "nom": "roche de géographie",
+      "de": [
+       "roche",
+       "carte"
+      ]
+     },
+     {
+      "nom": "pays de géologie",
+      "de": [
+       "roche",
+       "pays"
+      ]
+     }
+    ]
+   },
+   {
+    "nom": "Matière et rail",
+    "ne": 105.35230769230769,
+    "paires": 1,
+    "routes": 0,
+    "largeur": 0,
+    "notions": [
+     {
+      "nom": "isotope du rail",
+      "de": [
+       "gare",
+       "isotope"
+      ]
+     },
+     {
+      "nom": "fission du rail",
+      "de": [
+       "gare",
+       "fission"
+      ]
+     }
+    ]
+   },
+   {
+    "nom": "Commerce et justice",
+    "ne": 122.0381684981685,
+    "paires": 1,
+    "routes": 0,
+    "largeur": 0,
+    "notions": [
+     {
+      "nom": "délit de commerce",
+      "de": [
+       "client",
+       "délit"
+      ]
+     },
+     {
+      "nom": "preuve de commerce",
+      "de": [
+       "client",
+       "preuve"
+      ]
+     }
+    ]
+   }
   ]
  },
  "base": {

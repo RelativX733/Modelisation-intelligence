@@ -1,30 +1,30 @@
 {
  "graine": 3,
  "o": {},
- "total": 6.744335054751939,
+ "total": 6.7396963531072025,
  "capTraitement": 60,
  "idees": {
-  "nb": 36,
-  "domaines": 2.25,
-  "domainesMax": 4,
+  "nb": 34,
+  "domaines": 2.176470588235294,
+  "domainesMax": 3,
   "parDomaines": [
    0,
-   29,
-   5,
-   2,
+   28,
+   6,
+   0,
    0
   ],
-  "routes": 2.3333333333333335,
+  "routes": 2.2941176470588234,
   "routesMax": 4,
-  "charge": 1.3446301210449407,
-  "chargeMax": 6.7118179324924885,
+  "charge": 1.22265329690671,
+  "chargeMax": 7.3686509361017425,
   "exemples": [
-   "tribunal × remède",
-   "orbite × fonte",
-   "saison × décimale",
-   "tracteur × cueillette",
-   "beurre × toge",
-   "argent × nuage"
+   "remède de justice",
+   "fonte d’astronomie",
+   "vote de travail",
+   "décimale des climats",
+   "toge de fromagerie",
+   "nuage de finance"
   ]
  },
  "chargees": [
@@ -32,7 +32,7 @@
    "nom": "serveur",
    "idee": false,
    "domaine": "Internet",
-   "charge": 56.473203377506316,
+   "charge": 63.41562678064156,
    "centrale": true,
    "base": true
   },
@@ -40,15 +40,7 @@
    "nom": "programme",
    "idee": false,
    "domaine": "Programmation",
-   "charge": 48.398456078722894,
-   "centrale": false,
-   "base": true
-  },
-  {
-   "nom": "fichier",
-   "idee": false,
-   "domaine": "Programmation",
-   "charge": 47.23688967079364,
+   "charge": 53.62745936529887,
    "centrale": false,
    "base": true
   },
@@ -56,15 +48,39 @@
    "nom": "code",
    "idee": false,
    "domaine": "Programmation",
-   "charge": 41.148484372440215,
+   "charge": 52.6949328517396,
    "centrale": true,
    "base": false
   },
   {
-   "nom": "force",
+   "nom": "fichier",
    "idee": false,
-   "domaine": "Physique",
-   "charge": 18.047829099905066,
+   "domaine": "Programmation",
+   "charge": 49.8908608958071,
+   "centrale": false,
+   "base": true
+  },
+  {
+   "nom": "logiciel",
+   "idee": false,
+   "domaine": "Programmation",
+   "charge": 23.485230818991504,
+   "centrale": false,
+   "base": false
+  },
+  {
+   "nom": "feu",
+   "idee": false,
+   "domaine": "Chaleur",
+   "charge": 18.26657121412386,
+   "centrale": true,
+   "base": true
+  },
+  {
+   "nom": "atome",
+   "idee": false,
+   "domaine": "Matière",
+   "charge": 17.762094404622786,
    "centrale": true,
    "base": true
   },
@@ -72,7 +88,7 @@
    "nom": "molécule",
    "idee": false,
    "domaine": "Chimie",
-   "charge": 16.457261463291864,
+   "charge": 15.939211061578462,
    "centrale": true,
    "base": true
   },
@@ -80,46 +96,38 @@
    "nom": "chambre",
    "idee": false,
    "domaine": "Maison",
-   "charge": 16.233785149961708,
+   "charge": 15.724536819410922,
    "centrale": true,
    "base": false
-  },
-  {
-   "nom": "atome",
-   "idee": false,
-   "domaine": "Matière",
-   "charge": 16.20185172586816,
-   "centrale": true,
-   "base": true
-  },
-  {
-   "nom": "feu",
-   "idee": false,
-   "domaine": "Chaleur",
-   "charge": 15.92262488131073,
-   "centrale": true,
-   "base": true
   },
   {
    "nom": "corps",
    "idee": false,
    "domaine": "Anatomie",
-   "charge": 15.311392144479104,
+   "charge": 15.407261688196234,
    "centrale": true,
    "base": true
   }
  ],
- "auDela": [],
+ "auDela": [
+  {
+   "nom": "serveur",
+   "idee": false,
+   "charge": 63.41562678064156
+  }
+ ],
  "rapprochements": {
   "nb": 142,
-  "trouves": 37,
-  "routes": 23,
+  "trouves": 38,
+  "routes": 24,
   "exemples": [
    "miel–sucre",
    "équipe–cordée",
    "carotte–vitamine",
    "feuille–oxygène",
+   "four–braise",
    "grue–levier",
+   "poisson–port",
    "casserole–cuivre",
    "tissu–voile",
    "damier–carré",
@@ -136,16 +144,94 @@
    "vin–banquet",
    "vernis–violon",
    "athlète–danseur",
-   "héros–personnage",
-   "tambour–défilé"
+   "héros–personnage"
+  ]
+ },
+ "domaines": {
+  "nes": 5,
+  "dissous": 2,
+  "fin": 3,
+  "notions": 6,
+  "paires": 3,
+  "routes": 0,
+  "exemples": [
+   {
+    "nom": "Élevage et météo",
+    "ne": 23.995824175824175,
+    "paires": 1,
+    "routes": 0,
+    "largeur": 0,
+    "notions": [
+     {
+      "nom": "pré de météo",
+      "de": [
+       "pluie",
+       "pré"
+      ]
+     },
+     {
+      "nom": "nuage d’élevage",
+      "de": [
+       "nuage",
+       "pré"
+      ]
+     }
+    ]
+   },
+   {
+    "nom": "Commerce et couture",
+    "ne": 100.45604395604396,
+    "paires": 1,
+    "routes": 0,
+    "largeur": 0,
+    "notions": [
+     {
+      "nom": "bouton de commerce",
+      "de": [
+       "client",
+       "bouton"
+      ]
+     },
+     {
+      "nom": "épingle de commerce",
+      "de": [
+       "client",
+       "épingle"
+      ]
+     }
+    ]
+   },
+   {
+    "nom": "Internet et programmation",
+    "ne": 149.05369963369964,
+    "paires": 1,
+    "routes": 0,
+    "largeur": 0,
+    "notions": [
+     {
+      "nom": "onglet de programmation",
+      "de": [
+       "programme",
+       "onglet"
+      ]
+     },
+     {
+      "nom": "blog de programmation",
+      "de": [
+       "programme",
+       "blog"
+      ]
+     }
+    ]
+   }
   ]
  },
  "base": {
   "nb": 207,
   "routes": 207,
-  "sentiers": 58,
-  "autoroutes": 41,
+  "sentiers": 66,
+  "autoroutes": 37,
   "fermees": 0,
-  "largeur": 2.211884400380945
+  "largeur": 2.148282790532016
  }
 }

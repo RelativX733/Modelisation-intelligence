@@ -25,7 +25,9 @@ Le modèle part d’une image : les connaissances forment un réseau de routes. 
 
 Un monde simulé de 960 notions, rangées en 80 domaines qui portent des noms : Boulangerie, Physique, Calendrier. Une carte écrite à la main dit quels domaines sont liés, et par quelles notions : la chimie tient à la physique par « molécule » et « masse ». Le monde demande des pensées ; le système les articule par le chemin le moins coûteux, entretient ses routes, et consacre une part de son activité à tâtonner, explorer, divaguer et créer des notions.
 
-On choisit aussi qui pense : un généraliste, à qui l’on demande de tout, ou un spécialiste, par exemple un boulanger, un bûcheron ou un physicien, dont les pensées reviennent sans cesse aux mêmes domaines.
+On choisit aussi qui pense : un généraliste, à qui l’on demande de tout, ou un spécialiste, par exemple un boulanger, un professeur ou un physicien, dont les pensées reviennent sans cesse aux mêmes domaines. Un spécialiste n’a pas les mêmes notions qu’un autre : en pratiquant, il en apprend douze que les autres n’ont pas (« pétrissage », « pointage », « façonnage » pour le boulanger), et il en naît des besoins que lui seul a.
+
+Les notions que le système crée portent un nom qui dit d’où elles viennent : « leçon de ville », née de « leçon » et d’une notion de la ville. Plusieurs peuvent former un domaine nouveau.
 
 On retire ensuite un mécanisme à la fois, et on compare la dépense. La section 1 de [`MAQUETTE.md`](MAQUETTE.md) résume ce que cela donne.
 

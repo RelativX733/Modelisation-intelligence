@@ -30,6 +30,10 @@ if (existsSync(join(ici, "resultats.json"))) {
   if (R.protocole && "ponts" in R.protocole && R.variantes) {               // résultats du monde bâti sur la carte des liens entre domaines
     const a = (x, n) => +(+x || 0).toFixed(n == null ? 4 : n), c0 = R.variantes[0];   // assez de décimales pour que la page arrondisse comme MAQUETTE.md
     const dose = (L) => (L || []).map((l) => ({ part: l.part, depart: !!l.depart, total: a(l.total, 4), ecart: a(l.ecart), err: a(l.ecartErr), parIdee: a(l.parIdee, 4) }));
+    // ce que le système fait des domaines nés de notions créées, dans les trois mondes des relevés (node source/lectures/releves.cjs) :
+    // combien existent après 150 tours, et combien de routes relient leurs notions entre elles
+    const releves = [1, 2, 3].map((g) => join(ici, "lectures", "releves", "apres-" + g + ".json")).filter((f) => existsSync(f)).map((f) => JSON.parse(readFileSync(f, "utf8")).domaines).filter((d) => d && d.paires != null);
+    const nes = releves.length === 3 ? { nesMondes: 3, nesNb: releves.reduce((t, d) => t + d.exemples.length, 0), nesPaires: releves.reduce((t, d) => t + d.paires, 0), nesRoutes: releves.reduce((t, d) => t + d.routes, 0) } : {};
     reference = JSON.stringify({ protocole: R.protocole,
       variantes: R.variantes.map((v) => ({ id: v.id, nom: v.nom, total: a(v.total, 4), libre: a(v.libre, 4), ecart: a(v.ecart), err: a(v.ecartErr), hors: a(v.ecartHors), eb: a(v.ebullition, 3) })),
       // la complexité des pensées, à trafic égal
@@ -45,7 +49,8 @@ if (existsSync(join(ici, "resultats.json"))) {
       gardefou: (R.gardefou || []).map((x) => ({ id: x.id, nom: x.nom, sans: a(x.sans, 4), sansEb: a(x.sansEb, 3), avec: a(x.avec, 4), avecEb: a(x.avecEb, 3), temperance: a(x.temperance, 4), ecart: a(x.ecart), err: a(x.ecartErr) })),
       // les notions créées, dans le modèle complet
       idees: { creations: a(c0.creations, 0), creationsTatonnement: a(c0.creationsTatonnement, 0), creationsDivagation: a(c0.creationsDivagation, 0), creationsExploration: a(c0.creationsExploration, 0), gardees: a(c0.gardees, 1), gardeesTatonnement: a(c0.gardeesTatonnement, 1), gardeesExploration: a(c0.gardeesExploration, 1), gardeesDivagation: a(c0.gardeesDivagation, 1),
-        idees: a(c0.idees, 0), ideesReliees: a(c0.ideesReliees, 1), parIdee: a(c0.parIdee, 4), articulations: a(c0.articulations, 0), traveesParIdee: a(c0.traveesParIdee, 4), traveesMax: a(c0.traveesMax, 2), ideesATrois: a(c0.ideesATrois, 6), traveesNaissance: a(c0.traveesNaissance, 0) },
+        idees: a(c0.idees, 0), ideesReliees: a(c0.ideesReliees, 1), parIdee: a(c0.parIdee, 4), articulations: a(c0.articulations, 0), traveesParIdee: a(c0.traveesParIdee, 4), traveesMax: a(c0.traveesMax, 2), ideesATrois: a(c0.ideesATrois, 6), traveesNaissance: a(c0.traveesNaissance, 0),
+        domainesNes: c0.domainesNes == null ? null : a(c0.domainesNes, 2), domainesDissous: c0.domainesNes == null ? null : a(c0.domainesDissous, 2), domainesFin: c0.domainesNes == null ? null : a(c0.domainesFin, 2), notionsEnDomaine: c0.domainesNes == null ? null : a(c0.notionsEnDomaine, 2), ...nes },
       // les notions centrales, dans le modèle complet
       centralite: { pivot: a(c0.pivotParDemande, 4), partPivot: a(c0.partPivot, 5), partRang1: a(c0.partRang1, 5), boutsRang3: a(c0.boutsRang3, 5), routesRang1: a(c0.routesRang1, 4), routesMaxRang1: a(c0.routesMaxRang1, 2), largeurRang1: a(c0.largeurRang1, 3), pleinsRang1: a(c0.pleinsRang1, 5), routesRang23: a(c0.routesRang23, 4), routesAutres: a(c0.routesAutres, 4) },
       // ce qu'une pensée réunit et articule, dans le modèle complet
@@ -64,16 +69,21 @@ if (existsSync(join(ici, "resultats.json"))) {
       prix: (R.prix || []).map((x) => ({ prix: a(x.prix, 4), depart: !!x.depart, largeur: a(x.largeur, 0), routes: a(x.routes, 0), total: a(x.total, 4), entretien: a(x.entretien, 4) })),
       forfait: (R.forfait || []).map((x) => ({ forfait: a(x.forfait, 4), depart: !!x.depart, largeur: a(x.largeur, 0), routes: a(x.routes, 0), total: a(x.total, 4), entretien: a(x.entretien, 4) })),
       plafond: (R.plafond || []).filter((x, i, l) => l.findIndex((y) => y.plafond === x.plafond) === i).map((x) => ({ plafond: x.plafond, depart: !!x.depart, total: a(x.total, 4), ecart: a(x.ecart), parNotion: a(x.largeur / x.notions, 1) })),
-      // qui pense : un généraliste, ou un spécialiste (dix profils, au degré de départ ; puis la moyenne des dix à chaque degré)
+      // qui pense : un généraliste, ou un spécialiste (chaque profil au degré de départ, avec et sans son savoir ; puis la moyenne des profils à chaque degré)
       profils: R.profils ? (() => {
         const Q = R.profils, e = (x) => (x ? { ecart: a(x.ecart), err: a(x.err) } : null), q = (x) => ({ avant: a(x.avant, 4), apres: a(x.apres, 4), generaliste: a(x.generaliste, 4), ecart: e(x.ecart) });
+        const an = (x, n) => (Number.isFinite(x) ? a(x, n) : null);      // une mesure qui peut manquer : rien, plutôt que zéro
         const vr = (x) => { const o = {}; for (const k of Object.keys(x.variantes || {})) o[k] = e(x.variantes[k]); return o; };
         const ligne = (x) => ({ total: a(x.total, 4), parArticulation: a(x.parArticulation, 5), routes: a(x.routes, 0), largeur: a(x.largeur, 0), ideesReliees: a(x.ideesReliees, 1), parIdee: a(x.parIdee, 5), ebullition: a(x.ebullition, 2),
           partSpecialite: a(x.partSpecialite, 4), partAlentours: a(x.partAlentours, 4), partAilleurs: a(x.partAilleurs, 4), coutSpecialite: a(x.coutSpecialite, 4), coutAlentours: a(x.coutAlentours, 4), coutAilleurs: a(x.coutAilleurs, 4),
           largeurSpecialite: a(x.largeurSpecialite, 4), pleinsSpecialite: a(x.pleinsSpecialite, 4), densiteSpecialite: a(x.densiteSpecialite, 4), densiteAilleurs: a(x.densiteAilleurs, 4), baseSentiers: a(x.baseSentiers, 1), baseRoutes: a(x.baseRoutes, 0), ideesTerritoire: a(x.ideesTerritoire, 4),
-          ecartG: e(x.ecartGeneraliste), variantes: vr(x), question: x.question ? q(x.question) : null, quelconque: x.quelconque ? (x.quelconque.ecart ? q(x.quelconque) : { avant: a(x.quelconque.avant, 4), apres: a(x.quelconque.apres, 4) }) : null });
-        return { specialisation: Q.specialisation, partSpecialite: Q.partSpecialite, degres: Q.degres, nbQuestions: Q.nbQuestions, mondes: Q.mondes, tours: Q.tours, generaliste: ligne(Q.generaliste),
-          lignes: Q.lignes.map((l) => Object.assign({ id: l.id, nom: l.nom, un: l.un, specialite: l.specialite, alentours: l.alentours, questionGeneraliste: a(l.generaliste.question, 4) }, ligne(l.degres.find((d) => d.depart)))),
+          ecartG: e(x.ecartGeneraliste), variantes: vr(x),
+          // ce que la spécialité apprend : notions apprises, quand, les besoins et les pensées qui en naissent, ce que le réseau en fait ; et le même sans ce savoir
+          notions: a(x.notions, 1), apprises: x.apprises == null ? null : a(x.apprises, 2), premiereApprise: an(x.premiereApprise, 2), derniereApprise: an(x.derniereApprise, 2), besoinsFin: a(x.besoinsFin, 1), besoinsMetier: a(x.besoinsMetier, 1), partMetier: a(x.partMetier, 5), coutMetier: an(x.coutMetier, 4),
+          routesMetier: an(x.routesMetier, 3), largeurMetier: an(x.largeurMetier, 3), appuisLargeur: an(x.appuisLargeur, 3), ecartSavoir: e(x.ecartSavoir), sans: x.sans ? ligne(x.sans) : null,
+          question: x.question ? q(x.question) : null, quelconque: x.quelconque ? (x.quelconque.ecart ? q(x.quelconque) : { avant: a(x.quelconque.avant, 4), apres: a(x.quelconque.apres, 4) }) : null });
+        return { specialisation: Q.specialisation, partSpecialite: Q.partSpecialite, apprentissage: Q.apprentissage == null ? null : Q.apprentissage, besoinsParNotion: Q.besoinsParNotion == null ? null : Q.besoinsParNotion, parSavoir: Q.parSavoir == null ? null : Q.parSavoir, degres: Q.degres, nbQuestions: Q.nbQuestions, mondes: Q.mondes, tours: Q.tours, generaliste: ligne(Q.generaliste),
+          lignes: Q.lignes.map((l) => Object.assign({ id: l.id, nom: l.nom, un: l.un, specialite: l.specialite, alentours: l.alentours, savoir: l.savoir || null, questionGeneraliste: a(l.generaliste.question, 4) }, ligne(l.degres.find((d) => d.depart)))),
           moyennes: Q.moyennes.map((d) => Object.assign({ specialisation: d.specialisation, depart: !!d.depart }, ligne(d))) };
       })() : null,
       regles: R.regles ? { plafonds: R.regles.plafonds, lignes: R.regles.lignes.map((l) => ({ id: l.id, nom: l.nom, cas: l.cas.map((c) => ({ plafond: c.plafond, total: a(c.total, 4), ecart: a(c.ecart), err: a(c.ecartErr), routes: a(c.routes, 0), parNotion: a(c.largeur / c.notions, 1) })) })) } : null });

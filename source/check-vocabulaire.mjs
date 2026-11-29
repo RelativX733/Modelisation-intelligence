@@ -1,10 +1,13 @@
 // Vérifie la carte du monde de la maquette (vocabulaire.js) :
 //   - 10 familles de 8 domaines, 12 notions par domaine, aucun nom en double, aucun mot que la page emploie déjà ;
 //   - chaque lien relie deux notions qui existent, dans deux domaines différents, et il n'y en a qu'un par paire de domaines ;
-//   - à chaque taille de monde, les liens de base suffisent à tout relier.
+//   - à chaque taille de monde, les liens de base suffisent à tout relier ;
+//   - chaque profil nomme des domaines qui existent ; ce que son métier apprend porte des noms que rien d'autre ne porte,
+//     et chaque notion s'y appuie sur deux notions qu'on a déjà : de la spécialité, ou apprises avant elle ;
+//   - chaque domaine a son complément, qui sert à nommer les notions créées.
 //   node source/check-vocabulaire.mjs            affiche le bilan
 //   node source/check-vocabulaire.mjs --liens    affiche aussi, domaine par domaine, ses liens
-//   node source/check-vocabulaire.mjs --profils  affiche chaque profil : sa spécialité et ses alentours
+//   node source/check-vocabulaire.mjs --profils  affiche chaque profil : sa spécialité, ses alentours, et ce que son métier apprend
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 
@@ -81,12 +84,47 @@ export function validerVocabulaire(V) {
     if (!Array.isArray(p.specialite) || p.specialite.length < 1 || p.specialite.length > 4) err.push("profil " + p.nom + " : une spécialité compte d’un à quatre domaines");
     else for (const d of p.specialite) if (!domaines.has(d)) err.push("profil " + p.nom + " : domaine inconnu « " + d + " »");
     if (new Set(p.specialite || []).size !== (p.specialite || []).length) err.push("profil " + p.nom + " : un domaine figure deux fois");
+    // ce que ce métier apprend : un domaine nouveau, des notions aux noms neufs, chacune appuyée sur deux notions déjà acquises
+    const sv = p.savoir;
+    if (!sv) continue;
+    if (!sv.nom || !sv.complement || !Array.isArray(sv.notions)) { err.push("profil " + p.nom + " : savoir mal écrit"); continue; }
+    if (sv.nom.length > 16) err.push("profil " + p.nom + " : nom de savoir trop long : " + sv.nom);
+    if (nomsDomaines.has(plat(sv.nom))) err.push("profil " + p.nom + " : « " + sv.nom + " » est déjà " + nomsDomaines.get(plat(sv.nom)));
+    if (vus.has(plat(sv.nom))) err.push("profil " + p.nom + " : « " + sv.nom + " » est déjà une notion (" + vus.get(plat(sv.nom)) + ")");
+    nomsDomaines.set(plat(sv.nom), "le savoir " + sv.nom);
+    if (sv.notions.length !== V.parDomaine) err.push("savoir " + sv.nom + " : il faut " + V.parDomaine + " notions, il y en a " + sv.notions.length);
+    const avant = new Set();
+    for (const t of sv.notions) {
+      const l = V.lireSavoir(t);
+      if (!l) { err.push("savoir " + sv.nom + " : notion mal écrite « " + t + " »"); continue; }
+      const k = plat(l.nom);
+      if (!l.nom || /[\s×,·—–;:()«»"~<+]/.test(l.nom)) err.push("savoir " + sv.nom + " : nom de notion mal formé « " + l.nom + " »");
+      if (l.nom.length > 13) err.push("savoir " + sv.nom + " : « " + l.nom + " » est trop long (" + l.nom.length + " caractères)");
+      if (vus.has(k)) err.push("savoir " + sv.nom + " : « " + l.nom + " » figure déjà dans " + vus.get(k));
+      if (nomsDomaines.has(k)) err.push("savoir " + sv.nom + " : « " + l.nom + " » est aussi " + nomsDomaines.get(k));
+      if (reserves.has(k)) err.push("savoir " + sv.nom + " : « " + l.nom + " » est un mot que la page emploie pour décrire la maquette");
+      vus.set(k, "le savoir " + sv.nom);
+      if (l.appuis[0].domaine === l.appuis[1].domaine && l.appuis[0].notion === l.appuis[1].notion) err.push("savoir " + sv.nom + " : « " + l.nom + " » s’appuie deux fois sur la même notion");
+      for (const a of l.appuis) {
+        if (a.domaine === null) { if (!avant.has(a.notion)) err.push("savoir " + sv.nom + " : « " + l.nom + " » s’appuie sur « " + a.notion + " », qui n’est pas apprise avant elle"); }
+        else if (!(p.specialite || []).includes(a.domaine)) err.push("savoir " + sv.nom + " : « " + l.nom + " » s’appuie sur " + a.domaine + ", qui n’est pas de la spécialité");
+        else if (!domaines.has(a.domaine) || !domaines.get(a.domaine).d.notions.includes(a.notion)) err.push("savoir " + sv.nom + " : « " + a.notion + " » n’est pas une notion du domaine " + a.domaine);
+      }
+      avant.add(l.nom);
+      nb++;
+    }
+    // chaque domaine de la spécialité doit porter au moins un appui : le savoir tient à toute la spécialité
+    for (const d of p.specialite || []) if (!sv.notions.some((t) => { const l = V.lireSavoir(t); return l && l.appuis.some((a) => a.domaine === d); })) err.push("savoir " + sv.nom + " : aucune notion ne s’appuie sur " + d);
   }
+  // ---- les compléments : chaque domaine a le sien ----
+  for (const d of domaines.keys()) if (!(V.complements || {})[d]) err.push("pas de complément pour le domaine " + d);
+  for (const d of Object.keys(V.complements || {})) if (!domaines.has(d)) err.push("complément pour un domaine inconnu : " + d);
+  const nbSavoirs = (V.profils || []).filter((p) => p.savoir).length;
   const charge = [...parNotion].sort((a, b) => b[1] - a[1]);
   if (charge.length && charge[0][1] > 4) err.push("une notion porte plus de quatre liens : " + charge.filter((x) => x[1] > 4).map((x) => x[0] + " (" + x[1] + ")").join(", "));
   const nbBase = liens.filter((l) => l.base).length, degres = [...domaines.values()].map((x) => x.base.length + x.rapp.length);
   return { err, domaines,
-    bilan: V.familles.length + " familles · " + V.familles.reduce((a, f) => a + f.domaines.length, 0) + " domaines · " + nb + " notions · " + nbBase + " liens de base · " + (liens.length - nbBase) + " rapprochements · de " + Math.min(...degres) + " à " + Math.max(...degres) + " liens par domaine · nom le plus long : " + long + " (" + long.length + ")" };
+    bilan: V.familles.length + " familles · " + V.familles.reduce((a, f) => a + f.domaines.length, 0) + " domaines · " + nb + " notions (" + (nb - nbSavoirs * V.parDomaine) + " dans la carte, " + nbSavoirs * V.parDomaine + " dans " + nbSavoirs + " savoirs) · " + nbBase + " liens de base · " + (liens.length - nbBase) + " rapprochements · de " + Math.min(...degres) + " à " + Math.max(...degres) + " liens par domaine · nom le plus long : " + long + " (" + long.length + ")" };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
@@ -102,6 +140,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     for (const d of p.specialite) { const x = domaines.get(d); if (!x) continue; for (const l of x.base) if (!dedans.has(l.dom)) base.add(l.dom); for (const l of x.rapp) if (!dedans.has(l.dom)) rapp.add(l.dom); }
     for (const d of base) rapp.delete(d);
     console.log("\n" + p.nom + " — sa spécialité : " + p.specialite.join(", ") + "\n   alentours, par un lien de base (" + base.size + ") : " + [...base].join(", ") + "\n   alentours, par un rapprochement (" + rapp.size + ") : " + ([...rapp].join(", ") || "aucun"));
+    if (p.savoir) console.log("   sa spécialité lui apprend (" + p.savoir.nom + ") : " + p.savoir.notions.map((t) => { const l = V.lireSavoir(t); return l.nom + " (" + l.appuis.map((a) => a.notion).join(" + ") + ")"; }).join(" ; "));
   }
   if (err.length) { console.error("\nCarte invalide :\n - " + err.join("\n - ")); process.exit(1); }
   console.log("carte valide");

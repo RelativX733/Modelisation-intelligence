@@ -12,6 +12,13 @@
    Entre deux domaines, seules quelques liaisons sont possibles, et le système
    ne sait pas lesquelles.
 
+   Qui pense ? Un généraliste, dont les besoins couvrent tous les domaines, ou
+   un spécialiste, dont les besoins reviennent à sa spécialité. Un métier
+   apprend aussi des notions que les autres n'ont pas : celui qui le pratique
+   les acquiert une à une. Chacune tient à deux notions qu'il a déjà, et fait
+   naître des besoins qui ne se voient que chez lui. Ensemble, elles forment
+   un domaine nouveau.
+
    Un système : un réseau de voies de largeur variable. À chaque pas, il traite
    une pensée, et une part de son activité reste libre :
 
@@ -31,7 +38,9 @@
                        Un rapprochement qui ne peut pas se faire directement peut
                        donner naissance à une notion nouvelle : elle réunit les
                        notions rapprochées, fait le pont entre elles, et d'autres
-                       notions peuvent ensuite s'y relier.
+                       notions peuvent ensuite s'y relier. Deux notions créées
+                       et gardées entre les deux mêmes domaines forment à leur
+                       tour un domaine nouveau.
      R8 réserve        se souvenir des liaisons trouvées, des voies fermées et des
                        idées qui n'ont pas encore servi
      R11 ébullition    une jauge de 0 à 100 lit l'activité qui cherche et qui
@@ -99,9 +108,12 @@
       indices: 6,                  // nombre moyen d'indices par besoin annoncé
       fiabilite: 0.7,              // part des indices qui annoncent un vrai besoin à venir
       // ---- qui pense : un généraliste, à qui l'on demande de tout, ou un spécialiste ----
-      profil: null,                // null : un généraliste, dont les besoins se répartissent entre tous les domaines. Sinon { specialite: [domaines] } : les deux ou trois domaines où ses pensées reviennent le plus ; les domaines qu'un lien de la carte leur réunit forment ses alentours
+      profil: null,                // null : un généraliste, dont les besoins se répartissent entre tous les domaines. Sinon { specialite: [domaines] } : les deux ou trois domaines où ses pensées reviennent le plus ; les domaines qu'un lien de la carte leur réunit forment ses alentours. Un profil peut porter un savoir ({ appuis }, tel que la carte le donne) : ce que ce métier apprend
       specialisation: 0.7,         // avec un profil : part des besoins qui tiennent à la spécialité ; les autres naissent n'importe où, comme chez un généraliste. À 0, il pense comme un généraliste, et le profil ne sert qu'à dire où l'on regarde
       partSpecialite: 0.55,        // parmi les besoins qui tiennent à la spécialité, part de ceux qui naissent dans ses domaines mêmes ; les autres naissent dans ses alentours
+      // ---- ce qu'un métier apprend : des notions à lui, que les autres n'ont pas ----
+      apprentissage: 1,            // avec un profil qui porte un savoir : ce qu'il faut de pratique, en tours, pour apprendre une notion de plus. La pratique est la part de chaque pensée qui tient à la spécialité : une pensée toute de la spécialité compte pour un pas, une pensée d'ailleurs pour rien. 0 : il n'apprend rien, et ses notions sont celles de tout le monde
+      besoinsParNotion: 3,         // une notion apprise fait naître N besoins : des pensées qui la réunissent à ses deux appuis et à d'autres notions du métier
     },
     systeme: {
       prixLargeur: 0.133,          // R4 : effort payé par tour pour une unité de largeur gardée
@@ -122,6 +134,7 @@
       creation: 0.3,               // R6 : chance qu'un rapprochement impossible à faire directement donne naissance à une notion nouvelle
       creationParTatonnement: true,    // le tâtonnement crée aussi : à force de buter sur une articulation qui revient, une notion se forme (faux : seules l'exploration et la divagation créent)
       articulation: true,          // une idée qui reçoit ses deux premières travées s'articule aussitôt, si cela vaut la peine, avec les autres notions dont elle est née (faux : elle naît simple pont entre deux notions)
+      domainesNouveaux: true,      // R6 : deux notions créées et gardées entre les deux mêmes domaines forment un domaine nouveau. Elles partagent alors une unité : elles peuvent être reliées entre elles, leurs liaisons mutuelles sont connues, et le système se demande une fois si elles vont ensemble (faux : chaque notion créée reste seule)
       // ---- couche 1 : stabiliser ce qui a fait ses preuves ----
       consolidation: true,         // R3 : une voie qui a beaucoup servi devient solide ; elle s'érode moins vite et passe moins souvent en revue
       // ---- couche 3 : la régulation ----
@@ -227,31 +240,50 @@
     // La carte dit quels domaines sont liés, et par quelles notions. Si l'on n'en donne pas, le monde en tire une au hasard.
     const carte = p.carte || carteAuHasard(p.domaines, p.parDomaine, graine, p);
     p.carte = null; p.domaines = carte.D;                              // la carte est gardée dans le monde (m.carte), pas dans ses réglages
-    const D = carte.D, P = p.parDomaine, n = D * P;
-    const m = { graine, p, n, D, P, r, carte, t: 0, dom: new Int16Array(n), pos: [], centres: [], relations: [], ponts: [], voisins: [], apparentes: [], deuxPas: [], moyeu: new Int32Array(D), routesDepart: [], taches: [], actives: [], attente: [], foyer: 0,
-      cumul: null, cumulFoyer: null, cumulT: -1, prochainId: 1, naissances: 0, morts: 0 };
+    const DP = carte.D, P = p.parDomaine, nP = DP * P;                 // les domaines et les notions de la carte : ce que tout le monde a
+    // Ce qu'un métier apprend. Un profil peut porter un savoir : des notions à lui, qui forment un domaine de plus. Personne
+    // ne les a au départ ; celui qui pratique les apprend une à une. Ce domaine est rangé après ceux de la carte, et rien de
+    // ce qui le concerne n'est tiré du hasard du monde (il a le sien, rs) : avec ou sans savoir, les notions de la carte
+    // sont les mêmes, à la même place, portées par les mêmes unités.
+    const spe = p.profil && Array.isArray(p.profil.specialite) ? [...new Set(p.profil.specialite)].filter((k) => Number.isInteger(k) && k >= 0 && k < DP) : [];
+    const sv = p.profil && p.profil.savoir && Array.isArray(p.profil.savoir.appuis) && p.profil.savoir.appuis.length && spe.length && p.specialisation > 0 && p.apprentissage > 0 ? p.profil.savoir : null;
+    const D = DP + (sv ? 1 : 0), n = D * P, rs = hasard(graine * 40503 + 131);
+    const m = { graine, p, n, D, P, DP, nP, r, carte, t: 0, dom: new Int16Array(n), pos: [], centres: [], relations: [], ponts: [], voisins: [], apparentes: [], deuxPas: [], moyeu: new Int32Array(D), routesDepart: [], taches: [], actives: [], attente: [], foyer: 0,
+      cumul: null, cumulFoyer: null, cumulT: -1, prochainId: 1, naissances: 0, morts: 0,
+      tenue: new Uint8Array(n).fill(1),                                // les notions que celui qui pense a déjà : toutes celles de la carte ; celles d'un savoir, une fois apprises
+      savoir: sv ? { domaine: DP, base: nP, total: 0, appuis: [], attaches: spe, apprises: 0, pratique: 0, seuil: Infinity, dates: [] } : null };
     // les domaines sont répartis sur une sphère ; les notions d'un domaine entourent son carrefour
-    const R = 2.9 * Math.sqrt(D), or = Math.PI * (3 - Math.sqrt(5));
+    const R = 2.9 * Math.sqrt(DP), or = Math.PI * (3 - Math.sqrt(5));
     m.rayon = R;
-    for (let k = 0; k < D; k++) {
-      const y = D > 1 ? 1 - (2 * (k + 0.5)) / D : 0, ray = Math.sqrt(1 - y * y), th = or * k;
+    for (let k = 0; k < DP; k++) {
+      const y = DP > 1 ? 1 - (2 * (k + 0.5)) / DP : 0, ray = Math.sqrt(1 - y * y), th = or * k;
       m.centres.push([Math.cos(th) * ray * R, y * R * 0.72, Math.sin(th) * ray * R]);
+    }
+    if (sv) {                                                          // le savoir se tient au-dessus des domaines de la spécialité, entre eux
+      const c = [0, 0, 0];
+      for (const k of spe) { c[0] += m.centres[k][0]; c[1] += m.centres[k][1] / 0.72; c[2] += m.centres[k][2]; }
+      let norme = Math.hypot(c[0], c[1], c[2]);
+      if (norme < 1e-6) { const q = m.centres[spe[0]]; c[0] = q[0]; c[1] = q[1] / 0.72; c[2] = q[2]; norme = Math.hypot(c[0], c[1], c[2]) || 1; }
+      const alt = R + 4.6;
+      m.centres.push([(c[0] / norme) * alt, (c[1] / norme) * alt * 0.72, (c[2] / norme) * alt]);
     }
     // La centralité : dans chaque domaine, les notions ont un rang, tiré au hasard, du plus central au moins central.
     // Le poids d'une notion vaut 1 / rang^centralite : les pensées la prennent d'autant plus volontiers ; et, dans une pensée,
     // les autres notions s'articulent à elle plus volontiers encore (1 / rang^(centralite × attrait)).
     m.cen = new Float64Array(n); m.att = new Float64Array(n); m.rang = new Int16Array(n); m.deRang = new Int32Array(n);   // deRang : la notion qui a tel rang dans tel domaine
-    for (let k = 0; k < D; k++) {
+    for (let k = 0; k < DP; k++) {
       const ordre = Array.from({ length: P }, (_, q) => q);
       for (let x = P - 1; x > 0; x--) { const y = Math.floor(r() * (x + 1)), t = ordre[x]; ordre[x] = ordre[y]; ordre[y] = t; }
       for (let x = 0; x < P; x++) { const i = k * P + ordre[x], c0 = Math.max(0, p.centralite); m.rang[i] = x + 1; m.deRang[k * P + x] = i; m.cen[i] = 1 / Math.pow(x + 1, c0); m.att[i] = 1 / Math.pow(x + 1, c0 * Math.max(0, p.attrait)); }
     }
+    // Dans un savoir, le rang est l'ordre où les notions s'apprennent : les premières sont celles sur lesquelles les autres s'appuient.
+    if (sv) for (let x = 0; x < P; x++) { const i = nP + x, c0 = Math.max(0, p.centralite); m.rang[i] = x + 1; m.deRang[i] = i; m.cen[i] = 1 / Math.pow(x + 1, c0); m.att[i] = 1 / Math.pow(x + 1, c0 * Math.max(0, p.attrait)); }
     for (let k = 0; k < D; k++) for (let q = 0; q < P; q++) {
-      const i = k * P + q, c = m.centres[k];
+      const i = k * P + q, c = m.centres[k], tir = k < DP ? r : rs;
       m.dom[i] = k;
       if (m.rang[i] === 1) m.pos[i] = c.slice();                      // la notion la plus centrale est au milieu de son domaine
       else {
-        const u = 2 * r() - 1, a = 2 * Math.PI * r(), s = Math.sqrt(1 - u * u), rr = 1.25 + 0.75 * r();
+        const u = 2 * tir() - 1, a = 2 * Math.PI * tir(), s = Math.sqrt(1 - u * u), rr = 1.25 + 0.75 * tir();
         m.pos[i] = [c[0] + rr * s * Math.cos(a), c[1] + rr * u * 0.8, c[2] + rr * s * Math.sin(a)];
       }
     }
@@ -290,7 +322,7 @@
     // Dans un domaine, les routes de départ forment une étoile autour d'un moyeu, et un anneau entre les autres notions.
     // Le moyeu est la notion la plus centrale du domaine : c'est autour d'elle que ce savoir est organisé. (Avec
     // depart = "quelconque", c'est une notion prise sans égard à la centralité : au système, alors, de se réorganiser.)
-    for (let k = 0; k < D; k++) {
+    for (let k = 0; k < DP; k++) {
       const moyeu = p.depart === "quelconque" ? k * P : m.deRang[k * P], autres = [], routes = [];
       for (let x = 0; x < P; x++) { const i = p.depart === "quelconque" ? k * P + x : m.deRang[k * P + x]; if (i !== moyeu) autres.push(i); }
       for (const i of autres) routes.push([moyeu, i]);
@@ -298,6 +330,7 @@
       if (autres.length === 2) routes.push([autres[0], autres[1]]);
       m.moyeu[k] = moyeu; m.routesDepart.push(routes);
     }
+    if (sv) { m.moyeu[DP] = nP; m.routesDepart.push([]); }             // un savoir n'a aucune route au départ : il n'est pas encore appris
     // Les représentations : chaque notion est portée par quelques unités à elle. La première est commune à tout son
     // domaine, les autres sont tirées parmi celles du domaine. Deux notions qu'un lien de la carte réunit portent en plus
     // une unité l'une de l'autre : elles ont quelque chose en commun. Deux notions qui partagent une unité peuvent être
@@ -306,33 +339,49 @@
     const uD = Math.max(2, p.unitesParDomaine), kU = Math.max(2, Math.min(p.unitesParNotion, uD));
     m.uD = uD; m.kU = kU; m.unites = new Array(n);
     for (let i = 0; i < n; i++) {
-      const d = m.dom[i], l = [d * uD];
-      while (l.length < kU) { const u = d * uD + 1 + Math.floor(r() * (uD - 1)); if (!l.includes(u)) l.push(u); }
+      const d = m.dom[i], l = [d * uD], tir = i < nP ? r : rs;
+      while (l.length < kU) { const u = d * uD + 1 + Math.floor(tir() * (uD - 1)); if (!l.includes(u)) l.push(u); }
       m.unites[i] = l;
     }
     const propres = (i) => m.unites[i].filter((u) => Math.floor(u / uD) === m.dom[i] && u % uD !== 0);      // ses unités à elle, hors celle que tout son domaine partage
-    const emprunter = (i, j) => { const src = propres(j); if (!src.length) return; const u = src[Math.floor(r() * src.length)]; if (!m.unites[i].includes(u)) m.unites[i].push(u); };
+    const emprunter = (i, j, tir) => { const src = propres(j); if (!src.length) return; const u = src[Math.floor((tir || r)() * src.length)]; if (!m.unites[i].includes(u)) m.unites[i].push(u); };
     for (const q of m.relations) for (let x = 0; x < p.echange; x++) { emprunter(q.i, q.j); emprunter(q.j, q.i); }
+    // Le savoir : chaque notion y tient à ses deux appuis comme deux notions qu'un lien de base réunit. Elle porte une unité
+    // de chacun, et chacun une des siennes : c'est autour d'eux que d'autres liaisons seront possibles, une fois la notion
+    // apprise. Un appui est une notion de la spécialité, ou une notion du savoir apprise avant elle.
+    if (sv) {
+      const S = m.savoir, K = S.domaine;
+      S.total = Math.min(P, sv.appuis.length);
+      const resoudre = (a, x) => (a && a[0] >= 0 && a[0] < DP ? m.deRang[a[0] * P + Math.min(P, Math.max(1, a[1] | 0)) - 1] : a && a[1] >= 1 && a[1] <= x ? S.base + (a[1] | 0) - 1 : m.deRang[spe[0] * P]);
+      for (let x = 0; x < S.total; x++) {
+        const z = S.base + x, l = [...new Set((sv.appuis[x] || []).slice(0, 2).map((a) => resoudre(a, x)))];
+        if (!l.length) l.push(m.deRang[spe[0] * P]);
+        S.appuis.push(l);
+        for (const a of l) { for (let y = 0; y < p.echange; y++) { emprunter(z, a, rs); emprunter(a, z, rs); } m.pontSet.add(a < z ? a * n + z : z * n + a); }
+      }
+      for (let i = nP; i < n; i++) m.tenue[i] = 0;                       // rien n'en est appris au départ
+    }
     for (let i = 0; i < n; i++) m.unites[i].sort((a, b) => a - b);
     // Combien de besoins habituels ? Autant qu'il en faut pour demander le trafic voulu : des pensées plus amples sont donc
     // moins nombreuses. Un tour : le nombre de pas pour que chaque besoin habituel revienne une fois en moyenne.
     const pT = D > 1 ? p.partTransversale : 0;
     m.articulationsParBesoin = (1 - pT) * articulationsDe(p, ampleurMoyenne(p, P)) + pT * articulationsDe(p, ampleurMoyenne(p, 99));
-    const total = Math.max(2, Math.round((n * p.trafic) / m.articulationsParBesoin));
+    const total = Math.max(2, Math.round((nP * p.trafic) / m.articulationsParBesoin));      // le trafic voulu porte sur les notions de la carte : un savoir fera naître ses besoins en plus
     m.transversales = D > 1 ? Math.max(1, Math.round(total * pT)) : 0;
     m.internes = Math.max(1, total - m.transversales);
     m.habituelles = m.internes + m.transversales;
     m.tour = Math.max(1, m.habituelles / (1 - p.nouveaute));
+    if (m.savoir) m.savoir.seuil = p.apprentissage * m.tour;
     // les besoins de départ, d'âges variés, répartis entre tous les domaines : les naissances et les disparitions s'étalent dès le début
-    let saut = Math.max(1, Math.round(D * 0.618));
+    let saut = Math.max(1, Math.round(DP * 0.618));
     const pgcd = (a, b) => (b ? pgcd(b, a % b) : a);
-    while (pgcd(saut, D) !== 1) saut++;
+    while (pgcd(saut, DP) !== 1) saut++;
     if (m.profil) {                                                    // un spécialiste : ses besoins naissent là où son profil les porte
       for (let x = 0; x < m.internes; x++) { const k = domaineAuHasard(m); naitre(m, k, true, -r()); }
       for (let x = 0; x < m.transversales; x++) { const k = domaineAuHasard(m); naitre(m, k, false, -r()); }
     } else {
-      for (let x = 0; x < m.internes; x++) naitre(m, (x * saut) % D, true, -r());
-      for (let x = 0; x < m.transversales; x++) naitre(m, (x * saut + (D >> 1)) % D, false, -r());
+      for (let x = 0; x < m.internes; x++) naitre(m, (x * saut) % DP, true, -r());
+      for (let x = 0; x < m.transversales; x++) naitre(m, (x * saut + (DP >> 1)) % DP, false, -r());
     }
     majDemande(m);
     return m;
@@ -344,12 +393,13 @@
      rapprochement. Sinon il naît n'importe où. Sans profil, ou à spécialisation nulle, `profil` est vide : les tirages sont
      ceux d'un généraliste. */
   function profilDe(m, profil, specialisation, partSpecialite) {
-    const D = m.D, zone = new Uint8Array(D);
+    const D = m.DP, zone = new Uint8Array(m.D);
     const sp = profil && Array.isArray(profil.specialite) ? [...new Set(profil.specialite)].filter((k) => Number.isInteger(k) && k >= 0 && k < D) : [];
     if (!sp.length) return { zone, profil: null };
     const autour = new Float64Array(D);
     let totA = 0;
     for (const k of sp) zone[k] = 2;
+    if (m.savoir) zone[m.savoir.domaine] = 2;                          // ce que son métier lui apprend est de sa spécialité
     for (const k of sp) for (const x of m.apparentes[k]) if (zone[x.d] !== 2) { zone[x.d] = 1; autour[x.d] += x.w; totA += x.w; }
     const s = Math.max(0, Math.min(1, specialisation == null ? 0 : specialisation)), c = totA > 0 ? Math.max(0, Math.min(1, partSpecialite == null ? 0.55 : partSpecialite)) : 1;
     if (!(s > 0)) return { zone, profil: null };
@@ -361,9 +411,9 @@
   /* Un domaine pris au hasard : n'importe lequel pour un généraliste ; pour un spécialiste, selon son profil. */
   function domaineAuHasard(m) {
     const x = m.r();
-    if (!m.profil) return Math.floor(x * m.D);
-    const c = m.profil.cumul, cible = x * c[m.D - 1];
-    let lo = 0, hi = m.D - 1;
+    if (!m.profil) return Math.floor(x * m.DP);
+    const c = m.profil.cumul, cible = x * c[m.DP - 1];
+    let lo = 0, hi = m.DP - 1;
     while (lo < hi) { const mid = (lo + hi) >> 1; if (c[mid] > cible) hi = mid; else lo = mid + 1; }
     return lo;
   }
@@ -392,6 +442,7 @@
   /* Une liaison directe entre deux notions du monde est-elle possible ? Dans un domaine, toujours : toutes ses notions partagent une unité.
      Entre deux domaines, seulement si les deux notions partagent une unité, ce qui n'arrive qu'entre domaines proches. */
   function possible(m, i, j) {
+    if (!m.tenue[i] || !m.tenue[j]) return false;                     // une notion d'un savoir pas encore apprise n'existe pas pour celui qui pense
     if (m.dom[i] === m.dom[j]) return true;
     const a = i < j ? i : j, b = i < j ? j : i;
     return m.pontSet.has(a * m.n + b) || communes(m.unites[a], m.unites[b]) > 0;
@@ -587,6 +638,53 @@
     m.taches.push(q);
     return q;
   }
+  /* Un besoin né d'une notion apprise : une pensée du métier, que seul celui qui a cette notion peut avoir. Elle réunit la
+     notion, ses deux appuis, puis d'autres notions : celles de la spécialité, ou celles du savoir déjà apprises (qui pèsent
+     selon ce qui en est appris). La notion apprise s'y articule avec ses deux appuis ; le reste se tisse comme dans toute
+     pensée. À sa naissance la notion vient d'être apprise : le besoin apparaît aussitôt, et monte peu à peu. Son successeur,
+     lui, s'annonce par des indices, comme tout besoin entre domaines. */
+  function naitreSavoir(m, z, annonce) {
+    const p = m.p, r = m.r, T = m.tour, S = m.savoir, P = m.P;
+    const nb = ampleurAuHasard(m, 99), ap = S.appuis[z - S.base], notions = [z].concat(ap), pris = new Set(notions), autres = [];
+    for (let vides = 0; notions.length + autres.length < nb && vides < 8; ) {
+      let tir = r() * (S.attaches.length + S.apprises / P), k = S.domaine;
+      for (const d of S.attaches) { tir -= 1; if (tir <= 0) { k = d; break; } }
+      const base = k * P;
+      let tot = 0;
+      for (let q = 0; q < P; q++) if (m.tenue[base + q] && !pris.has(base + q)) tot += m.cen[base + q];
+      if (!(tot > 0)) { vides++; continue; }
+      let t2 = r() * tot, choisi = -1;
+      for (let q = 0; q < P; q++) { const i = base + q; if (!m.tenue[i] || pris.has(i)) continue; choisi = i; t2 -= m.cen[i]; if (t2 <= 0) break; }
+      pris.add(choisi); autres.push(choisi);
+    }
+    autres.sort((a, b) => m.dom[a] - m.dom[b]);                       // domaine par domaine, comme dans toute pensée
+    for (const i of autres) notions.push(i);
+    const charnieres = ap.map((a) => [z, a]), liens = tisser(m, notions, charnieres), domaines = [...new Set(notions.map((i) => m.dom[i]))];
+    const vie = p.vie * T * (0.5 + r()), poids = 0.5 + r();
+    const q = { id: m.prochainId++, notions, liens, charnieres, dmax: degreMax(liens), a: notions[0], b: notions[notions.length - 1], domaines, interne: false, domaine: S.domaine, savoir: z, zone: zoneDe(m, domaines), poids, vie, naissance: m.t, fin: 0, annonce: m.t, relance: false };
+    if (annonce) q.naissance = m.t + p.annonce * T;
+    q.fin = q.naissance + vie;
+    m.naissances++;
+    m.taches.push(q);
+    return q;
+  }
+  /* La pratique. Chaque pensée demandée compte pour la part de ses notions qui tient à la spécialité (ses domaines, et ce
+     qui est déjà appris du métier). Quand il s'en est accumulé assez, la notion suivante du savoir est apprise : le monde
+     l'annonce (ev.apprises) et fait naître les besoins qui vont avec. Rien ici ne dépend du système : deux systèmes placés
+     devant le même monde apprennent les mêmes notions, aux mêmes moments. */
+  function pratiquer(m, ev) {
+    const S = m.savoir, L = ev.tache.notions;
+    let nb = 0;
+    for (let x = 0; x < L.length; x++) if (m.zone[m.dom[L[x]]] === 2) nb++;
+    S.pratique += nb / L.length;
+    while (S.apprises < S.total && S.pratique >= S.seuil * (S.apprises + 1)) {
+      const z = S.base + S.apprises++;
+      m.tenue[z] = 1; S.dates.push(m.t);
+      (ev.apprises || (ev.apprises = [])).push(z);
+      for (let x = 0; x < Math.round(m.p.besoinsParNotion); x++) naitreSavoir(m, z, false);
+      m.cumulT = -1;                                                  // la demande vient de changer
+    }
+  }
   /* Le poids d'un besoin à l'instant t : il monte pendant le premier dixième de sa vie, décline pendant le dernier. */
   function poidsDe(q, t) {
     if (t < q.naissance || t >= q.fin) return 0;
@@ -601,7 +699,7 @@
   function majDemande(m) {
     const t = m.t;
     // successions : un besoin en fin de vie fait annoncer son remplaçant, pour qu'il naisse quand l'autre s'éteint
-    for (const q of m.taches) if (!q.relance && t >= q.fin - (q.interne ? 0 : m.p.annonce * m.tour)) { q.relance = true; naitre(m, q.domaine, q.interne, null); }
+    for (const q of m.taches) if (!q.relance && t >= q.fin - (q.interne ? 0 : m.p.annonce * m.tour)) { q.relance = true; if (q.savoir != null) naitreSavoir(m, q.savoir, true); else naitre(m, q.domaine, q.interne, null); }
     for (let x = m.taches.length - 1; x >= 0; x--) if (t >= m.taches[x].fin) { m.taches.splice(x, 1); m.morts++; }
     m.actives = []; m.attente = []; m.cumul = [];
     let s = 0;
@@ -641,14 +739,15 @@
       if (!liste.length) ev.tache = demandeInedite(m);
       else {
         const q = tirerDans(liste, cumul, r() * cumul[cumul.length - 1]);
-        ev.tache = { notions: q.notions, liens: q.liens, dmax: q.dmax, nd: q.domaines.length, a: q.a, b: q.b, type: q.interne ? "interne" : m.t - q.naissance < DEFAUTS.regles.jeune * T ? "recente" : "transversale", id: q.id, focal, zone: q.zone };
+        ev.tache = { notions: q.notions, liens: q.liens, dmax: q.dmax, nd: q.domaines.length, a: q.a, b: q.b, type: q.interne ? "interne" : m.t - q.naissance < DEFAUTS.regles.jeune * T ? "recente" : "transversale", id: q.id, focal, zone: q.zone, savoir: q.savoir == null ? -1 : q.savoir };
       }
     }
+    if (m.savoir) pratiquer(m, ev);                                   // ce que cette pensée apprend du métier
     m.t++;
     return ev;
   }
   function paireAuHasard(m) {
-    for (;;) { const a = Math.floor(m.r() * m.n), b = Math.floor(m.r() * m.n); if (m.dom[a] !== m.dom[b]) return a < b ? [a, b] : [b, a]; }
+    for (;;) { const a = Math.floor(m.r() * m.nP), b = Math.floor(m.r() * m.nP); if (m.dom[a] !== m.dom[b]) return a < b ? [a, b] : [b, a]; }
   }
 
   /* ==========================================================================
@@ -672,7 +771,9 @@
       creations: { tatonnement: 0, exploration: 0, divagation: 0, indice: 0 }, gardees: { tatonnement: 0, exploration: 0, divagation: 0, indice: 0 },   // notions créées, et parmi elles celles qui ont reçu des voies
       effaces: 0, idees: 0, ideesReliees: 0, parIdee: 0, effortCreation: 0, ponts: 0, articulations: 0,   // idées oubliées · idées en mémoire et idées reliées (cumul par pas) · demandes passées par une idée
       marches: 0, oublis: 0, reexamens: 0, chantiers: 0, chantiersTermines: 0, fermetures: 0, elaguees: 0, improvisations: 0, projections: 0,
-      calibrations: 0, renoncements: 0, dose: 0, effortCarrefours: 0, satures: 0, pleins: 0 };   // … · effort dû à la charge des carrefours · notions chargées au-delà de leur capacité, et notions qui ne peuvent plus élargir leurs voies (cumuls par pas)              // vérifications de projections · paires de domaines où il a cessé de chercher · dose (cumul par pas)
+      calibrations: 0, renoncements: 0, dose: 0, effortCarrefours: 0, satures: 0, pleins: 0,
+      apprises: 0, effortApprentissage: 0, parSavoir: [0, 0, 0],   // ce qu'un métier apprend : notions apprises, effort pour les relier à leurs appuis ; l'effort, les articulations et le nombre des pensées nées d'une notion apprise
+      domainesNes: 0, domainesDissous: 0, domaines: 0 };           // les domaines nés des créations : formés, défaits, et présents (cumul par pas)   // … · effort dû à la charge des carrefours · notions chargées au-delà de leur capacité, et notions qui ne peuvent plus élargir leurs voies (cumuls par pas)              // vérifications de projections · paires de domaines où il a cessé de chercher · dose (cumul par pas)
   }
   function creerSysteme(monde, options, regles, graine) {
     const o = Object.assign({}, DEFAUTS.systeme, options || {}), g = Object.assign({}, DEFAUTS.regles, regles || {}), n = monde.n, T = monde.tour;
@@ -680,7 +781,10 @@
     const s = { monde, o, g, n, N, T, t: 0, r: hasard((graine || monde.graine) * 7919 + 13),
       crees: [], cree: new Map(), places: [], nbNoeuds: n,    // les notions créées : leur liste, leur fiche, les places libérées
       pontDe: new Map(), reliees: [], selIdee: 0,             // (i, j) → l'idée née de ce rapprochement · les idées qui ont une voie
-      visee: o.plafond * n, margeV: -1,                       // largeur totale visée (règles autres que « juste »), et ce que rapporte la dernière unité de largeur, lissé
+      noms: new Map(),                                        // (notion qui donne son nom, domaine d'en face) → l'idée qui porte ce nom
+      groupes: new Map(), nbDomaines: 0, uniteLibre: monde.D * monde.uD, aPeser: [],   // les notions créées et gardées, par paire de domaines d'origine ; à deux, elles forment un domaine nouveau, qui a son unité · les liaisons à juger entre elles
+      appris: new Uint8Array(monde.savoir ? monde.P : 0), apprises: 0,    // ce que le système a appris du métier
+      visee: o.plafond * (monde.savoir ? monde.nP : n), margeV: -1,                       // largeur totale visée (règles autres que « juste »), et ce que rapporte la dernière unité de largeur, lissé
       confirmees: new Map(),                                  // les demandes vues au moins deux fois : celles sur lesquelles on compte
       version: 0,                                             // augmente à chaque chantier ouvert : date les coûts projetés gardés en mémoire
       // ---- couche 3 : l'état des régulateurs ----
@@ -711,7 +815,7 @@
       cible: new Float64Array(cap), reste: new Float64Array(cap),                          // chantier : largeur visée, largeur restant à construire
       depuis: new Float64Array(cap).fill(-1e12),   // pas où la voie est apparue sur la carte
       evalT: new Float64Array(cap).fill(-1e12),    // dernière projection
-      origine: new Uint8Array(cap),                // 0 réseau de départ · 2 trouvée · 3 construite par chantier
+      origine: new Uint8Array(cap),                // 0 réseau de départ · 2 trouvée · 3 construite par chantier · 4 apprise avec une notion du métier
       depart: new Uint8Array(cap),
       sol: new Float64Array(cap), solT: new Float64Array(cap),   // R3 : solidité d'une voie (0 à 1), et date de sa mise à jour
       prevu: new Float64Array(cap),                              // métacognition : ce que la projection attendait d'une voie construite, par pas
@@ -728,13 +832,14 @@
       stats: nouvellesStats(), journal: [], dernier: null,
       _dist: new Float64Array(N), _di: new Float64Array(N), _dj: new Float64Array(N), _marque: new Int32Array(N), _fait: new Int32Array(N), _gen: 0, _pred: new Int32Array(N), _predL: new Int32Array(N), _tas: [], _tasD: [] };
     const P = monde.P;
-    for (let k = 0; k < monde.D; k++) {
+    for (let k = 0; k < monde.DP; k++) {                               // les domaines de la carte ; un savoir se construit en l'apprenant
       const base = k * P;
       for (let x = 0; x < P; x++) for (let y = x + 1; y < P; y++) lien(s, base + x, base + y);      // dans un domaine, toutes les liaisons sont connues
       // au départ : une étoile autour du moyeu du domaine, et un anneau entre les autres notions
       for (const q of monde.routesDepart[k]) { const e = lien(s, q[0], q[1]); s.depart[e] = 1; regler(s, e, 1.5); }
     }
     for (const q of monde.ponts) { const e = lien(s, q[0], q[1]); s.depart[e] = q[2] ? 2 : 1; regler(s, e, 2); }      // 2 : la route d'un lien de base
+    if (monde.savoir) for (let x = 0; x < monde.savoir.apprises; x++) apprendre(s, monde.savoir.base + x, true);   // un système placé devant un monde qui a déjà appris tient ces notions d'emblée
     return s;
   }
   function agrandir(s) {
@@ -901,7 +1006,9 @@
 
   /* R4 — la limite : la largeur totale que le système s'autorise. C'est le plafond. Avec une règle autre que
      « au juste prix », un système économe vise moins, tant que sa dernière unité de largeur rapporte moins qu'elle ne coûte. */
-  const plafondDe = (s) => s.o.plafond * s.n;
+  /* Les notions du monde que le système tient : toutes, sauf celles d'un savoir qu'il n'a pas encore apprises. */
+  const tenues = (s) => (s.monde.savoir ? s.monde.nP + s.apprises : s.n);
+  const plafondDe = (s) => s.o.plafond * tenues(s);
   const limite = (s) => (s.o.econome && s.o.prixLargeur > 0 && !auJustePrix(s) ? Math.min(plafondDe(s), s.visee) : plafondDe(s));
   /* Ce qu'une voie pèse aux yeux des règles qui regardent l'usage : ses passages par tour, et sa protection si elle est neuve. */
   const utilite = (s, e) => (usage(s, e) / s.tauU) * s.T + s.g.beta * protection(s, e) + (s.o.consolidation ? 2 * s.g.beta * solidite(s, e) : 0);
@@ -957,7 +1064,7 @@
     s.margeV = s.margeV < 0 ? mu : s.margeV + (mu - s.margeV) * Math.min(1, pas / (g.tauMarge * s.T));
     const r = Math.max(-1, Math.min(1, s.margeV / prixPas(s) - 1));
     const base = r < 0 ? Math.min(s.visee, tot) : Math.max(s.visee, tot);
-    s.visee = Math.max(g.viseeMin * s.n, Math.min(plafondDe(s), base * (1 + (g.rythmeVisee / s.T) * pas * r)));
+    s.visee = Math.max(g.viseeMin * tenues(s), Math.min(plafondDe(s), base * (1 + (g.rythmeVisee / s.T) * pas * r)));
   }
   /* Les limites des carrefours. Traiter : chaque notion compte ses passages récents ; au-delà de sa capacité, chaque passage
      coûte un effort de plus, qui croît comme le cube de la charge. Distribuer : la largeur totale des voies d'une notion
@@ -1149,19 +1256,93 @@
     }
   }
 
+  /* ---- les notions apprises ---- */
+  /* Une notion du métier est apprise : elle entre dans le réseau. Elle tient d'abord à ses deux appuis, par deux sentiers
+     qui, comme les liens de base, ne se fermeront pas : avoir la notion, c'est avoir ces liens. Ils s'élargiront à l'usage.
+     Ses liaisons avec les notions déjà apprises du même savoir sont connues, comme dans tout domaine ; aucune n'a encore de
+     route. Apprendre coûte : il faut construire ces deux sentiers. Tous les systèmes apprennent, même un réseau figé :
+     c'est le monde qui enseigne. */
+  function apprendre(s, z, silence) {
+    const S = s.monde.savoir, x = S ? z - S.base : -1;
+    if (x < 0 || x >= S.total || s.appris[x]) return;
+    s.appris[x] = 1; s.apprises++;
+    for (let y = 0; y < S.total; y++) if (y !== x && s.appris[y]) lien(s, S.base + y, z);
+    for (const a of S.appuis[x]) {
+      const e = lien(s, a, z);
+      s.depart[e] = 2; s.origine[e] = 4;                              // 4 : un lien né avec une notion apprise
+      if (s.w[e] < 1) { if (!silence) s.stats.effortApprentissage += s.g.coutChantier * (1 - s.w[e]); regler(s, e, 1); }
+      s.valeur[e] = 1; s.vT[e] = s.t;                                 // une voie tout juste construite est épargnée un moment
+    }
+    if (silence) return;
+    s.stats.apprises++;
+    eveiller(s, z, 1);                                                // du nouveau : la curiosité s'éveille pour ce domaine
+    s.journal.push({ t: s.t, type: "apprise", i: z, j: -1, info: null }); if (s.journal.length > 80) s.journal.shift();
+  }
+
   /* ---- les notions créées ---- */
   /* Une liaison entre deux notions est-elle possible ? Seulement si elles partagent au moins une unité. Une notion créée
      hérite de quelques unités de ses parents : elle peut donc être reliée à eux et à leurs voisines, et à rien d'autre. */
   const unitesDe = (s, i) => (i < s.n ? s.monde.unites[i] : s.cree.get(i).unites);
-  function possibleS(s, a, b) { return b < s.n ? possible(s.monde, a, b) : communes(unitesDe(s, a), unitesDe(s, b)) > 0; }   // a < b
+  function possibleS(s, a, b) { return b < s.n ? possible(s.monde, a, b) : (a >= s.n || s.monde.tenue[a] === 1) && communes(unitesDe(s, a), unitesDe(s, b)) > 0; }   // a < b
   const aDesVoies = (s, z) => { for (const e of s.adj[z]) if (s.w[e] > 0 || s.reste[e] > 0) return true; return false; };
   /* Une notion créée reçoit une voie : elle est « gardée ». */
   function garder(s, z) {
     const f = s.cree.get(z);
     if (!f) return;
-    if (!f.gardee) { f.gardee = true; s.stats.gardees[f.forme]++; }
+    if (!f.gardee) { f.gardee = true; s.stats.gardees[f.forme]++; if (s.o.domainesNouveaux) rejoindre(s, z); }
     f.utile = s.t;
     if (!s.reliees.includes(z)) s.reliees.push(z);
+  }
+  /* D'où vient une notion créée, pour qu'on puisse la nommer et la ranger. Elle est née du rapprochement de deux notions.
+     « tete » : celle des deux qui lui donne son nom, la moins centrale (c'est elle que le nom distingue le mieux). « face » :
+     l'autre, dont le domaine complète le nom : née de la levure et du caillé, elle est la « levure de fromagerie ». Si une
+     notion créée porte déjà ce nom, les rôles s'échangent ; si celui-là est pris aussi, « doublon » le signale, et le nom
+     précisera l'autre notion. « cleD » : la paire de domaines entre lesquels elle est née ; c'est là qu'un domaine nouveau
+     peut se former. Quand une des deux notions rapprochées est elle-même une notion créée, on remonte à celle qui lui a
+     donné son nom. Le moteur ne connaît pas les noms : il dit seulement de quoi ils sont faits. */
+  const souche = (s, x) => (x < s.n ? x : s.cree.has(x) ? s.cree.get(x).tete : -1);
+  function baptiser(s, f) {
+    const m = s.monde, D = m.D, ra = souche(s, f.i), rb = souche(s, f.j);
+    f.tete = ra; f.face = rb; f.doublon = false; f.cleNom = -1; f.cleD = -1;
+    if (ra < 0 || rb < 0) { f.tete = f.face = ra < 0 ? rb : ra; return; }
+    if (m.rang[rb] > m.rang[ra]) { f.tete = rb; f.face = ra; }
+    let k = f.tete * D + m.dom[f.face];
+    if (s.noms.has(k)) { const t = f.tete; f.tete = f.face; f.face = t; k = f.tete * D + m.dom[f.face]; }
+    if (s.noms.has(k)) { const t = f.tete; f.tete = f.face; f.face = t; f.doublon = true; }
+    else { s.noms.set(k, f.z); f.cleNom = k; }
+    const da = m.dom[ra], db = m.dom[rb];
+    if (da !== db) f.cleD = da < db ? da * D + db : db * D + da;
+  }
+  /* Un domaine nouveau. Une notion créée qui reçoit sa première voie rejoint celles qui sont nées, comme elle, entre les deux
+     mêmes domaines. Dès qu'elles sont deux, elles forment un domaine : elles portent une unité commune, comme les notions
+     de tout domaine, et peuvent donc être reliées entre elles ; leurs liaisons mutuelles sont connues, et le système se
+     demandera une fois, pour chacune, si elle vaut une route. Le domaine se défait quand il ne lui reste qu'une notion. */
+  function rejoindre(s, z) {
+    const f = s.cree.get(z);
+    if (!f || f.cleD < 0) return;
+    let G = s.groupes.get(f.cleD);
+    if (!G) { const D = s.monde.D; G = { cle: f.cleD, a: Math.floor(f.cleD / D), b: f.cleD % D, membres: [], unite: s.uniteLibre++, ne: -1 }; s.groupes.set(f.cleD, G); }
+    if (G.membres.includes(z)) return;
+    G.membres.push(z);
+    if (G.membres.length < 2) return;
+    if (G.ne < 0) { G.ne = s.t; s.nbDomaines++; s.stats.domainesNes++; s.journal.push({ t: s.t, type: "domaine", i: z, j: G.membres[0], info: G.cle }); if (s.journal.length > 80) s.journal.shift(); }
+    for (const y of G.membres) { const u = s.cree.get(y).unites; if (!u.includes(G.unite)) { u.push(G.unite); u.sort((a, b) => a - b); } }
+    for (const y of G.membres) if (y !== z && connue(s, y, z) === undefined) { const e = lien(s, y, z); s.origine[e] = 2; s.aPeser.push([y, z]); }
+  }
+  function quitter(s, z, f) {
+    const G = s.groupes.get(f.cleD);
+    if (!G) return;
+    const p = G.membres.indexOf(z);
+    if (p < 0) return;
+    G.membres.splice(p, 1);
+    if (G.membres.length < 2 && G.ne >= 0) { G.ne = -1; s.nbDomaines--; s.stats.domainesDissous++; }
+    if (!G.membres.length) s.groupes.delete(f.cleD);
+  }
+  /* Les domaines nés des créations, tels qu'ils sont : les deux domaines d'origine, les notions, le pas de leur formation. */
+  function domainesNes(s) {
+    const l = [];
+    for (const G of s.groupes.values()) if (G.ne >= 0) l.push({ cle: G.cle, a: G.a, b: G.b, membres: G.membres.slice(), ne: G.ne });
+    return l;
   }
   /* R6 — créer : un rapprochement qui ne peut pas se faire directement donne naissance à une notion nouvelle,
      née des notions que l'activité libre vient de réunir. Elle peut être reliée à chacune d'elles : c'est un pont
@@ -1190,6 +1371,7 @@
     const num = ++s.selIdee;                                          // son numéro : la n-ième idée née dans ce système
     const lies = ordre.filter((p) => communes(unitesDe(s, p), unites) > 0);   // celles de ses notions d'origine dont elle a gardé quelque chose
     const f = { z, num, unites, parents: lies.slice(), origine: ordre, sources, i, j, cle: k, ne: s.t, utile: s.t, pos, imp: [], forme, gardee: false };
+    baptiser(s, f);
     s.cree.set(z, f); s.crees.push(z); s.pontDe.set(k, z);
     for (const p of lies) { const e = lien(s, p, z); s.origine[e] = 2; }
     s.journal.push({ t: s.t, type: "idee", i: z, j: -1, info: forme }); if (s.journal.length > 80) s.journal.shift();
@@ -1206,6 +1388,8 @@
     }
     for (const k of f.imp) s.impossibles.delete(k);
     if (s.pontDe.get(f.cle) === z) s.pontDe.delete(f.cle);
+    if (f.cleNom >= 0 && s.noms.get(f.cleNom) === z) s.noms.delete(f.cleNom);   // son nom est libre
+    if (f.cleD >= 0) quitter(s, z, f);                                 // elle quitte le domaine qu'elle formait avec d'autres
     s.cree.delete(z); s.crees.splice(s.crees.indexOf(z), 1); s.places.push(z);
     for (const y of s.crees) { const l = s.cree.get(y).parents, p = l.indexOf(z); if (p >= 0) l.splice(p, 1); }
     for (let x = s.actifs.length - 1; x >= 0; x--) if (s.actifs[x] === z) s.actifs.splice(x, 1);
@@ -1316,7 +1500,7 @@
         i = cote ? a : b; j = -1;
         if (s.reliees.length && (renonce || s.r() < 0.5)) j = ideeVers(s, d);
         if (j < 0) { if (renonce) continue; j = d * P + Math.floor(s.r() * P); }
-        ok = jamaisEssayee(s, i, j);
+        ok = (j >= s.n || m.tenue[j] === 1) && jamaisEssayee(s, i, j);   // une notion d'un savoir pas encore apprise n'existe pas pour lui
       }
       if (!ok) break;
       const e = essayer(s, i, j, forme);
@@ -1400,6 +1584,7 @@
         i = d * m.P + Math.floor(s.r() * m.P);
       } else i = prise(Math.floor(s.r() * nb));
       const j = prise(Math.floor(s.r() * nb));
+      if ((i < n && !m.tenue[i]) || (j < n && !m.tenue[j])) continue;   // une notion d'un savoir pas encore apprise n'existe pas pour lui
       if (domDe(s, i) === domDe(s, j) || !jamaisEssayee(s, i, j)) continue;
       const e = essayer(s, i, j, "exploration");
       sortie.essai = [i, j]; sortie.trouvee = e >= 0;
@@ -1429,7 +1614,7 @@
     L.naissances += (nees - V.naissances - L.naissances) * k; L.trouvailles += (trouvees - V.trouvailles - L.trouvailles) * k; L.chantiers += (st.chantiers - V.chantiers - L.chantiers) * k;
     L.surprises += (surprises - L.surprises) * k; L.articulations += (articulations - L.articulations) * k;
     V.libre = libre; V.total = total; V.naissances = nees; V.trouvailles = trouvees; V.chantiers = st.chantiers;
-    const X = s.ebX, parTour = (T * 100) / s.n;
+    const X = s.ebX, parTour = (T * 100) / tenues(s);
     X.agitation = L.total > 1e-12 ? L.libre / L.total : 0; X.naissances = L.naissances * parTour; X.trouvailles = L.trouvailles * parTour; X.chantiers = L.chantiers * parTour;
     X.etonnement = L.articulations > 1e-12 ? L.surprises / L.articulations : 0;
     let somme = 0, poids = 0;
@@ -1461,6 +1646,9 @@
     s.pCreer = Math.min(1, o.creation * M.creation * temp);
     // ce que le pas renvoie : la pensée (ses notions, ses articulations), le chemin pris par chaque articulation, et l'activité libre
     const sortie = { notions: L, articulations: A, trajets: [], chemin: [], liens: [], passages: 0, effort: 0, type: t.type, focal: t.focal, essai: null, trouvee: false, idee: -1, marche: null, detour: false, entretien: 0 };
+    // ce que le métier vient d'apprendre entre dans le réseau avant la pensée du moment
+    if (ev.apprises) { for (const z of ev.apprises) apprendre(s, z); sortie.apprises = ev.apprises; }
+    sortie.savoir = t.savoir >= 0 ? t.savoir : -1;                     // la pensée est-elle née d'une notion apprise ?
 
     // un indice annonce un besoin (à tort ou à raison) : on cherche et on réexamine dès maintenant
     if (ev.indice && o.anticipation && o.projection) {
@@ -1543,6 +1731,7 @@
     st.effortTaches += sortie.effort; st.parType[t.type][0] += sortie.effort; st.parType[t.type][1]++;
     if (t.focal) { st.focal[0] += sortie.effort; st.focal[1]++; }
     { const z = st.parZone[t.zone || 0]; z[0] += sortie.effort; z[1] += A.length; z[2]++; }
+    if (t.savoir >= 0) { const z = st.parSavoir; z[0] += sortie.effort; z[1] += A.length; z[2]++; }
     st.trajets += A.length; st.notionsReunies += L.length; st.domainesReunis += t.nd || 1; st.voiesParcourues += sortie.liens.length; st.surprises += surprises; st.degresMax += t.dmax || 0;
     // Couche 3 — dosage : quand les articulations coûtent plus cher que d'habitude, les chemins connus ne suffisent pas, et la part libre augmente
     const eff = sortie.effort / nbA;
@@ -1570,6 +1759,11 @@
       const e1 = lien(s, q[1], q[0]), e2 = lien(s, q[2], q[0]);
       poser(s, e1); poser(s, e2);
       if (s.w[e1] > 0 || s.w[e2] > 0) garder(s, q[0]);
+    }
+    // un domaine nouveau vient de se former, ou de recevoir une notion : ses notions iraient-elles ensemble ? Chaque liaison est jugée une fois
+    if (s.aPeser.length) {
+      const l = s.aPeser; s.aPeser = [];
+      if (o.projection) for (const q of l) { const e = s.cree.has(q[0]) && s.cree.has(q[1]) ? connue(s, q[0], q[1]) : undefined; if (e !== undefined) considerer(s, e, s.cree.get(q[1]).forme, true); }
     }
     // les chantiers avancent, même sans trafic : c'est l'investissement anticipé
     if (s.chantiers.length) {
@@ -1602,7 +1796,7 @@
     const largeur = s.largeurTotale, routes = s.routes.length;
     sortie.entretien = prixPas(s) * largeur + forfaitPas(s) * routes;
     st.largeur += largeur; st.routes += routes; st.visee += limite(s); st.effortLargeur += prixPas(s) * largeur; st.effortForfait += forfaitPas(s) * routes;
-    st.idees += s.crees.length; st.ideesReliees += s.reliees.length; st.satures += s.satures || 0; st.pleins += s.pleins || 0;
+    st.idees += s.crees.length; st.ideesReliees += s.reliees.length; st.satures += s.satures || 0; st.pleins += s.pleins || 0; st.domaines += s.nbDomaines;
     // R11 — la jauge d'ébullition lit ce pas, et la pondération règle la part libre du suivant
     jauger(s, surprises, A.length);
     sortie.ebullition = s.ebullition;
@@ -1627,7 +1821,7 @@
   function parRang(s, de, a) {
     const m = s.monde;
     let nb = 0, routes = 0, largeur = 0, pleins = 0, max = 0;
-    for (let i = 0; i < s.n; i++) {
+    for (let i = 0; i < m.nP; i++) {                                  // les notions de la carte : dans un savoir, le rang est l'ordre où l'on apprend
       if (m.rang[i] < de || m.rang[i] > a) continue;
       let v = 0;
       for (const e of s.adj[i]) if (s.w[e] >= 1) v++;
@@ -1638,20 +1832,21 @@
   /* Où sont les routes, selon le profil de celui qui pense ? Par zone (0 ailleurs, 1 alentours, 2 spécialité) : les routes
      (largeur 1 au moins) et leur largeur ; les notions, et celles qui ont atteint leur limite de distribution ; les paires de
      notions d'un même domaine qu'une route réunit. Une route compte dans la zone la moins spécialisée de ses deux bouts ;
-     une route vers une idée, dans celle de la notion du monde qu'elle touche. `base` : les liens de base, et ceux qui ne
-     sont plus que des sentiers. */
+     une route vers une idée, dans celle de la notion du monde qu'elle touche. `base` : les liens de base de la carte, et
+     ceux qui ne sont plus que des sentiers. `appuis` : les liens d'une notion apprise à ses appuis, leur largeur, et ceux
+     qui ne sont encore que des sentiers. Une notion d'un savoir pas encore apprise ne compte nulle part. */
   function parZone(s) {
-    const m = s.monde, n = s.n, Z = [0, 1, 2].map(() => ({ routes: 0, largeur: 0, notions: 0, pleins: 0, internes: 0, domaines: 0 })), base = { nb: 0, sentiers: 0 };
+    const m = s.monde, n = s.n, nP = m.nP, Z = [0, 1, 2].map(() => ({ routes: 0, largeur: 0, notions: 0, pleins: 0, internes: 0, domaines: 0, paires: 0 })), base = { nb: 0, sentiers: 0 }, appuis = { nb: 0, sentiers: 0, largeur: 0 };
     for (const e of s.routes) {
       const a = s.la[e], b = s.lb[e], w = s.w[e];
-      if (s.depart[e] === 2) { base.nb++; if (w <= 1.05) base.sentiers++; }
+      if (s.depart[e] === 2) { if (b < nP) { base.nb++; if (w <= 1.05) base.sentiers++; } else { appuis.nb++; appuis.largeur += w; if (w <= 1.05) appuis.sentiers++; } }
       if (a >= n && b >= n) continue;
       const za = a < n ? m.zone[m.dom[a]] : 9, zb = b < n ? m.zone[m.dom[b]] : 9, z = Z[Math.min(za, zb)];
       z.largeur += w;
       if (w >= 1) { z.routes++; if (a < n && b < n && m.dom[a] === m.dom[b]) z.internes++; }
     }
-    for (let i = 0; i < n; i++) { const z = Z[m.zone[m.dom[i]]]; z.notions++; if (s.lw[i] > s.o.capDistribution - 0.5) z.pleins++; }
-    for (let k = 0; k < m.D; k++) Z[m.zone[k]].domaines++;
+    for (let i = 0; i < n; i++) { if (!m.tenue[i]) continue; const z = Z[m.zone[m.dom[i]]]; z.notions++; if (s.lw[i] > s.o.capDistribution - 0.5) z.pleins++; }
+    for (let k = 0; k < m.D; k++) { let t = 0; for (let q = 0; q < m.P; q++) t += m.tenue[k * m.P + q]; if (!t) continue; const z = Z[m.zone[k]]; z.domaines++; z.paires += (t * (t - 1)) / 2; }
     // les idées reliées : la zone la moins spécialisée des notions du monde qu'une route leur réunit
     const idees = [0, 0, 0];
     for (const z of s.crees) {
@@ -1659,7 +1854,20 @@
       for (const e of s.adj[z]) if (s.w[e] >= 1) { const y = s.la[e] === z ? s.lb[e] : s.la[e]; if (y < n && m.zone[m.dom[y]] < zone) zone = m.zone[m.dom[y]]; }
       if (zone <= 2) idees[zone]++;
     }
-    return { zones: Z, base, idees };
+    return { zones: Z, base, appuis, idees };
+  }
+  /* Ce que le réseau a fait des notions apprises : combien de vraies routes chacune garde, quelle largeur, et combien de ces
+     routes vont vers une notion du même savoir, vers la spécialité, ou plus loin. */
+  function metier(s) {
+    const m = s.monde, S = m.savoir, r = { notions: 0, routes: 0, largeur: 0, dedans: 0, specialite: 0, loin: 0 };
+    if (!S) return r;
+    for (let x = 0; x < S.total; x++) {
+      if (!s.appris[x]) continue;
+      const z = S.base + x;
+      r.notions++; r.largeur += s.lw[z];
+      for (const e of s.adj[z]) if (s.w[e] >= 1) { const y = s.la[e] === z ? s.lb[e] : s.la[e]; r.routes++; if (y < s.n && m.dom[y] === S.domaine) r.dedans++; else if (y < s.n && m.zone[m.dom[y]] === 2) r.specialite++; else r.loin++; }
+    }
+    return r;
   }
   /* Ce qu'une pensée coûterait au système, tel qu'il est : chacune de ses articulations par le chemin le moins coûteux.
      Rien n'est appris, rien n'est usé : c'est une question posée, pas un pas de plus. */
@@ -1675,9 +1883,11 @@
   }
   function bilan(s) {
     const st = s.stats, e = Math.max(1, st.etapes), moy = (x) => (x[1] ? x[0] / x[1] : NaN), tv = travees(s);
-    const pz = parZone(s), largeurZ = Math.max(1e-9, pz.zones[0].largeur + pz.zones[1].largeur + pz.zones[2].largeur), paires = (s.monde.P * (s.monde.P - 1)) / 2;
+    const pz = parZone(s), largeurZ = Math.max(1e-9, pz.zones[0].largeur + pz.zones[1].largeur + pz.zones[2].largeur), mt = metier(s);
+    let enDomaine = 0;
+    for (const G of s.groupes.values()) if (G.ne >= 0) enDomaine += G.membres.length;
     const r1 = parRang(s, 1, 1), r23 = parRang(s, 2, 3), r4 = parRang(s, 4, 999), nbBouts = Math.max(1, 2 * st.trajets);
-    const libre = (st.effortTatonnement + st.effortExploration + st.effortDivagation) / e, construction = (st.effortChantier + st.effortEvaluation) / e;
+    const libre = (st.effortTatonnement + st.effortExploration + st.effortDivagation) / e, construction = (st.effortChantier + st.effortEvaluation + st.effortApprentissage) / e;      // apprendre une notion du métier, c'est construire ses deux premiers sentiers
     const entretien = (st.effortLargeur + st.effortForfait) / e, taches = st.effortTaches / e, total = taches + libre + construction + entretien;
     const somme = (o) => Object.values(o).reduce((a, b) => a + b, 0);
     return {
@@ -1728,14 +1938,23 @@
       largeurSpecialite: pz.zones[2].largeur / largeurZ, largeurAlentours: pz.zones[1].largeur / largeurZ, largeurAilleurs: pz.zones[0].largeur / largeurZ,
       largeurParNotionSpecialite: pz.zones[2].notions ? pz.zones[2].largeur / pz.zones[2].notions : NaN, largeurParNotionAilleurs: pz.zones[0].notions ? pz.zones[0].largeur / pz.zones[0].notions : NaN,
       pleinsSpecialite: pz.zones[2].notions ? pz.zones[2].pleins / pz.zones[2].notions : NaN,
-      densiteSpecialite: pz.zones[2].domaines ? pz.zones[2].internes / (pz.zones[2].domaines * paires) : NaN, densiteAilleurs: pz.zones[0].domaines ? pz.zones[0].internes / (pz.zones[0].domaines * paires) : NaN,
+      densiteSpecialite: pz.zones[2].paires ? pz.zones[2].internes / pz.zones[2].paires : NaN, densiteAilleurs: pz.zones[0].paires ? pz.zones[0].internes / pz.zones[0].paires : NaN,
       baseSentiers: pz.base.sentiers, baseRoutes: pz.base.nb,
       // les idées reliées, à la fin : la part de celles qui ne relient que des notions de la spécialité ou de ses alentours
       ideesTerritoire: pz.idees[0] + pz.idees[1] + pz.idees[2] ? (pz.idees[1] + pz.idees[2]) / (pz.idees[0] + pz.idees[1] + pz.idees[2]) : NaN,
+      // ce qu'un métier apprend : les notions apprises, à la fin ; la part des pensées nées d'une notion apprise, et ce que coûte une de
+      // leurs articulations ; l'effort d'apprendre, par pas ; puis ce que le réseau en a fait : routes et largeur par notion apprise,
+      // part de ces routes qui restent dans le savoir, vont à la spécialité, ou plus loin ; et les appuis qui ne sont encore que des sentiers
+      apprises: s.apprises, partMetier: st.parSavoir[2] / e, coutMetier: moy(st.parSavoir), apprentissage: st.effortApprentissage / e,
+      routesMetier: mt.notions ? mt.routes / mt.notions : NaN, largeurMetier: mt.notions ? mt.largeur / mt.notions : NaN,
+      routesMetierDedans: mt.routes ? mt.dedans / mt.routes : NaN, routesMetierSpecialite: mt.routes ? mt.specialite / mt.routes : NaN, routesMetierLoin: mt.routes ? mt.loin / mt.routes : NaN,
+      appuis: pz.appuis.nb, appuisSentiers: pz.appuis.sentiers, appuisLargeur: pz.appuis.nb ? pz.appuis.largeur / pz.appuis.nb : NaN,
+      // les domaines nés des créations : combien se sont formés, combien se sont défaits, combien sont là en moyenne et à la fin, et combien de notions ils réunissent alors
+      domainesNes: st.domainesNes, domainesDissous: st.domainesDissous, domaines: st.domaines / e, domainesFin: s.nbDomaines, notionsEnDomaine: enDomaine,
     };
   }
   function classes(s) {
-    const c = { trace: 0, sentier: 0, route: 0, renforcee: 0, autoroute: 0, largeur: s.largeurTotale, routes: s.routes.length, connues: 0, enReserve: 0, chantiers: s.chantiers.length,
+    const c = { trace: 0, sentier: 0, route: 0, renforcee: 0, autoroute: 0, largeur: s.largeurTotale, routes: s.routes.length, connues: 0, enReserve: 0, chantiers: s.chantiers.length, domaines: s.nbDomaines, apprises: s.apprises,
       idees: s.crees.length, ideesReliees: 0, limite: limite(s), plafond: plafondDe(s) };
     for (const e of s.routes) { const w = s.w[e]; if (w < 0.75) c.trace++; else if (w < 1.5) c.sentier++; else if (w < 2.5) c.route++; else if (w < 3.5) c.renforcee++; else c.autoroute++; }
     for (let e = 0; e < s.m; e++) if (!s.interne[e] && !s.depart[e]) { c.connues++; if (s.w[e] < 1 && s.reste[e] <= 0) c.enReserve++; }
@@ -1751,6 +1970,7 @@
     { id: "sans-creation", nom: "Sans création de notions", o: { creation: 0 } },
     { id: "creation-libre", nom: "Sans création en tâtonnant", o: { creationParTatonnement: false } },
     { id: "idees-ponts", nom: "Idées simples ponts à la naissance", o: { articulation: false } },
+    { id: "sans-domaines", nom: "Sans domaines nés des créations", o: { domainesNouveaux: false } },
     { id: "sans-divagation", nom: "Sans divagation", o: { divagation: 0 } },
     { id: "sans-exploration", nom: "Sans exploration au hasard", o: { exploration: 0 } },
     { id: "sans-tatonnement", nom: "Sans tâtonnement", o: { tatonnement: 0 } },
@@ -1786,12 +2006,15 @@
     for (const j of jeux) avant[j.id] = interroger(s, j.liste).parArticulation;
     for (let t = 0; t < duree; t++) pas(s, evenement(m));
     const b = bilan(s);
-    b.tour = m.tour; b.notions = m.n; b.naissances = m.naissances; b.besoins = m.habituelles;
+    b.tour = m.tour; b.notions = m.savoir ? m.nP + m.savoir.apprises : m.n; b.naissances = m.naissances; b.besoins = m.habituelles;
+    // ce que le métier a appris : quand la première et la dernière notion l'ont été (en tours), et les besoins qui vivent à la fin, dont ceux nés d'une notion apprise
+    b.premiereApprise = m.savoir && m.savoir.dates.length ? m.savoir.dates[0] / m.tour : NaN; b.derniereApprise = m.savoir && m.savoir.apprises >= m.savoir.total && m.savoir.total ? m.savoir.dates[m.savoir.dates.length - 1] / m.tour : NaN;
+    b.besoinsFin = m.taches.length; b.besoinsMetier = m.taches.filter((q) => q.savoir != null).length; b.pratique = m.savoir ? m.savoir.pratique / Math.max(1, m.t) : NaN;
     if (jeux.length) { b.questions = {}; b.questionsAvant = avant; for (const j of jeux) b.questions[j.id] = interroger(s, j.liste).parArticulation; }
     return b;
   }
 
   return { DEFAUTS, VARIANTES, SIGNES, creerMonde, carteAuHasard, evenement, possible, poidsDe, creerSysteme, pas, bilan, classes, nouvellesStats, experience, vitesse, hasard, chemin, examiner, rapporte, connue, usage, protection, trafic, prixPas, forfaitPas,
     ceder, limite, plafondDe, utilite, posDe, domDe, aDesVoies, unitesDe, communes, solidite, curiosite, travees, parRang, ampleurMoyenne, articulationsDe, tisser, degreMax, chargeDe: (s, i) => (s.ch[i] * s.T) / s.tauH, sollicitationsDe: (s, i) => (s.so[i] * s.T) / s.tauH,
-    profilDe, zoneDe, parZone, penseeNouvelle, questions, couter, interroger };
+    profilDe, zoneDe, parZone, penseeNouvelle, questions, couter, interroger, apprendre, tenues, metier, domainesNes, souche };
 });

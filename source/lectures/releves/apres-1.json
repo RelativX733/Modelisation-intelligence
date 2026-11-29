@@ -1,30 +1,30 @@
 {
  "graine": 1,
  "o": {},
- "total": 6.923922681998217,
+ "total": 6.944485507154221,
  "capTraitement": 60,
  "idees": {
-  "nb": 31,
-  "domaines": 2.193548387096774,
-  "domainesMax": 3,
+  "nb": 43,
+  "domaines": 2.186046511627907,
+  "domainesMax": 4,
   "parDomaines": [
+   2,
+   32,
+   8,
    1,
-   23,
-   7,
-   0,
    0
   ],
-  "routes": 2.3870967741935485,
-  "routesMax": 5,
-  "charge": 3.433769048134255,
-  "chargeMax": 24.038919944165723,
+  "routes": 2.302325581395349,
+  "routesMax": 4,
+  "charge": 2.719725277744952,
+  "chargeMax": 24.04111407004523,
   "exemples": [
-   "protéine × boulanger",
-   "chasseur × alpage",
-   "immeuble × leçon",
-   "fête × emploi",
-   "diagnostic × scie",
-   "arbre × toit"
+   "boulanger de nutrition",
+   "alpage de la préhistoire",
+   "immeuble d’école",
+   "emploi des traditions",
+   "diagnostic de menuiserie",
+   "dictée de justice"
   ]
  },
  "chargees": [
@@ -32,15 +32,23 @@
    "nom": "digestion",
    "idee": false,
    "domaine": "Nutrition",
-   "charge": 44.30374651608432,
+   "charge": 44.12580031210136,
    "centrale": true,
    "base": true
   },
   {
-   "nom": "protéine × boulanger",
+   "nom": "grotte",
+   "idee": false,
+   "domaine": "Préhistoire",
+   "charge": 38.442153803161794,
+   "centrale": true,
+   "base": false
+  },
+  {
+   "nom": "boulanger de nutrition",
    "idee": true,
    "domaine": "",
-   "charge": 24.038919944165723,
+   "charge": 24.04111407004523,
    "centrale": false,
    "base": false
   },
@@ -48,7 +56,7 @@
    "nom": "maladie",
    "idee": false,
    "domaine": "Médecine",
-   "charge": 23.31579257805133,
+   "charge": 22.46848604096788,
    "centrale": true,
    "base": true
   },
@@ -56,7 +64,7 @@
    "nom": "serveur",
    "idee": false,
    "domaine": "Internet",
-   "charge": 20.120438865500084,
+   "charge": 20.048829744988595,
    "centrale": true,
    "base": true
   },
@@ -64,7 +72,7 @@
    "nom": "fête",
    "idee": false,
    "domaine": "Traditions",
-   "charge": 19.038324541093253,
+   "charge": 18.835850105659414,
    "centrale": true,
    "base": false
   },
@@ -72,23 +80,23 @@
    "nom": "métier",
    "idee": false,
    "domaine": "Travail",
-   "charge": 17.47593517615942,
+   "charge": 15.527012767305989,
    "centrale": true,
    "base": true
+  },
+  {
+   "nom": "alpage de la préhistoire",
+   "idee": true,
+   "domaine": "",
+   "charge": 13.007657580460792,
+   "centrale": false,
+   "base": false
   },
   {
    "nom": "troupeau",
    "idee": false,
    "domaine": "Élevage",
-   "charge": 13.337185687333655,
-   "centrale": true,
-   "base": false
-  },
-  {
-   "nom": "grotte",
-   "idee": false,
-   "domaine": "Préhistoire",
-   "charge": 13.283220028930167,
+   "charge": 12.774996783344854,
    "centrale": true,
    "base": false
   },
@@ -96,16 +104,8 @@
    "nom": "roche",
    "idee": false,
    "domaine": "Géologie",
-   "charge": 13.083413419320765,
+   "charge": 11.826673427057242,
    "centrale": true,
-   "base": true
-  },
-  {
-   "nom": "migration",
-   "idee": false,
-   "domaine": "Oiseaux",
-   "charge": 13.02963048924731,
-   "centrale": false,
    "base": true
   }
  ],
@@ -113,15 +113,13 @@
  "rapprochements": {
   "nb": 142,
   "trouves": 36,
-  "routes": 25,
+  "routes": 24,
   "exemples": [
    "fromage–pain",
-   "mousse–humidité",
    "semis–gel",
    "troupeau–hérédité",
-   "pommade–brûlure",
    "four–braise",
-   "voile–tempête",
+   "tissu–voile",
    "calorie–combustible",
    "longitude–angle",
    "brique–cube",
@@ -130,6 +128,7 @@
    "facture–kilowatt",
    "amende–contrôleur",
    "juge–arbitre",
+   "bouteille–magasin",
    "désert–caravane",
    "stratégie–général",
    "lettre–chiffre",
@@ -142,12 +141,137 @@
    "grotte–fresque"
   ]
  },
+ "domaines": {
+  "nes": 5,
+  "dissous": 0,
+  "fin": 5,
+  "notions": 10,
+  "paires": 5,
+  "routes": 0,
+  "exemples": [
+   {
+    "nom": "École et ville",
+    "ne": 22.94908424908425,
+    "paires": 1,
+    "routes": 0,
+    "largeur": 0,
+    "notions": [
+     {
+      "nom": "leçon de ville",
+      "de": [
+       "rue",
+       "leçon"
+      ]
+     },
+     {
+      "nom": "immeuble d’école",
+      "de": [
+       "immeuble",
+       "leçon"
+      ]
+     }
+    ]
+   },
+   {
+    "nom": "Menuiserie et oiseaux",
+    "ne": 43.99062271062271,
+    "paires": 1,
+    "routes": 0,
+    "largeur": 0,
+    "notions": [
+     {
+      "nom": "plume de menuiserie",
+      "de": [
+       "plume",
+       "bois"
+      ]
+     },
+     {
+      "nom": "marteau des oiseaux",
+      "de": [
+       "oiseau",
+       "marteau"
+      ]
+     }
+    ]
+   },
+   {
+    "nom": "Cours d’eau et géologie",
+    "ne": 58.08717948717949,
+    "paires": 1,
+    "routes": 0,
+    "largeur": 0,
+    "notions": [
+     {
+      "nom": "rive de géologie",
+      "de": [
+       "roche",
+       "rive"
+      ]
+     },
+     {
+      "nom": "roche des cours d’eau",
+      "de": [
+       "roche",
+       "rivière"
+      ]
+     }
+    ]
+   },
+   {
+    "nom": "Matière et rail",
+    "ne": 102.1225641025641,
+    "paires": 1,
+    "routes": 0,
+    "largeur": 0,
+    "notions": [
+     {
+      "nom": "fission du rail",
+      "de": [
+       "gare",
+       "fission"
+      ]
+     },
+     {
+      "nom": "isotope du rail",
+      "de": [
+       "gare",
+       "isotope"
+      ]
+     }
+    ]
+   },
+   {
+    "nom": "Calendrier et chimie",
+    "ne": 135.16373626373627,
+    "paires": 1,
+    "routes": 0,
+    "largeur": 0,
+    "notions": [
+     {
+      "nom": "seconde de chimie",
+      "de": [
+       "seconde",
+       "molécule"
+      ]
+     },
+     {
+      "nom": "minute de chimie",
+      "de": [
+       "minute",
+       "molécule"
+      ]
+     }
+    ]
+   }
+  ]
+ },
  "base": {
   "nb": 207,
   "routes": 207,
-  "sentiers": 52,
-  "autoroutes": 53,
+  "sentiers": 53,
+  "autoroutes": 46,
   "fermees": 0,
-  "largeur": 2.3669679085052207
+  "largeur": 2.2901932554634032
  }
 }

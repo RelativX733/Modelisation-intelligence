@@ -1,70 +1,102 @@
 {
  "graine": 2,
  "o": {},
- "total": 6.854922394862637,
+ "total": 6.855871762167849,
  "capTraitement": 60,
  "idees": {
-  "nb": 48,
-  "domaines": 2.2291666666666665,
+  "nb": 43,
+  "domaines": 2.255813953488372,
   "domainesMax": 4,
   "parDomaines": [
    0,
-   39,
+   34,
    7,
    2,
    0
   ],
-  "routes": 2.4583333333333335,
+  "routes": 2.4651162790697674,
   "routesMax": 6,
-  "charge": 3.624496155044685,
-  "chargeMax": 57.53080194562346,
+  "charge": 3.369340627327941,
+  "chargeMax": 63.19637711279634,
   "exemples": [
-   "appel × masse",
-   "journaliste × sonnerie",
-   "chambre × programme",
-   "juge × quartier",
-   "moteur × métier",
-   "saison × aile"
+   "appel de physique",
+   "fichier de maison",
+   "emploi d’automobile",
+   "juge de ville",
+   "aile des climats",
+   "fenêtre de programmation"
   ]
  },
  "chargees": [
   {
-   "nom": "appel × masse",
-   "idee": true,
-   "domaine": "",
-   "charge": 57.53080194562346,
-   "centrale": false,
-   "base": false
-  },
-  {
    "nom": "téléphone",
    "idee": false,
    "domaine": "Télécoms",
-   "charge": 49.36467526382012,
+   "charge": 83.55317586476609,
    "centrale": true,
    "base": true
   },
   {
-   "nom": "journaliste × sonnerie",
+   "nom": "appel de physique",
    "idee": true,
    "domaine": "",
-   "charge": 33.438644836612795,
+   "charge": 63.19637711279634,
    "centrale": false,
    "base": false
+  },
+  {
+   "nom": "portable",
+   "idee": false,
+   "domaine": "Télécoms",
+   "charge": 40.87885754302896,
+   "centrale": false,
+   "base": false
+  },
+  {
+   "nom": "signal",
+   "idee": false,
+   "domaine": "Télécoms",
+   "charge": 39.63982457387855,
+   "centrale": false,
+   "base": true
+  },
+  {
+   "nom": "radio",
+   "idee": false,
+   "domaine": "Presse",
+   "charge": 33.3002386051605,
+   "centrale": false,
+   "base": true
   },
   {
    "nom": "gène",
    "idee": false,
    "domaine": "Génétique",
-   "charge": 31.6043821695121,
+   "charge": 30.927717697569815,
    "centrale": true,
+   "base": true
+  },
+  {
+   "nom": "cuisson",
+   "idee": false,
+   "domaine": "Cuisine",
+   "charge": 22.20803983114055,
+   "centrale": false,
    "base": true
   },
   {
    "nom": "match",
    "idee": false,
    "domaine": "Sport",
-   "charge": 23.074724185874246,
+   "charge": 21.78750074051059,
+   "centrale": false,
+   "base": true
+  },
+  {
+   "nom": "poêle",
+   "idee": false,
+   "domaine": "Cuisine",
+   "charge": 21.552584602456747,
    "centrale": false,
    "base": true
   },
@@ -72,53 +104,31 @@
    "nom": "récolte",
    "idee": false,
    "domaine": "Agriculture",
-   "charge": 21.726182035953173,
+   "charge": 21.248794577695747,
    "centrale": true,
-   "base": true
-  },
-  {
-   "nom": "animal",
-   "idee": false,
-   "domaine": "Faune",
-   "charge": 20.201742342815113,
-   "centrale": true,
-   "base": true
-  },
-  {
-   "nom": "recette",
-   "idee": false,
-   "domaine": "Cuisine",
-   "charge": 19.21378641955428,
-   "centrale": true,
-   "base": true
-  },
-  {
-   "nom": "poisson",
-   "idee": false,
-   "domaine": "Vie marine",
-   "charge": 19.0950301893573,
-   "centrale": true,
-   "base": true
-  },
-  {
-   "nom": "sauce",
-   "idee": false,
-   "domaine": "Cuisine",
-   "charge": 18.330507076443244,
-   "centrale": false,
    "base": true
   }
  ],
- "auDela": [],
+ "auDela": [
+  {
+   "nom": "téléphone",
+   "idee": false,
+   "charge": 83.55317586476609
+  },
+  {
+   "nom": "appel de physique",
+   "idee": true,
+   "charge": 63.19637711279634
+  }
+ ],
  "rapprochements": {
   "nb": 142,
   "trouves": 36,
-  "routes": 18,
+  "routes": 17,
   "exemples": [
-   "poule–omelette",
+   "carotte–vitamine",
    "capitaine–pilote",
    "altitude–pression",
-   "col–tunnel",
    "cuisson–gaz",
    "damier–carré",
    "corps–androïde",
@@ -135,12 +145,252 @@
    "héros–personnage"
   ]
  },
+ "domaines": {
+  "nes": 11,
+  "dissous": 1,
+  "fin": 10,
+  "notions": 20,
+  "paires": 10,
+  "routes": 0,
+  "exemples": [
+   {
+    "nom": "Justice et sport",
+    "ne": 83.84249084249085,
+    "paires": 1,
+    "routes": 0,
+    "largeur": 0,
+    "notions": [
+     {
+      "nom": "délit de sport",
+      "de": [
+       "équipe",
+       "délit"
+      ]
+     },
+     {
+      "nom": "arbitre de justice",
+      "de": [
+       "juge",
+       "arbitre"
+      ]
+     }
+    ]
+   },
+   {
+    "nom": "Couture et électricité",
+    "ne": 32.201025641025645,
+    "paires": 1,
+    "routes": 0,
+    "largeur": 0,
+    "notions": [
+     {
+      "nom": "fusible de couture",
+      "de": [
+       "tissu",
+       "fusible"
+      ]
+     },
+     {
+      "nom": "pile de couture",
+      "de": [
+       "aiguille",
+       "pile"
+      ]
+     }
+    ]
+   },
+   {
+    "nom": "Danse et mythes",
+    "ne": 116.69772893772894,
+    "paires": 1,
+    "routes": 0,
+    "largeur": 0,
+    "notions": [
+     {
+      "nom": "fable de danse",
+      "de": [
+       "chorégraphie",
+       "fable"
+      ]
+     },
+     {
+      "nom": "oracle de danse",
+      "de": [
+       "danseur",
+       "oracle"
+      ]
+     }
+    ]
+   },
+   {
+    "nom": "Énergie et télécoms",
+    "ne": 50.03692307692308,
+    "paires": 1,
+    "routes": 0,
+    "largeur": 0,
+    "notions": [
+     {
+      "nom": "kilowatt des télécoms",
+      "de": [
+       "téléphone",
+       "kilowatt"
+      ]
+     },
+     {
+      "nom": "portable d’énergie",
+      "de": [
+       "portable",
+       "kilowatt"
+      ]
+     }
+    ]
+   },
+   {
+    "nom": "Astronomie et médecine",
+    "ne": 73.8330402930403,
+    "paires": 1,
+    "routes": 0,
+    "largeur": 0,
+    "notions": [
+     {
+      "nom": "maladie d’astronomie",
+      "de": [
+       "maladie",
+       "étoile"
+      ]
+     },
+     {
+      "nom": "fièvre d’astronomie",
+      "de": [
+       "fièvre",
+       "comète"
+      ]
+     }
+    ]
+   },
+   {
+    "nom": "Forêt et insectes",
+    "ne": 82.12432234432235,
+    "paires": 1,
+    "routes": 0,
+    "largeur": 0,
+    "notions": [
+     {
+      "nom": "lisière des insectes",
+      "de": [
+       "insecte",
+       "lisière"
+      ]
+     },
+     {
+      "nom": "racine des insectes",
+      "de": [
+       "insecte",
+       "racine"
+      ]
+     }
+    ]
+   },
+   {
+    "nom": "Automobile et travail",
+    "ne": 129.94380952380953,
+    "paires": 1,
+    "routes": 0,
+    "largeur": 0,
+    "notions": [
+     {
+      "nom": "emploi d’automobile",
+      "de": [
+       "moteur",
+       "emploi"
+      ]
+     },
+     {
+      "nom": "cylindre de travail",
+      "de": [
+       "bureau",
+       "cylindre"
+      ]
+     }
+    ]
+   },
+   {
+    "nom": "Nutrition et pâtisserie",
+    "ne": 108.66813186813187,
+    "paires": 1,
+    "routes": 0,
+    "largeur": 0,
+    "notions": [
+     {
+      "nom": "digestion de pâtisserie",
+      "de": [
+       "digestion",
+       "gâteau"
+      ]
+     },
+     {
+      "nom": "gâteau de nutrition",
+      "de": [
+       "gâteau",
+       "protéine"
+      ]
+     }
+    ]
+   },
+   {
+    "nom": "Maison et programmation",
+    "ne": 132.86710622710623,
+    "paires": 1,
+    "routes": 0,
+    "largeur": 0,
+    "notions": [
+     {
+      "nom": "fichier de maison",
+      "de": [
+       "chambre",
+       "fichier"
+      ]
+     },
+     {
+      "nom": "fenêtre de programmation",
+      "de": [
+       "fenêtre",
+       "programme"
+      ]
+     }
+    ]
+   },
+   {
+    "nom": "Antiquité et mythes",
+    "ne": 115.70608058608059,
+    "paires": 1,
+    "routes": 0,
+    "largeur": 0,
+    "notions": [
+     {
+      "nom": "pyramide des mythes",
+      "de": [
+       "pyramide",
+       "dieu"
+      ]
+     },
+     {
+      "nom": "dragon de l’Antiquité",
+      "de": [
+       "pyramide",
+       "dragon"
+      ]
+     }
+    ]
+   }
+  ]
+ },
  "base": {
   "nb": 207,
   "routes": 207,
-  "sentiers": 62,
-  "autoroutes": 43,
+  "sentiers": 57,
+  "autoroutes": 41,
   "fermees": 0,
-  "largeur": 2.226181202445632
+  "largeur": 2.2377589733732703
  }
 }

@@ -277,6 +277,7 @@ ul, ol { padding: 0; list-style: none; }
 .lab.dom { font-size: 12px; font-weight: 600; color: var(--ink-2); }
 .lab.dom.spe { font-weight: 700; color: var(--ink); }
 .lab.dom.alen { color: var(--ink); }
+.lab.dom.neuf { font-style: italic; font-weight: 700; color: var(--ink); }
 .lab.not { font-size: 12.5px; font-weight: 600; color: var(--ink); }
 .lab.fam.dim, .lab.dom.dim { opacity: .34; }
 /* dans l'en-tête d'une fiche, le nom du domaine est un lien vers sa fiche : il garde l'allure de l'en-tête */
@@ -700,6 +701,8 @@ details .in b { color: var(--ink); font-weight: 600; }
   .stepper .dots { flex: 1 1 0; min-width: 0; }
   .gauge { flex: 1 1 100%; }
   .gauge .track { flex: 1 1 0; width: auto; min-width: 40px; }
+  .gauge .val { white-space: normal; min-width: 0; }      /* la ligne du réseau s'allonge avec les notions apprises : elle passe à la ligne */
+  .gauge.eb .val { white-space: nowrap; }
   .lab { font-size: 12px; }
   .lab.zone { font-size: 12px; letter-spacing: .08em; }
 }

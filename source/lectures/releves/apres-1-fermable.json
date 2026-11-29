@@ -3,112 +3,112 @@
  "o": {
   "baseOuverte": false
  },
- "total": 6.904297813853388,
+ "total": 6.893173657702569,
  "capTraitement": 60,
  "idees": {
-  "nb": 41,
-  "domaines": 2.292682926829268,
+  "nb": 38,
+  "domaines": 2.3684210526315788,
   "domainesMax": 4,
   "parDomaines": [
    0,
-   30,
-   10,
-   1,
+   27,
+   8,
+   3,
    0
   ],
-  "routes": 2.4390243902439024,
-  "routesMax": 4,
-  "charge": 2.8681878117522963,
-  "chargeMax": 24.038919944165723,
+  "routes": 2.5526315789473686,
+  "routesMax": 5,
+  "charge": 3.0597694018461894,
+  "chargeMax": 24.041551033746728,
   "exemples": [
-   "protéine × boulanger",
-   "chasseur × alpage",
-   "fête × métier",
-   "diagnostic × scie",
-   "juge × dictée",
-   "modem × masse"
+   "boulanger de nutrition",
+   "alpage de la préhistoire",
+   "fête de travail",
+   "muscle de musique",
+   "diagnostic de menuiserie",
+   "dictée de justice"
   ]
  },
  "chargees": [
   {
-   "nom": "serveur",
+   "nom": "grotte",
    "idee": false,
-   "domaine": "Internet",
-   "charge": 25.492127273033287,
+   "domaine": "Préhistoire",
+   "charge": 26.981536446775493,
    "centrale": true,
-   "base": true
-  },
-  {
-   "nom": "protéine × boulanger",
-   "idee": true,
-   "domaine": "",
-   "charge": 24.038919944165723,
-   "centrale": false,
    "base": false
   },
   {
-   "nom": "métier",
+   "nom": "serveur",
    "idee": false,
-   "domaine": "Travail",
-   "charge": 22.56007146792102,
+   "domaine": "Internet",
+   "charge": 25.850126088685645,
    "centrale": true,
    "base": true
   },
   {
-   "nom": "maladie",
-   "idee": false,
-   "domaine": "Médecine",
-   "charge": 22.557259334512825,
-   "centrale": true,
-   "base": true
+   "nom": "boulanger de nutrition",
+   "idee": true,
+   "domaine": "",
+   "charge": 24.041551033746728,
+   "centrale": false,
+   "base": false
   },
   {
    "nom": "fête",
    "idee": false,
    "domaine": "Traditions",
-   "charge": 19.177218220771845,
+   "charge": 22.858367332334776,
    "centrale": true,
    "base": false
   },
   {
-   "nom": "troupeau",
+   "nom": "maladie",
    "idee": false,
-   "domaine": "Élevage",
-   "charge": 16.355663180912465,
+   "domaine": "Médecine",
+   "charge": 22.586658550114578,
    "centrale": true,
-   "base": false
+   "base": true
+  },
+  {
+   "nom": "digestion",
+   "idee": false,
+   "domaine": "Nutrition",
+   "charge": 20.244549721545468,
+   "centrale": true,
+   "base": true
   },
   {
    "nom": "pluie",
    "idee": false,
    "domaine": "Météo",
-   "charge": 14.39658707726986,
+   "charge": 15.359139581176892,
    "centrale": true,
    "base": true
   },
   {
-   "nom": "grotte",
+   "nom": "métier",
    "idee": false,
-   "domaine": "Préhistoire",
-   "charge": 13.770492129610929,
+   "domaine": "Travail",
+   "charge": 14.468132137585881,
    "centrale": true,
-   "base": false
-  },
-  {
-   "nom": "glucide",
-   "idee": false,
-   "domaine": "Nutrition",
-   "charge": 13.396629534845774,
-   "centrale": false,
    "base": true
   },
   {
-   "nom": "chasseur × alpage",
+   "nom": "alpage de la préhistoire",
    "idee": true,
    "domaine": "",
-   "charge": 13.170815697362245,
+   "charge": 13.558936165785857,
    "centrale": false,
    "base": false
+  },
+  {
+   "nom": "vache",
+   "idee": false,
+   "domaine": "Élevage",
+   "charge": 12.249636191262452,
+   "centrale": false,
+   "base": true
   }
  ],
  "auDela": [],
@@ -118,10 +118,10 @@
   "routes": 25,
   "exemples": [
    "fromage–pain",
+   "mousse–humidité",
    "semis–gel",
    "troupeau–hérédité",
    "four–braise",
-   "voile–tempête",
    "tissu–voile",
    "calorie–combustible",
    "longitude–angle",
@@ -144,12 +144,167 @@
    "grotte–fresque"
   ]
  },
+ "domaines": {
+  "nes": 7,
+  "dissous": 1,
+  "fin": 6,
+  "notions": 13,
+  "paires": 8,
+  "routes": 0,
+  "exemples": [
+   {
+    "nom": "Cours d’eau et géologie",
+    "ne": 55.98336996336997,
+    "paires": 1,
+    "routes": 0,
+    "largeur": 0,
+    "notions": [
+     {
+      "nom": "crue de géologie",
+      "de": [
+       "séisme",
+       "crue"
+      ]
+     },
+     {
+      "nom": "méandre de géologie",
+      "de": [
+       "roche",
+       "méandre"
+      ]
+     }
+    ]
+   },
+   {
+    "nom": "Menuiserie et oiseaux",
+    "ne": 44.093919413919416,
+    "paires": 3,
+    "routes": 0,
+    "largeur": 0,
+    "notions": [
+     {
+      "nom": "plume de menuiserie",
+      "de": [
+       "plume",
+       "bois"
+      ]
+     },
+     {
+      "nom": "tenon des oiseaux",
+      "de": [
+       "oiseau",
+       "tenon"
+      ]
+     },
+     {
+      "nom": "clou des oiseaux",
+      "de": [
+       "clou",
+       "oiseau"
+      ]
+     }
+    ]
+   },
+   {
+    "nom": "Peinture et photographie",
+    "ne": 41.86959706959707,
+    "paires": 1,
+    "routes": 0,
+    "largeur": 0,
+    "notions": [
+     {
+      "nom": "portrait de photographie",
+      "de": [
+       "cadrage",
+       "portrait"
+      ]
+     },
+     {
+      "nom": "flash de peinture",
+      "de": [
+       "flash",
+       "portrait"
+      ]
+     }
+    ]
+   },
+   {
+    "nom": "Matière et rail",
+    "ne": 102.1225641025641,
+    "paires": 1,
+    "routes": 0,
+    "largeur": 0,
+    "notions": [
+     {
+      "nom": "fission du rail",
+      "de": [
+       "gare",
+       "fission"
+      ]
+     },
+     {
+      "nom": "isotope du rail",
+      "de": [
+       "gare",
+       "isotope"
+      ]
+     }
+    ]
+   },
+   {
+    "nom": "Agriculture et optique",
+    "ne": 87.84007326007327,
+    "paires": 1,
+    "routes": 0,
+    "largeur": 0,
+    "notions": [
+     {
+      "nom": "engrais d’optique",
+      "de": [
+       "lumière",
+       "engrais"
+      ]
+     },
+     {
+      "nom": "faisceau d’agriculture",
+      "de": [
+       "engrais",
+       "faisceau"
+      ]
+     }
+    ]
+   },
+   {
+    "nom": "École et justice",
+    "ne": 122.01750915750917,
+    "paires": 1,
+    "routes": 0,
+    "largeur": 0,
+    "notions": [
+     {
+      "nom": "dictée de justice",
+      "de": [
+       "juge",
+       "dictée"
+      ]
+     },
+     {
+      "nom": "cahier de justice",
+      "de": [
+       "loi",
+       "cahier"
+      ]
+     }
+    ]
+   }
+  ]
+ },
  "base": {
   "nb": 207,
-  "routes": 124,
-  "sentiers": 10,
-  "autoroutes": 42,
-  "fermees": 83,
-  "largeur": 1.71157303607421
+  "routes": 131,
+  "sentiers": 11,
+  "autoroutes": 44,
+  "fermees": 76,
+  "largeur": 1.8061327959439424
  }
 }

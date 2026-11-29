@@ -7,9 +7,9 @@
   const VOC = typeof VOCABULAIRE !== "undefined" ? VOCABULAIRE : null;
   // Les tailles proposées : les mondes de 3, 5 ou 10 familles de la carte (288, 480 ou 960 notions).
   const MQ_TAILLES = VOC ? VOC.tailles : [10];
-  const mq = { graine: 1, taille: MQ_TAILLES.length - 1, joue: false, vitesse: 1, monde: null, sys: null, temoin: null, o: null, m: null, acc: 0, fen: 400, pasSerie: 40, compterLibre: true, profil: "", specialisation: 0.7, qui: null, questions: null, q0: null, qVal: null, qT: -1, halosSpe: [],
+  const mq = { graine: 1, taille: MQ_TAILLES.length - 1, joue: false, vitesse: 1, monde: null, sys: null, temoin: null, o: null, m: null, acc: 0, fen: 400, pasSerie: 40, compterLibre: true, profil: "", specialisation: 0.7, apprend: true, appris: null, qui: null, questions: null, q0: null, qVal: null, qT: -1, halosSpe: [],
     fenA: [], fenB: [], somA: 0, somB: 0, serie: [], refs: null, vu: 0, survol: -1, derniere: null, libre: null, ouverts: new Set(["voir"]), cleBesoins: "",
-    traits: [], vecs: [], gN: null, gE: null, halo: null, labFoyer: null, capE: 0, lieux: null, lieuxD: 0, ideesVues: 0, labDom: [], labFam: [], labNot: [] };
+    traits: [], vecs: [], gN: null, gE: null, halo: null, labFoyer: null, capE: 0, lieux: null, lieuxD: 0, ideesVues: 0, labDom: [], labFam: [], labNot: [], labNes: [], haloSavoir: null, cleNouveaux: "" };
   // la vitesse se compte en pensées par seconde : un pas traite une pensée entière
   const MQ_VITESSES = [{ nom: "Lente", n: 2 }, { nom: "Normale", n: 12 }, { nom: "Rapide", n: 100 }, { nom: "Très rapide", n: 600 }];
   const MQ_TEMOIN = { tatonnement: 0, exploration: 0, divagation: 0, anticipation: false, ponderation: false };
@@ -18,11 +18,11 @@
   const MQ_CENTRALITES = [[0, "Aucune : toutes égales"], [1, "Marquées"], [1.5, "Très marquées"]];
   // la taille d'un point dit la centralité de la notion : à quel point les pensées y reviennent
   const tailleNotion = (i) => 0.17 + 0.2 * (mq.monde.p.centralite > 0 ? Math.sqrt(mq.monde.cen[i]) : 0.2);
-  const direRang = (i) => { const m = mq.monde, r = m.rang[i]; return !(m.p.centralite > 0) ? "aucune notion n’est plus centrale qu’une autre dans ce monde" : r === 1 ? "la plus centrale de son domaine" : r <= 3 ? "une des plus centrales de son domaine (rang " + r + " sur " + m.P + ")" : "rang " + r + " sur " + m.P + " dans son domaine"; };
+  const direRang = (i) => { const m = mq.monde, r = m.rang[i]; if (m.savoir && i >= m.nP) return r === 1 ? "la première notion de son savoir" : "la " + r + "e notion de son savoir, sur " + m.savoir.total; return !(m.p.centralite > 0) ? "aucune notion n’est plus centrale qu’une autre dans ce monde" : r === 1 ? "la plus centrale de son domaine" : r <= 3 ? "une des plus centrales de son domaine (rang " + r + " sur " + m.P + ")" : "rang " + r + " sur " + m.P + " dans son domaine"; };
   const MQ_SIGNES = [["agitation", "Agitation", "part de l’effort passée à chercher", (x) => fr(100 * x, 1) + " % de l’effort"], ["naissances", "Naissances", "notions nouvelles", (x) => fr(x, 1) + " par tour pour 100 notions"],
     ["trouvailles", "Trouvailles", "liaisons trouvées", (x) => fr(x, 2) + " par tour pour 100 notions"], ["chantiers", "Chantiers", "routes mises en construction", (x) => fr(x, 1) + " par tour pour 100 notions"],
     ["etonnement", "Étonnement", "articulations nouvelles ou inattendues", (x) => fr(100 * x, 1) + " % des articulations"]];
-  const MQ_ORIGINES = ["Réseau de départ", "", "Trouvée par l’activité libre", "Construite par un chantier"];
+  const MQ_ORIGINES = ["Réseau de départ", "", "Trouvée par l’activité libre", "Construite par un chantier", "Apprise avec une notion de son savoir"];
   const MQ_ENTRETIENS = [["juste", "Au juste prix"], ["proportionnel", "Érosion proportionnelle"], ["selectif", "Priorité à l’usage"], ["egal", "La même largeur pour toutes"], ["elagage", "Élagage dur"]];
   const MQ_FORMES = { divagation: "en divaguant", exploration: "en explorant au hasard", tatonnement: "en tâtonnant", indice: "sur un indice" };
   const MQ_PONTS = [["arbre", "Juste de quoi tout relier"], ["base", "Tous les liens de base"], ["tous", "Les rapprochements aussi"]];
@@ -34,12 +34,16 @@
   // qui pense : la part des besoins d'un spécialiste qui tiennent à sa spécialité
   const MQ_DEGRES = [[0.4, "Un peu : 40 % de ses besoins"], [0.7, "Nettement : 70 % de ses besoins"], [0.9, "Presque tout : 90 % de ses besoins"]];
   const MQ_QUESTIONS = 150;        // nombre de questions de chaque jeu, posées à chaque tour sans que le système apprenne
+  const MQ_NES = 1000000;          // au-delà de ce numéro, une fiche de domaine est celle d'un domaine né de notions créées
   const MQ_REGULATEURS = ["dosage", "curiosite", "metacognition", "metaapprentissage", "metaplasticite", "ponderation"];
   const MQ_FONCTIONS = { representations: 1, connexions: 1, plasticite: 1, restructuration: 1, consolidation: 1, entretien: 1, reserve: 1, routage: 1, assemblage: 1, exploration: 1, projection: 1, anticipation: 1, curiosite: 1, dosage: 1, ebullition: 1, metacognition: 1, metaapprentissage: 1, metaplasticite: 1, budget: 1 };
   const MQ_TYPES = { interne: "d’un même domaine", transversale: "de plusieurs domaines", recente: "de plusieurs domaines, besoin récent", inedite: "de plusieurs domaines, pensée inédite" };
   const fr = (x, n) => (Number.isFinite(x) ? x.toFixed(n == null ? 2 : n).replace(".", ",") : "—");
   const milliers = (x) => String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
   const pcent = (v) => Math.round(v * 100) + " %";
+  const nombre = (x) => String(+(+x).toFixed(2)).replace(".", ",");
+  const dureeTours = (x) => fr(x, 1) + (x < 2 ? " tour" : " tours");
+  const passages = (x) => fr(x, 0) + (Math.round(x) > 1 ? " passages par tour" : " passage par tour");
   const pct1 = (v) => fr(100 * v, 1) + " %";
   // tout ce que le système dépense : les tâches, l'activité libre (si on la compte), les chantiers et l'entretien
   const effortCumule = (s) => { const x = s.stats; return x.effortTaches + (mq.compterLibre ? x.effortTatonnement + x.effortExploration + x.effortDivagation : 0) + x.effortChantier + x.effortEvaluation + x.effortLargeur + x.effortForfait; };
@@ -55,34 +59,37 @@
   const estIdee = (i) => i >= mq.monde.n;
   const ideeDe = (i) => mq.sys.cree.get(i);
   const nomMonde = (i) => { const m = mq.monde, l = lieuDe(m.dom[i]); return l ? l.domaine.notions[m.rang[i] - 1] : "notion " + (i + 1); };
-  /* Une notion créée par le système n'appartient à aucun domaine. Elle porte le nom des deux notions dont le rapprochement
-     manqué l'a fait naître : « levain × marée ». Le nom est donné à la naissance et ne change plus. Si l'un des deux bouts est
-     lui-même une idée, on remonte à la notion du monde dont elle vient. Deux idées en vie ne portent jamais le même nom. */
-  const nomsIdees = new WeakMap();
-  const racineDe = (x, cote, prof) => { if (x < mq.monde.n) return x; const f = mq.sys.cree.get(x); return !f || prof > 6 ? -1 : racineDe(cote ? f.j : f.i, cote, prof + 1); };
-  function nommerIdees() {
-    const s = mq.sys;
-    if (s.selIdee === mq.ideesVues) return;
-    mq.ideesVues = s.selIdee;
-    let pris = null;
-    for (const z of s.crees) {
-      const f = s.cree.get(z);
-      if (nomsIdees.has(f)) continue;
-      let a = racineDe(f.i, 0, 0), b = racineDe(f.j, 1, 0);
-      if (a === b) { const a2 = racineDe(f.i, 1, 0), b2 = racineDe(f.j, 0, 0); if (a2 >= 0 && a2 !== b) a = a2; else if (b2 >= 0 && b2 !== a) b = b2; }
-      const base = (a >= 0 ? nomMonde(a) : "…") + " × " + (b >= 0 ? nomMonde(b) : "…");
-      if (!pris) { pris = new Set(); for (const y of s.crees) { const n = nomsIdees.get(s.cree.get(y)); if (n) pris.add(n); } }
-      let nom = base;
-      for (let k = 2; pris.has(nom); k++) nom = base + " (" + k + ")";
-      pris.add(nom); nomsIdees.set(f, nom);
-    }
-  }
-  const nomIdee = (i) => { const f = ideeDe(i); return f ? nomsIdees.get(f) || "n° " + f.num : ""; };
-  const nomCourt = (i) => (estIdee(i) ? (ideeDe(i) ? "idée " + nomIdee(i) : "idée oubliée") : nomMonde(i));
-  const nomNotion = (i) => (estIdee(i) ? (ideeDe(i) ? "Idée " + nomIdee(i) : "Idée oubliée") : capitale(nomMonde(i)));
-  // dans une phrase, un nom se met entre guillemets : « levain », l'idée « levain × marée »
+  /* Ce qu'un métier apprend : les notions de son savoir, rangées après celles de la carte. Une notion pas encore apprise
+     n'existe pas pour celui qui pense : elle n'est ni dessinée, ni nommée sur la sphère. */
+  const estApprise = (i) => i >= mq.monde.nP && i < mq.monde.n;
+  const appuisDe = (i) => { const S = mq.monde.savoir; return S && estApprise(i) ? S.appuis[i - S.base] || [] : []; };
+  /* Une notion créée par le système porte un nom qui dit d'où elle vient. Elle est née du rapprochement de deux notions :
+     l'une lui donne son nom, l'autre le domaine dont elle la rapproche. Née de « levure » et de « caillé », une notion de la
+     fromagerie, elle s'appelle « levure de fromagerie ». C'est le moteur qui dit laquelle des deux donne le nom (la moins
+     centrale), et qui veille à ce que deux notions créées en vie ne portent pas le même : au besoin les rôles s'échangent,
+     ou le nom précise l'autre notion entre parenthèses. Le nom est fixé à la naissance et ne change plus. */
+  const nomFiche = (f) => (!f ? "" : f.tete >= 0 && mq.lieux && VOC ? VOC.nomIdee(nomMonde(f.tete), nomDomaine(mq.monde.dom[f.face])) + (f.doublon ? " (" + nomMonde(f.face) + ")" : "") : "idée n° " + f.num);
+  const nomIdee = (i) => nomFiche(ideeDe(i));
+  const nomCourt = (i) => (estIdee(i) ? (ideeDe(i) ? nomIdee(i) : "idée oubliée") : nomMonde(i));
+  const nomNotion = (i) => (estIdee(i) ? (ideeDe(i) ? capitale(nomIdee(i)) : "Idée oubliée") : capitale(nomMonde(i)));
+  // dans une liste, on dit d'un mot ce qu'est une notion qui ne vient pas de la carte : créée par le système, ou apprise du métier
+  const sorteDe = (i) => (estIdee(i) ? " · créée" : estApprise(i) ? " · apprise" : "");
+  // dans une phrase, un nom se met entre guillemets : « levain », l'idée « levure de fromagerie »
   const cite = (i) => (estIdee(i) ? (ideeDe(i) ? "l’idée « " + nomIdee(i) + " »" : "une idée oubliée") : "« " + nomMonde(i) + " »");
+  /* Les domaines nouveaux nés de notions créées : deux notions créées et gardées entre les deux mêmes domaines en forment un.
+     Il porte le nom de ces deux domaines. */
+  const neDe = (cle) => MQ.domainesNes(mq.sys).find((G) => G.cle === cle) || null;
+  const nomDomaineNe = (G) => (VOC && mq.lieux ? VOC.nomDomaineNe(nomDomaine(G.a), nomDomaine(G.b)) : nomDomaine(G.a) + " et " + nomDomaine(G.b));
+  const domaineDeIdee = (z) => MQ.domainesNes(mq.sys).find((G) => G.membres.includes(z)) || null;
   const avecDomaine = (i) => cite(i) + (estIdee(i) ? "" : " (" + nomDomaine(mq.monde.dom[i]) + ")");
+  /* D'où vient une notion créée : les deux notions dont le rapprochement l'a fait naître, chacune avec son domaine. */
+  const origineIdee = (f) => avecDomaine(f.i) + " et " + avecDomaine(f.j);
+  // deux notions dont l'une est apprise et l'autre un de ses appuis
+  const estAppui = (i, j) => appuisDe(i).includes(j) || appuisDe(j).includes(i);
+  // les notions apprises qui s'appuient sur une notion
+  const porteesPar = (i) => { const S = mq.monde.savoir, l = []; if (S) for (let x = 0; x < S.apprises; x++) if (S.appuis[x].includes(i)) l.push(S.base + x); return l; };
+  // combien de notions celui qui pense tient : celles de la carte, et ce qu'il a appris de son savoir
+  const nbTenues = () => { const m = mq.monde; return m.savoir ? m.nP + m.savoir.apprises : m.n; };
   const direCentrale = (d) => { const l = lieuDe(d); return l ? "« " + l.domaine.notions[0] + " », la notion centrale du domaine" : "une notion centrale"; };
   const enumerer = (l, max) => (l.length <= (max || 6) ? l.map(nomCourt).join(" · ") : l.slice(0, (max || 6) - 1).map(nomCourt).join(" · ") + " · … (" + l.length + ")");
   /* Les domaines que des notions du monde réunissent, dans l'ordre où ils apparaissent. */
@@ -103,8 +110,11 @@
     // Qui pense ? Un généraliste, ou un spécialiste : son profil doit exister dans ce monde (tous ses domaines y sont).
     mq.qui = carte && mq.profil ? carte.profils.find((p) => p.id === mq.profil) || null : null;
     if (!mq.qui) mq.profil = "";
-    mq.monde = MQ.creerMonde(mq.graine, Object.assign({ parDomaine: 12, ampleurMax: Math.max(D.ampleurMax, Math.round(mq.m.ampleur * 1.5)) }, carte ? { carte } : null, mq.m, mq.qui ? { profil: { specialite: mq.qui.specialite }, specialisation: mq.specialisation } : null));
+    mq.monde = MQ.creerMonde(mq.graine, Object.assign({ parDomaine: 12, ampleurMax: Math.max(D.ampleurMax, Math.round(mq.m.ampleur * 1.5)) }, carte ? { carte } : null, mq.m, mq.qui ? { profil: { specialite: mq.qui.specialite, savoir: mq.apprend ? mq.qui.savoir : null }, specialisation: mq.specialisation } : null));
     mq.lieux = carte ? carte.domaines.map((d) => ({ famille: d.famille, domaine: d })) : null;
+    // ce que le métier apprend : un domaine de plus, que la carte ne compte pas, et qui n'existe que chez celui qui pense
+    if (mq.lieux && mq.monde.savoir && mq.qui && mq.qui.savoir) mq.lieux.push({ famille: mq.qui.savoir.famille, domaine: { nom: mq.qui.savoir.nom, notions: mq.qui.savoir.notions }, savoir: true });
+    mq.appris = null; mq.cleNouveaux = "";
     mq.relDe = new Map();                              // (notion, notion) → le lien de la carte qui les réunit
     for (const q of mq.monde.relations) mq.relDe.set(q.i * mq.monde.n + q.j, q);
     mq.ideesVues = 0;
@@ -137,27 +147,69 @@
   /* Qui pense : sa spécialité et ses alentours, nommés (un clic ouvre la fiche du domaine). */
   function mqQuiTexte() {
     const m = mq.monde, Q = mq.qui;
-    if (!Q) return h("p", { text: "Un généraliste : ses besoins naissent dans tous les domaines, autant dans l’un que dans l’autre." });
+    if (!Q) return h("p", { text: "Un généraliste : ses besoins naissent dans tous les domaines, autant dans l’un que dans l’autre. Il n’a que les notions de la carte : aucune spécialité ne lui en apprend d’autres." });
     const bouton = (d) => h("button", { class: "lnk", type: "button", title: "Ouvrir la fiche du domaine " + nomDomaine(d), onclick: () => select({ t: "domaine", id: String(d) }) }, nomDomaine(d));
     const al = [];
-    for (let d = 0; d < m.D; d++) if (m.zone[d] === 1) al.push(d);
-    return h("p", null, capitale(Q.un) + ". Sa spécialité : ", Q.specialite.map((d, x) => [x ? ", " : null, bouton(d)]), ". Ses alentours, que la carte relie à sa spécialité : ", al.map((d, x) => [x ? ", " : null, bouton(d)]), ".");
+    for (let d = 0; d < m.DP; d++) if (m.zone[d] === 1) al.push(d);
+    return h("p", null, capitale(Q.un) + ". Sa spécialité : ", Q.specialite.map((d, x) => [x ? ", " : null, bouton(d)]), ". Ses alentours, que la carte relie à sa spécialité : ", al.map((d, x) => [x ? ", " : null, bouton(d)]), ".",
+      m.savoir ? [" En pratiquant, il acquiert aussi " + m.savoir.total + " notions que les autres n’ont pas, son savoir : elles forment un domaine nouveau, ", bouton(m.savoir.domaine), "."] : Q.savoir ? " Il n’apprend rien de plus : ses notions sont celles de tout le monde." : null);
   }
-  /* Qui pense : ce que cela donne. Où vont ses pensées, où sont ses routes, ce que lui coûterait une question. */
+  /* Qui pense : ce que cela donne. Ce qu'il a appris, où vont ses pensées, où sont ses routes, ce que lui coûterait une question. */
   function mqQui(A) {
-    const m = mq.monde, s = mq.sys, Q = mq.qui, q = mqQuestions(), q0 = mq.q0 || q, ligne = (nom, val) => [h("span", null, nom), h("span", { raw: val })];
+    const m = mq.monde, s = mq.sys, Q = mq.qui, S = m.savoir, q = mqQuestions(), q0 = mq.q0 || q, ligne = (nom, val) => [h("span", null, nom), h("span", { raw: val })];
     const cout = (v, v0) => (Number.isFinite(v) ? fr(v, 2) + " par articulation · " + fr(v0, 2) + " au départ" : "—");
     if (!Q) return [...ligne("Une question quelconque lui coûterait", cout(q.quelconque, q0.quelconque)), ...ligne("Liens de base réduits à un sentier", A.baseSentiers + " sur " + A.baseRoutes)];
-    const nbSp = Q.specialite.length * m.P, vu = s.stats.etapes > 0;
+    const nbSp = Q.specialite.length * m.P, vu = s.stats.etapes > 0, appris = [];
+    if (S) {
+      const der = S.apprises ? S.base + S.apprises - 1 : -1, nes = m.taches.filter((x) => x.savoir != null).length;
+      appris.push(...ligne("Notions apprises", S.apprises + " sur " + S.total + (der >= 0 ? " · la dernière : « " + nomMonde(der) + " », au tour " + fr(enTours(S.dates[S.apprises - 1]), 1) + ", appuyée sur " + appuisDe(der).map(cite).join(" et ") : " · la première viendra après l’équivalent de " + nombre(m.p.apprentissage) + (m.p.apprentissage >= 2 ? " tours" : " tour") + " de pratique")));
+      if (S.apprises) appris.push(
+        ...ligne("Besoins nés d’une notion apprise", nes + " sur " + m.taches.length + " besoins : lui seul les a"),
+        ...ligne("Pensées nées d’une notion apprise", vu ? pct1(A.partMetier) + " de ses pensées depuis le début · une articulation y coûte " + fr(A.coutMetier, 2) : "—"),
+        ...ligne("Routes d’une notion apprise", fr(A.routesMetier, 1) + " en moyenne, pour " + fr(A.largeurMetier, 1) + " de largeur · un appui : largeur " + fr(A.appuisLargeur, 1) + " en moyenne" + (A.appuisSentiers ? ", " + A.appuisSentiers + (A.appuisSentiers > 1 ? " ne sont encore que des sentiers" : " n’est encore qu’un sentier") : "")));
+    }
     return [
+      ...appris,
       ...ligne("Ses pensées", vu ? pcent(A.partSpecialite) + " restent dans sa spécialité · " + pcent(A.partAlentours) + " vont jusqu’aux alentours · " + pcent(A.partAilleurs) + " vont ailleurs" : "—"),
       ...ligne("Une articulation lui coûte", vu ? fr(A.coutSpecialite, 2) + " dans sa spécialité · " + fr(A.coutAlentours, 2) + " dans les alentours · " + fr(A.coutAilleurs, 2) + " ailleurs" : "—"),
       ...ligne("Largeur de ses routes", pcent(A.largeurSpecialite) + " dans sa spécialité (" + fr(A.largeurParNotionSpecialite, 1) + " par notion) · " + pcent(A.largeurAlentours) + " dans les alentours · " + pcent(A.largeurAilleurs) + " ailleurs (" + fr(A.largeurParNotionAilleurs, 1) + " par notion)"),
-      ...ligne("Notions de sa spécialité à leur limite de largeur", Math.round(A.pleinsSpecialite * nbSp) + " sur " + nbSp),
+      ...ligne("Notions de sa spécialité à leur limite de largeur", Math.round(A.pleinsSpecialite * (nbSp + (S ? S.apprises : 0))) + " sur " + (nbSp + (S ? S.apprises : 0))),
       ...ligne("Paires de notions d’un même domaine reliées par une route", pcent(A.densiteSpecialite) + " dans sa spécialité · " + pcent(A.densiteAilleurs) + " ailleurs"),
       ...ligne("Liens de base réduits à un sentier", A.baseSentiers + " sur " + A.baseRoutes),
       ...ligne("Une question de sa spécialité lui coûterait", cout(q.specialite, q0.specialite)),
       ...ligne("Une question quelconque lui coûterait", cout(q.quelconque, q0.quelconque))];
+  }
+  /* Ce qui est nouveau chez celui qui pense : les notions qu'il a apprises, les domaines qui se sont formés, les notions qu'il a créées. */
+  function mqNouveaux() {
+    const r = mq.refs, m = mq.monde, s = mq.sys, S = m.savoir;
+    if (!r || !r.nouveaux) return;
+    const nes = MQ.domainesNes(s), relies = s.reliees.filter((z) => s.cree.has(z)).sort((a, b) => s.cree.get(a).ne - s.cree.get(b).ne);
+    const cle = [mq.graine, mq.taille, S ? S.apprises : -1, nes.map((G) => G.cle + ":" + G.membres.join(",")).join(";"), relies.join(","), Math.floor(enTours(m.t))].join("|");
+    if (cle === mq.cleNouveaux && r.nouveaux.firstChild) return;
+    mq.cleNouveaux = cle;
+    const pilule = (i, titre) => h("button", { class: "pill", type: "button", title: titre || "", onclick: () => select({ t: "notion", id: String(i) }) }, nomNotion(i));
+    const ouvrir = (d, nom) => h("button", { class: "lnk", type: "button", title: "Ouvrir la fiche du domaine " + nom, onclick: () => select({ t: "domaine", id: String(d) }) }, "✦ " + nom);
+    const blocs = [];
+    if (S) {
+      const apprises = Array.from({ length: S.apprises }, (_, x) => S.base + x), suivante = S.apprises < S.total ? S.base + S.apprises : -1;
+      blocs.push(h("div", { class: "grp" }, h("h3", null, "Son savoir · ", S.apprises ? ouvrir(S.domaine, nomDomaine(S.domaine)) : nomDomaine(S.domaine), " · " + S.apprises + " sur " + S.total),
+        apprises.map((i) => pilule(i, "Apprise au tour " + fr(enTours(S.dates[i - S.base]), 1) + ", appuyée sur " + appuisDe(i).map(cite).join(" et "))),
+        h("p", { class: "muted", text: suivante >= 0 ? (S.apprises ? "La suivante" : "Rien n’est encore appris : ce domaine n’existe pas encore. La première notion") + " sera « " + nomMonde(suivante) + " », appuyée sur " + appuisDe(suivante).map(cite).join(" et ") + ". " + attenteApprise() : "Tout son savoir est appris. Ces notions n’existent que chez lui, avec les besoins qui en sont nés." })));
+    } else blocs.push(h("p", { class: "muted", text: mq.qui ? "Il n’apprend rien de plus que les autres : la case « Il apprend en pratiquant » est décochée." : "Un généraliste n’a que les notions de la carte. Choisissez un profil pour voir un spécialiste acquérir des notions que les autres n’ont pas." }));
+    blocs.push(h("div", { class: "grp" }, h("h3", { raw: "Domaines nés de notions créées · " + nes.length }),
+      nes.length ? nes.map((G) => h("p", null, ouvrir(MQ_NES + G.cle, nomDomaineNe(G)), " : ", G.membres.map((z, x) => [x ? ", " : null, h("button", { class: "lnk", type: "button", title: "Ouvrir la fiche de cette notion", onclick: () => select({ t: "notion", id: String(z) }) }, nomCourt(z))])))
+        : h("p", { class: "muted", text: "Aucun pour l’instant. Un domaine se forme quand le système a créé et gardé deux notions entre les deux mêmes domaines : cela arrive quelques fois en cent tours." })));
+    blocs.push(h("div", { class: "grp" }, h("h3", { raw: "Notions créées et reliées · " + relies.length }),
+      relies.length ? relies.slice(-16).map((z) => pilule(z, "Née " + MQ_FORMES[s.cree.get(z).forme] + ", du rapprochement de " + origineIdee(s.cree.get(z)))) : null,
+      h("p", { class: "muted", text: relies.length ? (relies.length > 16 ? "Les seize plus récentes. " : "") + "Chaque nom dit d’où la notion vient : une des deux notions rapprochées, et le domaine de l’autre. Survolez-en une pour lire les deux." : "Aucune pour l’instant." })));
+    r.nouveaux.replaceChildren(h("div", { class: "idx" }, blocs));
+  }
+  /* Dans combien de temps la prochaine notion apprise, au rythme où il pratique ? */
+  function attenteApprise() {
+    const m = mq.monde, S = m.savoir;
+    if (!S || S.apprises >= S.total) return "";
+    const manque = S.seuil * (S.apprises + 1) - S.pratique, rythme = m.t > 0 ? S.pratique / m.t : 0;
+    return rythme > 0 ? "Au rythme où il pratique, dans " + dureeTours(Math.max(0, enTours(manque / rythme))) + " environ." : "Il lui faut l’équivalent de " + nombre(m.p.apprentissage) + (m.p.apprentissage >= 2 ? " tours" : " tour") + " de pratique.";
   }
   /* Les réglages que le témoin partage avec votre système : tout, sauf l'activité libre. */
   function mqTemoin() { for (const k of ["entretien", "prixLargeur", "forfait", "plafond", "plasticite", "fermeture", "baseOuverte", "projection", "reserve", "carrefours", "capTraitement", "capDistribution", "consolidation", "metaplasticite", "poidsEbullition"]) mq.temoin.o[k] = mq.o[k]; }
@@ -168,11 +220,11 @@
     const sortie = MQ.pas(mq.sys, ev);
     MQ.pas(mq.temoin, ev);
     mq.derniere = { ev, sortie };
-    nommerIdees();                                     // les idées nées pendant ce pas reçoivent leur nom
+    if (sortie.apprises) mq.appris = { t: mq.monde.t, notions: sortie.apprises.slice() };      // ce que son métier vient de lui apprendre
     // la dernière activité libre : on note les noms tout de suite, une idée pouvant être oubliée plus tard
     if (sortie.marche || sortie.essai) {
       const bouts = sortie.marche ? [sortie.marche[0], sortie.marche[sortie.marche.length - 1]] : sortie.essai, f = sortie.idee >= 0 ? mq.sys.cree.get(sortie.idee) : null;
-      mq.libre = { t: mq.monde.t, marche: !!sortie.marche, longueur: sortie.marche ? sortie.marche.length - 1 : 0, essai: !!sortie.essai, trouvee: sortie.trouvee, idee: f ? nomsIdees.get(f) || "n° " + f.num : "", noms: bouts.map(cite) };
+      mq.libre = { t: mq.monde.t, marche: !!sortie.marche, longueur: sortie.marche ? sortie.marche.length - 1 : 0, essai: !!sortie.essai, trouvee: sortie.trouvee, idee: f ? nomFiche(f) : "", noms: bouts.map(cite) };
     }
     const a = effortCumule(mq.sys) - a0, b = effortCumule(mq.temoin) - b0;
     mq.fenA.push(a); mq.fenB.push(b); mq.somA += a; mq.somB += b;
@@ -217,11 +269,12 @@
     world.add(mq.halo);
     mq.labFoyer = addLabel({ text: "Foyer", pos: new THREE.Vector3(), zone: "ink", cls: "zone" });
     // les domaines de la spécialité de celui qui pense : un halo qui reste
-    mq.halosSpe = [];
-    if (mq.qui) for (const d of mq.qui.specialite) {
+    mq.halosSpe = []; mq.haloSavoir = null;
+    if (mq.qui) for (const d of mq.qui.specialite.concat(m.savoir ? [m.savoir.domaine] : [])) {
       const c = m.centres[d], hl = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 18), new THREE.MeshBasicMaterial({ color: T["ink"].clone(), transparent: true, opacity: 0.085, depthWrite: false }));
       hl.position.set(c[0], c[1], c[2]); hl.scale.setScalar(3.5); hl.renderOrder = -2;
       world.add(hl); mq.halosSpe.push(hl);
+      if (m.savoir && d === m.savoir.domaine) { hl.visible = false; mq.haloSavoir = hl; }      // il n'apparaît qu'avec la première notion apprise
     }
     // Les noms sur la sphère : les familles, les domaines, et les notions de ce qu'on regarde (une pensée, une notion et ses
     // voisines). Un nom ne se montre que du côté de la sphère tourné vers nous, et s'il ne recouvre pas un nom plus important.
@@ -232,22 +285,27 @@
       for (let d = 0; d < m.D; d++) {
         const c = m.centres[d], l = mq.lieux[d];
         const z = m.zone[d];                                            // 2 : un domaine de la spécialité de celui qui pense ; 1 : ses alentours
-        mq.labDom.push(addLabel({ text: (z === 2 ? "◆ " : z === 1 ? "◇ " : "") + l.domaine.nom, pos: new THREE.Vector3(c[0], c[1], c[2]), cls: "dom" + (z === 2 ? " spe" : z === 1 ? " alen" : ""), pr: z === 2 ? 5 : 4, rayon: 2.2, si: devant, marge: 5 }));
+        mq.labDom.push(addLabel({ text: (l.savoir ? "✦ " : z === 2 ? "◆ " : z === 1 ? "◇ " : "") + l.domaine.nom, pos: new THREE.Vector3(c[0], c[1], c[2]), cls: "dom" + (z === 2 ? " spe" : z === 1 ? " alen" : "") + (l.savoir ? " neuf" : ""), pr: z === 2 ? 5 : 4, rayon: 2.2, si: devant, marge: 5 }));
+        if (l.savoir) continue;                                         // un domaine appris ne déplace pas le nom de sa famille
         if (!parFamille.has(l.famille)) parFamille.set(l.famille, new THREE.Vector3());
         parFamille.get(l.famille).add(mqTmp.a.set(c[0], c[1] / 0.72, c[2]));        // 0,72 : l'écrasement vertical du monde, comme dans le moteur
       }
       for (const [f, v] of parFamille) { v.normalize().multiplyScalar(m.rayon * 1.13); v.y *= 0.72; mq.labFam.push(addLabel({ text: f.nom, pos: v, cls: "fam", pr: 3, si: devant, marge: 6 })); }
     }
     for (let x = 0; x < 22; x++) { const l = addLabel({ text: "", pos: new THREE.Vector3(), cls: "not", pr: 1, rayon: 0.6 }); l.masque = true; mq.labNot.push(l); }
+    // les domaines nés de notions créées : leur nom se pose au milieu de leurs notions, au-dessus de la surface
+    mq.labNes = [];
+    for (let x = 0; x < 10; x++) { const l = addLabel({ text: "", pos: new THREE.Vector3(), cls: "dom neuf", pr: 4.5, rayon: 0.9, si: devant, marge: 5 }); l.masque = true; l.ne = null; mq.labNes.push(l); }
     mq.traits = [];
-    CAMS.maquette.r = clamp(3.25 * Math.sqrt(m.D) * 2.9, 20, 165);
+    CAMS.maquette.r = clamp(3.25 * Math.sqrt(m.DP) * 2.9, 20, 165);
   }
   function styleMaquette() {
     if (!mq.sys || !G.ready || !mq.gE) return;
     const s = mq.sys, m = mq.monde, n = s.n, N = s.N, V = mq.vecs, tm = mqTmp, bg = T.bg;
     mqPlacer();
     const selN = st.sel && st.sel.t === "notion" ? +st.sel.id : -1, selK = st.sel && st.sel.t === "voie-mq" ? +st.sel.id : -1, selD = st.sel && st.sel.t === "domaine" ? +st.sel.id : -1;
-    const duDomaine = (i) => selD >= 0 && i < n && m.dom[i] === selD;
+    const selNe = selD >= MQ_NES ? neDe(selD - MQ_NES) : null;         // un domaine né de notions créées : ses notions sont des idées
+    const duDomaine = (i) => selD >= 0 && (selNe ? selNe.membres.includes(i) : i < n && m.dom[i] === selD);
     // un besoin sélectionné : on montre la toile de la pensée, et le chemin que le système prendrait maintenant pour chacune de ses articulations
     const besoin = st.sel && st.sel.t === "tache" ? m.taches.find((q) => q.id === +st.sel.id) : null;
     let surChemin = null, bouts = null;
@@ -303,6 +361,7 @@
     const foyer = m.foyer;
     ringSel.visible = false;
     for (let i = 0; i < n; i++) {
+      if (!m.tenue[i]) { tm.s.set(0, 0, 0); tm.q.identity(); tm.m.compose(V[i], tm.q, tm.s); mq.gN.setMatrixAt(i, tm.m); continue; }      // une notion du métier pas encore apprise : elle n'existe pas encore
       const sel = i === selN, bout = !!bouts && bouts.has(i), auFoyer = m.dom[i] === foyer;
       const charge = s.o.carrefours ? MQ.chargeDe(s, i) / s.o.capTraitement : 0;          // sa charge, en part de sa capacité de traitement
       const r = tailleNotion(i) * (1 + 0.7 * Math.min(1.6, charge)) * (sel ? 1.5 : bout ? 1.7 : 1);          // plus une notion est centrale, plus son point est gros
@@ -337,7 +396,7 @@
     // Les noms des notions qu'on regarde : celles de la pensée montrée, puis ce qu'elle traverse (les idées d'abord) ; ou la
     // notion choisie et ses voisines, les routes les plus larges d'abord ; ou les deux bouts de la voie choisie. En marche,
     // seulement à vitesse lente : au-delà, les pensées passent trop vite pour qu'on lise.
-    const aNommer = [], vus = new Set(), nommer = (i) => { if (i >= 0 && !vus.has(i) && (i < n || s.cree.has(i))) { vus.add(i); aNommer.push(i); } };
+    const aNommer = [], vus = new Set(), nommer = (i) => { if (i >= 0 && !vus.has(i) && (i < n ? m.tenue[i] === 1 : s.cree.has(i))) { vus.add(i); aNommer.push(i); } };
     const courante = !focus && mq.joue && MQ_VITESSES[mq.vitesse].n <= 2 && mq.derniere ? mq.derniere.sortie : null;
     // dans une pensée, la notion la plus articulée d'abord : c'est elle qu'il faut pouvoir lire si la place manque
     const parDegre = (notions, paires) => { const deg = new Map(); for (const q of paires) for (const x of q) deg.set(x, (deg.get(x) || 0) + 1); return notions.slice().sort((a, b) => (deg.get(b) || 0) - (deg.get(a) || 0)); };
@@ -345,7 +404,12 @@
     else if (pensee || courante) { const p = pensee || courante; parDegre(p.notions, p.trajets.map((tr) => [tr.a, tr.b])).forEach(nommer); for (const pass of [true, false]) for (const tr of p.trajets) for (const x of tr.noeuds) if (estIdee(x) === pass) nommer(x); }
     else if (selN >= 0) { nommer(selN); for (const e of s.adj[selN].filter((e) => s.w[e] > 0 || s.reste[e] > 0).sort((x, y) => s.w[y] - s.w[x])) nommer(s.la[e] === selN ? s.lb[e] : s.la[e]); }
     else if (selK >= 0) { nommer(Math.floor(selK / N)); nommer(selK % N); }
-    else if (selD >= 0) { for (let x = 0; x < m.P; x++) nommer(m.deRang[selD * m.P + x]); for (const q of m.relations) if (q.base && (q.a === selD || q.b === selD)) nommer(m.dom[q.i] === selD ? q.j : q.i); }
+    else if (selNe) { selNe.membres.forEach(nommer); for (const z of selNe.membres) { const f = s.cree.get(z); if (f) { nommer(f.i); nommer(f.j); } } }      // ses notions, puis celles dont elles sont nées
+    else if (selD >= 0 && selD < m.D) {
+      for (let x = 0; x < m.P; x++) nommer(m.deRang[selD * m.P + x]);
+      for (const q of m.relations) if (q.base && (q.a === selD || q.b === selD)) nommer(m.dom[q.i] === selD ? q.j : q.i);
+      if (m.savoir && selD === m.savoir.domaine) for (let x = 0; x < m.savoir.apprises; x++) for (const a of m.savoir.appuis[x]) nommer(a);      // un savoir : les appuis de ses notions
+    }
     mq.labNot.forEach((l, x) => {
       const i = aNommer[x];
       if (i == null) { l.masque = true; return; }
@@ -356,8 +420,21 @@
     // le domaine du foyer est déjà nommé par l'étiquette du foyer
     const domsVus = new Set();
     for (const i of aNommer) if (i < n) domsVus.add(m.dom[i]);
-    mq.labDom.forEach((l, d) => { l.attenue = aNommer.length > 0 && !courante && !domsVus.has(d); l.masque = d === foyer && mq.halo.visible; });
+    mq.labDom.forEach((l, d) => { l.attenue = aNommer.length > 0 && !courante && !domsVus.has(d); l.masque = (d === foyer && mq.halo.visible) || (!!m.savoir && d === m.savoir.domaine && !m.savoir.apprises); });      // un savoir n'a pas de nom tant que rien n'en est appris
     for (const l of mq.labFam) l.attenue = aNommer.length > 0;
+    if (mq.haloSavoir) mq.haloSavoir.visible = m.savoir.apprises > 0;
+    // les domaines nés de notions créées : un nom au milieu de leurs notions
+    const nes = MQ.domainesNes(s);
+    mq.labNes.forEach((l, x) => {
+      const G = nes[x];
+      if (!G) { l.masque = true; l.ne = null; return; }
+      tm.a.set(0, 0, 0);
+      for (const z of G.membres) tm.a.add(V[z]);
+      l.pos.copy(tm.a.multiplyScalar(1 / G.membres.length)); l.pos.y += 1.2;
+      l.masque = false; l.ne = G.cle; l.attenue = aNommer.length > 0 && !courante && selD !== MQ_NES + G.cle;
+      l.pr = selD === MQ_NES + G.cle ? 0.5 : 4.5;                       // le domaine qu'on regarde passe devant les autres noms
+      setLabelText(l, "✦ " + nomDomaineNe(G));
+    });
   }
   /* Ce qui circule : une pensée (ses notions s'allument en bleu, des billes claires parcourent toutes ses articulations
      à la fois), une marche libre (traîne orange), un essai (bille orange), une idée qui naît (les notions dont elle tient
@@ -384,6 +461,8 @@
     if (sortie.marche && sortie.marche.length > 1 && vivant(sortie.marche)) mqTrait(sortie.marche, { dur: 0.9 + 0.3 * sortie.marche.length, color: T.c, radius: 0.17, nb: 6, ecart: 0.05 });
     if (sortie.essai && vivant(sortie.essai)) mqTrait(sortie.essai, { dur: 0.8, color: T.c, radius: sortie.trouvee ? 0.42 : 0.24, nb: 1 });
     if (sortie.idee >= 0 && s.cree.has(sortie.idee)) for (const p of s.cree.get(sortie.idee).sources) if (p < s.n || s.cree.has(p)) mqTrait([p, sortie.idee], { dur: 1.1, color: T.c, radius: 0.34, nb: 2, ecart: 0.12 });
+    // une notion du métier vient d'être apprise : elle s'allume, et ses deux appuis viennent à elle
+    if (sortie.apprises) for (const z of sortie.apprises) { mqPoint(z, { dur: 2.4, color: T.a, radius: 0.62 }); for (const a of appuisDe(z)) mqTrait([a, z], { dur: 1.5, color: T.a, radius: 0.3, nb: 3, ecart: 0.12 }); }
   }
   function mqParticules(i, max) {
     for (let x = mq.traits.length - 1; x >= 0; x--) {
@@ -425,7 +504,7 @@
     let best = -1, bd = touch ? 22 : 11;
     const ecran = new Array(N);
     for (let i = 0; i < N; i++) {
-      if (i >= n && !s.cree.has(i)) continue;                         // une place libre : aucune notion créée ici
+      if (i >= n ? !s.cree.has(i) : !mq.monde.tenue[i]) continue;      // une place libre, ou une notion du métier pas encore apprise
       const p = toScreen(V[i]); ecran[i] = p;
       if (p.z < -1 || p.z > 1) continue;
       const d = Math.hypot(p.x - x, p.y - y);
@@ -433,6 +512,7 @@
     }
     // le nom d'un domaine passe avant les points qu'il recouvre : la sphère est transparente, il y a presque toujours un point dessous
     for (let d = 0; d < mq.labDom.length; d++) { const l = mq.labDom[d]; if (l.rect && l.cls !== "off" && x >= l.rect.x - 2 && x <= l.rect.x + l.rect.w + 2 && y >= l.rect.y - 1 && y <= l.rect.y + l.rect.h + 1) return { node: { kind: "domaine", id: String(d) } }; }
+    for (const l of mq.labNes) if (l.ne != null && l.rect && l.cls !== "off" && x >= l.rect.x - 2 && x <= l.rect.x + l.rect.w + 2 && y >= l.rect.y - 1 && y <= l.rect.y + l.rect.h + 1) return { node: { kind: "domaine", id: String(MQ_NES + l.ne) } };
     if (best >= 0) return { node: { kind: "notion", id: String(best) } };
     let be = -1, ed = touch ? 12 : 6;
     for (const e of s.routes) {
@@ -445,13 +525,20 @@
     return be >= 0 ? { edge: { kind: "voie-mq", id: String(s.la[be] * N + s.lb[be]) } } : null;
   }
   function mqDecrire(sel) {
-    const s = mq.sys, N = s.N;
+    const s = mq.sys, N = s.N, m = mq.monde;
     if (sel.t === "notion") {
       const i = +sel.id;
-      if (estIdee(i)) { const f = ideeDe(i); return [nomNotion(i), f ? "Notion créée " + MQ_FORMES[f.forme] + ", en rapprochant " + cite(f.i) + " et " + cite(f.j) : "Notion créée, oubliée depuis"]; }
-      return [nomNotion(i), nomDomaine(mq.monde.dom[i]) + (mq.monde.p.centralite > 0 ? " · " + direRang(i) : "")];
+      if (estIdee(i)) { const f = ideeDe(i); return [nomNotion(i), f ? "Notion créée " + MQ_FORMES[f.forme] + ", du rapprochement de " + origineIdee(f) : "Notion créée, oubliée depuis"]; }
+      if (estApprise(i)) return [nomNotion(i), nomDomaine(m.dom[i]) + " · notion apprise, appuyée sur " + appuisDe(i).map(cite).join(" et ")];
+      return [nomNotion(i), nomDomaine(m.dom[i]) + (m.p.centralite > 0 ? " · " + direRang(i) : "")];
     }
-    if (sel.t === "domaine") { const d = +sel.id, m = mq.monde, nb = m.relations.filter((q) => q.base && (q.a === d || q.b === d)).length; return [nomDomaine(d), (nomFamille(d) ? nomFamille(d) + " · " : "") + m.P + " notions autour de " + cite(m.deRang[d * m.P]) + " · " + nb + " liens de base · cliquez pour ouvrir sa fiche"]; }
+    if (sel.t === "domaine") {
+      const d = +sel.id;
+      if (d >= MQ_NES) { const G = neDe(d - MQ_NES); return G ? [nomDomaineNe(G), "Domaine nouveau, né de " + G.membres.length + " notions créées entre " + nomDomaine(G.a) + " et " + nomDomaine(G.b) + " · cliquez pour ouvrir sa fiche"] : ["Domaine défait", "Il ne lui restait qu’une notion"]; }
+      if (m.savoir && d === m.savoir.domaine) return [nomDomaine(d), "Domaine nouveau : le savoir de sa spécialité · " + m.savoir.apprises + " notions apprises sur " + m.savoir.total + " · cliquez pour ouvrir sa fiche"];
+      const nb = m.relations.filter((q) => q.base && (q.a === d || q.b === d)).length;
+      return [nomDomaine(d), (nomFamille(d) ? nomFamille(d) + " · " : "") + m.P + " notions autour de " + cite(m.deRang[d * m.P]) + " · " + nb + " liens de base · cliquez pour ouvrir sa fiche"];
+    }
     if (sel.t === "voie-mq") { const k = +sel.id, i = Math.floor(k / N), j = k % N, e = MQ.connue(s, i, j); return [nomNotion(i) + " — " + nomNotion(j), e === undefined ? "Liaison oubliée" : (s.w[e] > 0 ? classeLargeur(s.w[e]) : "Sans route") + (s.origine[e] ? " · " + MQ_ORIGINES[s.origine[e]].toLowerCase() : "")]; }
     return null;
   }
@@ -487,7 +574,7 @@
     const s = mq.sys, m = mq.monde, o = mq.outils, r = mq.refs;
     if (o && o.etape.isConnected) {
       o.etape.textContent = typo("tour " + fr(enTours(m.t), 1) + " · pas " + milliers(m.t));
-      o.val.textContent = typo(milliers(s.largeurTotale) + " sur " + milliers(MQ.plafondDe(s)) + " · " + milliers(s.routes.length) + " routes · " + s.reliees.length + (s.reliees.length > 1 ? " idées" : " idée"));
+      o.val.textContent = typo(milliers(s.largeurTotale) + " sur " + milliers(MQ.plafondDe(s)) + " · " + milliers(s.routes.length) + " routes · " + s.reliees.length + (s.reliees.length > 1 ? " idées" : " idée") + (m.savoir ? " · " + m.savoir.apprises + (m.savoir.apprises > 1 ? " notions apprises" : " notion apprise") : ""));
       const E = s.ebullition, niv = mq.o.niveauEbullition, tol = mq.o.toleranceEbullition;
       o.ebFill.style.width = clamp(E, 0, 100).toFixed(1) + "%";
       o.ebZone.style.left = clamp(niv - tol, 0, 100) + "%"; o.ebZone.style.width = (clamp(niv + tol, 0, 100) - clamp(niv - tol, 0, 100)) + "%";
@@ -503,6 +590,7 @@
     r.e.textContent = Number.isFinite(a) && b > 0 ? (a <= b ? "−" : "+") + fr(Math.abs((100 * (a - b)) / b), 0) + " %" : "—";
     const A = MQ.bilan(s), B = MQ.bilan(mq.temoin), cl = MQ.classes(s), st2 = s.stats, T0 = m.tour;
     if (r.qui) r.qui.replaceChildren(...mqQui(A));
+    mqNouveaux();
     mqDepense(A, B);
     const ligne = (nom, val) => [h("span", null, nom), h("span", { raw: val })];
     const cr = st2.creations, ga = st2.gardees, nees = cr.divagation + cr.exploration + cr.tatonnement, juste = mq.o.entretien === "juste";
@@ -522,6 +610,8 @@
       ...ligne("Idées nées", milliers(nees) + " · " + cr.divagation + " en divaguant, " + cr.exploration + " en explorant" + (cr.tatonnement ? ", " + cr.tatonnement + " en tâtonnant" : "")),
       ...ligne("dont ont reçu une route", String(ga.divagation + ga.exploration + ga.tatonnement)),
       ...ligne("Idées en mémoire", cl.idees + " · " + cl.ideesReliees + (cl.ideesReliees > 1 ? " reliées" : " reliée") + ", " + st2.effaces + " oubliées"),
+      ...ligne("Domaines nouveaux, nés de notions créées", cl.domaines + " en ce moment · " + st2.domainesNes + (st2.domainesNes > 1 ? " formés" : " formé") + " et " + st2.domainesDissous + (st2.domainesDissous > 1 ? " défaits" : " défait") + " depuis le début"),
+      ...(m.savoir ? ligne("Notions apprises de son savoir", m.savoir.apprises + " sur " + m.savoir.total + " · " + m.taches.filter((x) => x.savoir != null).length + " besoins en sont nés") : []),
       ...ligne("Notions qui se sont reliées à une idée", milliers(st2.articulations)),
       ...ligne("Routes par idée reliée", A.traveesParIdee ? fr(A.traveesParIdee, 1) + " en moyenne · " + A.traveesMax + " au plus · " + fr(100 * A.ideesATrois, 0) + " % en ont trois ou plus" : "—"),
       ...ligne("Domaines touchés par une idée reliée", porteeIdees()),
@@ -688,7 +778,7 @@
     refs.creation = curseur("mq-creation", 0, 1, 0.05, o.creation, pcent, (v) => { o.creation = v; });
     refs.prix = curseur("mq-prix", 0, 0.5, 0.01, o.prixLargeur, (v) => fr(v, 2), (v) => { o.prixLargeur = v; refs.juste.replaceChildren(figJuste()); apres(); });
     refs.forfait = curseur("mq-forfait", 0, 0.5, 0.01, o.forfait, (v) => fr(v, 2), (v) => { o.forfait = v; apres(); });
-    const enTout = (v) => fr(v, 1) + " par notion · " + milliers(v * mq.monde.n);
+    const enTout = (v) => fr(v, 1) + " par notion · " + milliers(v * nbTenues());
     refs.plafond = curseur("mq-plafond", 1.5, 10, 0.5, o.plafond, enTout, (v) => { o.plafond = v; apres(); });
     const ent = h("select", { id: "mq-entretien", onchange: (e) => { o.entretien = e.target.value; apres(); } }, MQ_ENTRETIENS.map((x) => h("option", { value: x[0] }, x[1])));
     ent.value = o.entretien; refs.ent = ent;
@@ -700,6 +790,9 @@
     const degre = h("select", { id: "mq-specialisation", onchange: (e) => { mq.specialisation = +e.target.value; renaitre(); } }, MQ_DEGRES.map((x) => h("option", { value: x[0] }, x[1])));
     degre.value = mq.specialisation; degre.disabled = !mq.qui;
     refs.qui = h("div", { class: "scores" });
+    const apprend = coche("mq-apprend", "Il apprend en pratiquant", "Cochée : à force de pratiquer sa spécialité, il acquiert des notions que les autres n’ont pas, une à une. Chacune tient à deux notions qu’il a déjà, et fait naître des besoins qu’il est seul à avoir. Décochée : ses notions sont celles de tout le monde, seuls ses besoins diffèrent. Changer tire un monde neuf.", mq.apprend, (v) => { mq.apprend = v; renaitre(); });
+    apprend.querySelector("input").disabled = !mq.qui || !mq.qui.savoir;
+    refs.nouveaux = h("div");
     const taille = h("select", { id: "mq-taille", onchange: (e) => { mq.taille = +e.target.value; renaitre(); } }, MQ_TAILLES.map((f, i) => h("option", { value: i }, milliers(f * 96) + " notions · " + f * 8 + " domaines · " + f + " familles")));
     taille.value = mq.taille;
     const ponts = choix("mq-ponts", MQ_PONTS, m.ponts, (v) => { m.ponts = v; });
@@ -724,13 +817,14 @@
       h("p", { class: "lead", text: "Un millier de notions séparées en domaines, des pensées qui en réunissent plusieurs et les articulent entre elles, des besoins qui naissent et s’éteignent chacun à son rythme, des carrefours qui ne peuvent ni tout traiter ni tout distribuer, et un système qui ne consacre jamais tout à la pensée du moment : une part de son activité tâtonne, explore, divague, forme des notions nouvelles, et se règle elle-même." }),
       h("p", { text: "À chaque pas, une pensée arrive. Ce n’est pas un trait entre deux notions : c’est une toile. Elle réunit " + fr(mq.monde.p.ampleur, 0) + " notions en moyenne, de un à " + mq.monde.p.domainesMax + " domaines, et chacune doit s’articuler avec une ou plusieurs autres. Votre système applique les règles du modèle. Un témoin vit exactement la même histoire sans aucune activité libre : il consacre tout aux pensées demandées. Moins de dépense, c’est mieux." }),
       mq.lieux ? h("p", { text: "Ce monde est bâti sur une carte. Chaque domaine a un nom (" + exempleNoms()[2] + ", " + exempleNoms()[3] + "), chaque notion aussi (« " + exempleNoms()[0] + " », « " + exempleNoms()[1] + " »), et deux domaines sont liés quand leurs notions le supposent : la farine suppose le blé. Ces liens de base sont des routes dès le départ, et le restent : faute d’usage, une telle route rétrécit, mais ne se ferme pas. Chaque domaine est organisé autour de sa notion centrale. D’autres rapprochements sont possibles, que le système devra trouver. Cliquez le nom d’un domaine, sur la sphère, pour voir à quoi il est lié." }) : null,
-      mq.qui ? h("p", { text: "Ici, c’est " + mq.qui.un + " qui pense : " + pcent(mq.specialisation) + " de ses besoins tiennent à sa spécialité (" + mq.qui.specialite.map(nomDomaine).join(", ") + "), marquée d’un losange plein sur la sphère, ou à ses alentours, marqués d’un losange vide." }) : null,
+      mq.qui ? h("p", { text: "Ici, c’est " + mq.qui.un + " qui pense : " + pcent(mq.specialisation) + " de ses besoins tiennent à sa spécialité (" + mq.qui.specialite.map(nomDomaine).join(", ") + "), marquée d’un losange plein sur la sphère, ou à ses alentours, marqués d’un losange vide." + (mq.monde.savoir ? " En pratiquant, il acquiert aussi son savoir : " + mq.monde.savoir.total + " notions que les autres n’ont pas. Elles apparaissent une à une au-dessus de sa spécialité et forment un domaine nouveau, « " + nomDomaine(mq.monde.savoir.domaine) + " », marqué d’une étoile. De chacune naissent des besoins qu’il est seul à avoir." : "") }) : null,
       h("div", { class: "row" }, refs.jouer),
       h("div", { class: "bloc note" }, h("h3", { text: "Qui pense ?" }),
         reglage("mq-profil", "Profil", "Un généraliste a des besoins dans tous les domaines. Un spécialiste revient sans cesse à deux ou trois domaines, et à ceux que la carte leur relie. Changer tire un monde neuf.", qui),
         reglage("mq-specialisation", "Spécialisation", "La part de ses besoins qui tiennent à sa spécialité. Les autres naissent n’importe où, comme chez un généraliste. Changer tire un monde neuf.", degre),
-        mqQuiTexte(), refs.qui,
+        apprend, mqQuiTexte(), refs.qui,
         h("p", { class: "muted", text: "Une question est une pensée nouvelle, qu’aucun besoin n’a présentée. On relève ce qu’elle coûterait au réseau tel qu’il est, sans qu’il apprenne : les mêmes " + MQ_QUESTIONS + " questions à chaque tour." + (mq.qui ? "" : " Choisissez un profil pour voir ce qu’une spécialité change.") })),
+      h("div", { class: "bloc note" }, h("h3", { text: "Notions et domaines nouveaux" }), refs.nouveaux),
       comprendre(refs),
       h("div", { class: "bloc note" }, h("h3", { text: "La pensée en cours" }), refs.activite),
       h("div", { class: "bloc note" }, h("h3", { text: "L’ébullition intellectuelle" }),
@@ -798,8 +892,8 @@
       REF && REF.architecture && REF.architecture.length ? h("div", { class: "bloc note" }, h("h3", { text: "Ce que changent mes choix d’architecture" }), figArchitecture()) : null,
       REF && REF.profils ? h("div", { class: "bloc note" }, h("h3", { text: "Généraliste ou spécialiste : les mesures" }), figProfils()) : null,
       details("Ce que la maquette simule, et ce qu’elle ne simule pas", null, [
-        h("p", null, h("b", { text: "Simulé. " }), "Couche 1 : des notions portées par des unités, qui ne se relient que si elles en partagent ; des routes de largeur variable ; la plasticité ; la consolidation ; l’entretien payé, sous cinq règles et un plafond ; la création de notions nouvelles ; la réserve. Couche 2 : des pensées qui tiennent plusieurs notions ensemble et les articulent en toile, le routage de chaque articulation, trois formes d’activité libre, la projection suivie d’un chantier, l’anticipation. Couche 3 : le dosage, la curiosité, la métacognition, le méta-apprentissage, la métaplasticité, la jauge d’ébullition et sa pondération, et des ressources limitées jusque dans les carrefours."),
-        h("p", null, h("b", { text: "Non simulé. " }), "L’arbre des idées et le tri des pistes, l’action et le retour d’expérience, la fusion et le redécoupage des notions. La toile d’une pensée est donnée par le monde : le système ne choisit pas quelles notions articuler, seulement comment. Tenir beaucoup de notions à la fois ne coûte rien en soi : la maquette n’a pas de limite de mémoire de travail. Et surtout elle ne simule pas la découverte de problèmes : ici, une liaison ou une idée ne vaut que par les articulations qu’elle raccourcit. Elle ne fait jamais naître un but nouveau, et penser une idée ne dispense pas de parcourir les notions qu’elle réunit. C’est la limite principale : la maquette ne voit d’une idée que le relais."),
+        h("p", null, h("b", { text: "Simulé. " }), "Couche 1 : des notions portées par des unités, qui ne se relient que si elles en partagent ; des routes de largeur variable ; la plasticité ; la consolidation ; l’entretien payé, sous cinq règles et un plafond ; la création de notions nouvelles ; la réserve. Couche 2 : des pensées qui tiennent plusieurs notions ensemble et les articulent en toile, le routage de chaque articulation, trois formes d’activité libre, la projection suivie d’un chantier, l’anticipation. Couche 3 : le dosage, la curiosité, la métacognition, le méta-apprentissage, la métaplasticité, la jauge d’ébullition et sa pondération, et des ressources limitées jusque dans les carrefours. Qui pense : un généraliste ou un spécialiste ; en pratiquant, un spécialiste acquiert des notions que les autres n’ont pas, d’où naissent des besoins qu’il est seul à avoir. Et des domaines nouveaux : le savoir d’une spécialité, ou un domaine né de notions créées."),
+        h("p", null, h("b", { text: "Non simulé. " }), "L’arbre des idées et le tri des pistes, l’action et le retour d’expérience, la fusion et le redécoupage des notions. La toile d’une pensée est donnée par le monde : le système ne choisit pas quelles notions articuler, seulement comment. Tenir beaucoup de notions à la fois ne coûte rien en soi : la maquette n’a pas de limite de mémoire de travail. Et surtout elle ne simule pas la découverte de problèmes : ici, une liaison ou une idée ne vaut que par les articulations qu’elle raccourcit. Une notion que le système crée lui-même ne fait naître aucun besoin : seules les notions qu’une spécialité apprend en font naître, parce que c’est le monde qui les demande. Et penser une idée ne dispense pas de parcourir les notions qu’elle réunit. C’est la limite principale : la maquette ne voit d’une idée que le relais."),
         h("p", null, h("b", { text: "La carte. " }), "L’architecture du monde vient d’une carte écrite à la main : quels domaines sont liés, par quelles notions, ce qui va de soi et ce qui n’est qu’un rapprochement possible. Le moteur ne comprend pas le sens des mots. Il reçoit cette carte, et elle décide de ce qui est relié au départ, de ce qui peut l’être, et des pensées qui se présentent. Ces choix sont de moi." + (REF && REF.architecture && REF.architecture.find((x) => x.id === "hasard") ? " Une carte tirée au hasard, avec autant de liens, donne une dépense de " + fr(REF.architecture.find((x) => x.id === "hasard").total, 2) + " par pas, contre " + fr(REF.architecture[0].total, 2) + " avec la carte écrite." : "")),
         h("p", null, h("b", { text: "À garder en tête. " }), "C’est un jouet. La maquette avance par pas, une pensée par pas : ce qui se passe « en même temps » dans un cerveau y devient la succession rapide de pensées entières. Les chiffres dépendent des réglages choisis pour le monde, et les tableaux « selon le monde » et « selon la complexité des pensées » montrent à quel point. Le détail des règles et des mesures est dans MAQUETTE.md ; les versions précédentes sont archivées."),
       ]));
@@ -860,7 +954,7 @@
     if (o.creation != null) poser("creation", "creation", o.creation, pcent);
     if (o.prix != null) { poser("prixLargeur", "prix", o.prix, (v) => fr(v, 2)); if (r) r.juste.replaceChildren(figJuste()); }
     if (o.forfait != null) poser("forfait", "forfait", o.forfait, (v) => fr(v, 2));
-    if (o.plafond != null) poser("plafond", "plafond", o.plafond, (v) => fr(v, 1) + " par notion · " + milliers(v * mq.monde.n));
+    if (o.plafond != null) poser("plafond", "plafond", o.plafond, (v) => fr(v, 1) + " par notion · " + milliers(v * nbTenues()));
     if (o.entretien) { mq.o.entretien = o.entretien; if (r && r.ent) r.ent.value = o.entretien; }
     if (o.carrefours != null) { mq.o.carrefours = o.carrefours; const c = document.getElementById("mq-carrefours"); if (c) c.checked = o.carrefours; }
     if (o.regulation != null) for (const k of MQ_REGULATEURS) mq.o[k] = o.regulation;
@@ -924,27 +1018,34 @@
   /* Mesuré : un généraliste et des spécialistes, dans le même monde et au même trafic. Trois tableaux : qui pense ; le degré
      de spécialisation ; ce que rapporte chaque mécanisme. */
   function figProfils() {
-    const Q = REF.profils, G = Q.generaliste, M = Q.moyennes.find((x) => x.depart) || Q.moyennes[0];
+    const Q = REF.profils, G = Q.generaliste, M = Q.moyennes.find((x) => x.depart) || Q.moyennes[0], S = M.sans || null;
     const g5 = "grid-template-columns:minmax(0,1.7fr) repeat(4,minmax(0,1fr))", g3 = "grid-template-columns:minmax(0,1.9fr) repeat(2,minmax(0,1fr))";
     const tete = (grille, c) => h("div", { class: "figr-r tete", role: "row", style: grille }, c.map((x) => h("span", { role: "columnheader", text: x })));
     const rang = (grille, nom, vals, ici, titre) => h("div", { class: "figr-r" + (ici ? " ici" : ""), role: "row", style: grille, title: titre || "" }, h("span", { role: "cell", text: nom }), vals.map((v) => h("span", { role: "cell", raw: v })));
     const E = (e) => (e ? ecartTxt(e.ecart, 0) : "—"), pm = (e) => (e ? ecartTxt(e.ecart) + " ± " + fr(e.err, 1) : "—");
-    const dire = (l) => capitale(l.un) + " (" + l.specialite.join(", ") + ") : dépense " + fr(l.total, 3) + " par pas, soit " + fr(l.parArticulation, 3) + " par articulation, " + pm(l.ecartG) + " par rapport au généraliste. " + pcent(l.partSpecialite) + " de ses pensées restent dans sa spécialité, " + pcent(l.partAlentours) + " vont jusqu’aux alentours, " + pcent(l.partAilleurs) + " ailleurs ; une articulation lui coûte " + fr(l.coutSpecialite, 2) + ", " + fr(l.coutAlentours, 2) + " et " + fr(l.coutAilleurs, 2) + ". " + pcent(l.largeurSpecialite) + " de la largeur de ses routes est dans sa spécialité, où " + pcent(l.pleinsSpecialite) + " des notions ont atteint leur limite. Une question de sa spécialité : " + fr(l.question.apres, 2) + " par articulation, contre " + fr(l.question.generaliste, 2) + " pour le généraliste (" + pm(l.question.ecart) + "). Une question quelconque : " + fr(l.quelconque.apres, 2) + " contre " + fr(l.quelconque.generaliste, 2) + " (" + pm(l.quelconque.ecart) + ").";
+    const savoirDe = (l) => (l.sans ? " Son savoir (" + l.savoir + ") : " + fr(l.apprises, 0) + " notions apprises, la première au tour " + fr(l.premiereApprise, 0) + ", la dernière au tour " + fr(l.derniereApprise, 0) + " ; " + pct1(l.partMetier) + " de ses pensées sont nées d’une notion apprise. Sans ce savoir, il dépenserait " + fr(l.sans.parArticulation, 3) + " par articulation : avec, " + pm(l.ecartSavoir) + "." : "");
+    const dire = (l) => capitale(l.un) + " (" + l.specialite.join(", ") + ") : dépense " + fr(l.total, 3) + " par pas, soit " + fr(l.parArticulation, 3) + " par articulation, " + pm(l.ecartG) + " par rapport au généraliste. " + pcent(l.partSpecialite) + " de ses pensées restent dans sa spécialité, " + pcent(l.partAlentours) + " vont jusqu’aux alentours, " + pcent(l.partAilleurs) + " ailleurs ; une articulation lui coûte " + fr(l.coutSpecialite, 2) + ", " + fr(l.coutAlentours, 2) + " et " + fr(l.coutAilleurs, 2) + ". " + pcent(l.largeurSpecialite) + " de la largeur de ses routes est dans sa spécialité, où " + pcent(l.pleinsSpecialite) + " des notions ont atteint leur limite. Une question de sa spécialité : " + fr(l.question.apres, 2) + " par articulation, contre " + fr(l.question.generaliste, 2) + " pour le généraliste (" + pm(l.question.ecart) + "). Une question quelconque : " + fr(l.quelconque.apres, 2) + " contre " + fr(l.quelconque.generaliste, 2) + " (" + pm(l.quelconque.ecart) + ")." + savoirDe(l);
     const mec = [["sans-creation", "Sans création de notions"], ["sans-tatonnement", "Sans tâtonnement"], ["sans-divagation", "Sans divagation"], ["sans-exploration", "Sans exploration au hasard"], ["habitudes", "Sans aucune activité libre"], ["sans-projection", "Sans projection ni chantiers"], ["base-fermable", "Si les liens de base peuvent se fermer"]].filter((x) => G.variantes[x[0]] && M.variantes[x[0]]);
     return [
-      h("p", { text: "Un généraliste et " + Q.lignes.length + " spécialistes, placés dans le même monde : mêmes notions, même carte, même réseau de départ, et autant de pensées par tour. Seul change l’endroit où naissent les besoins. Chez un spécialiste, " + pcent(Q.specialisation) + " des besoins tiennent à sa spécialité." }),
+      h("p", { text: "Un généraliste et " + Q.lignes.length + " spécialistes, sur la même carte : mêmes notions au départ, même réseau, et autant de pensées par tour. " + (S ? "Deux choses changent. L’endroit où naissent les besoins : chez un spécialiste, " + pcent(Q.specialisation) + " tiennent à sa spécialité. Et ce que sa spécialité lui apprend : " + Q.parSavoir + " notions que les autres n’ont pas, acquises en pratiquant, dont chacune fait naître " + Q.besoinsParNotion + " besoins." : "Seul change l’endroit où naissent les besoins. Chez un spécialiste, " + pcent(Q.specialisation) + " des besoins tiennent à sa spécialité.") }),
       h("div", { class: "figr", role: "table", "aria-label": "Dépense, et coût d’une question, selon qui pense" },
         tete(g5, ["Qui pense", "Par artic.", "Écart", "Question de sa spécialité", "Question quelconque"]),
         rang(g5, "Un généraliste", [fr(G.parArticulation, 3), "référence", fr(M.question.generaliste, 2), fr(G.quelconque.apres, 2)], true, "Un généraliste : dépense " + fr(G.total, 3) + " par pas. Les questions des " + Q.lignes.length + " spécialités lui coûtent " + fr(M.question.generaliste, 2) + " par articulation en moyenne ; une question quelconque, " + fr(G.quelconque.apres, 2) + "."),
         Q.lignes.map((l) => rang(g5, capitale(l.un), [fr(l.parArticulation, 3), E(l.ecartG), fr(l.question.apres, 2), fr(l.quelconque.apres, 2)], false, dire(l))),
         rang(g5, "Moyenne des " + Q.lignes.length + " spécialistes", [fr(M.parArticulation, 3), E(M.ecartG), fr(M.question.apres, 2), fr(M.quelconque.apres, 2)], true, "Moyenne des spécialistes : " + pm(M.ecartG) + " de dépense par rapport au généraliste ; une question de la spécialité " + pm(M.question.ecart) + " ; une question quelconque " + pm(M.quelconque.ecart) + ".")),
-      h("p", { class: "muted", text: "Par artic. : tout ce que le système dépense, rapporté à une articulation. Une question : ce que coûterait une articulation d’une pensée nouvelle après " + Q.tours + " tours, sans que le système apprenne (" + Q.nbQuestions + " questions par jeu). Sur la ligne du généraliste, la question « de sa spécialité » est la moyenne de ce que lui coûtent les questions des " + Q.lignes.length + " spécialités. Au départ, avant toute expérience, une question coûte " + fr(M.question.avant, 2) + " à tout le monde. Le détail de chaque ligne est dans son infobulle." }),
+      h("p", { class: "muted", text: "Par artic. : tout ce que le système dépense, rapporté à une articulation. Une question : ce que coûterait une articulation d’une pensée nouvelle après " + Q.tours + " tours, sans que le système apprenne (" + Q.nbQuestions + " questions par jeu) ; elle ne réunit que des notions de la carte, pour qu’un généraliste puisse y répondre. Sur la ligne du généraliste, la question « de sa spécialité » est la moyenne de ce que lui coûtent les questions des " + Q.lignes.length + " spécialités. Au départ, avant toute expérience, une question coûte " + fr(M.question.avant, 2) + " à tout le monde. Le détail de chaque ligne est dans son infobulle." }),
+      S ? [h("h4", { class: "figm-t", text: "Ce que son savoir change" }),
+        h("div", { class: "figr", role: "table", "aria-label": "Le même spécialiste, sans et avec son savoir" },
+          tete(g5, ["Le même spécialiste", "Par artic.", "Écart au généraliste", "Question de sa spécialité", "Question quelconque"]),
+          rang(g5, "Sans son savoir", [fr(S.parArticulation, 3), E(S.ecartG), fr(S.question.apres, 2), fr(S.quelconque.apres, 2)], false, "Sans son savoir : ses notions sont celles de tout le monde, seuls ses besoins diffèrent. Dépense " + fr(S.total, 3) + " par pas, " + pm(S.ecartG) + " par rapport au généraliste."),
+          rang(g5, "Avec son savoir", [fr(M.parArticulation, 3), E(M.ecartG), fr(M.question.apres, 2), fr(M.quelconque.apres, 2)], true, "Avec son savoir : " + Q.parSavoir + " notions de plus, apprises en pratiquant. Dépense " + fr(M.total, 3) + " par pas, " + pm(M.ecartG) + " par rapport au généraliste.")),
+        h("p", { class: "muted", text: "Moyenne des " + Q.lignes.length + " spécialistes. Son savoir " + lire(M.ecartSavoir) + ", par articulation. Il apprend sa première notion au tour " + fr(M.premiereApprise, 0) + " et la dernière au tour " + fr(M.derniereApprise, 0) + ". À la fin, " + fr(M.besoinsMetier, 0) + " de ses " + fr(M.besoinsFin, 0) + " besoins sont nés d’une notion apprise. " + pct1(M.partMetier) + " de ses pensées en viennent ; une de leurs articulations coûte " + fr(M.coutMetier, 2) + ", contre " + fr(M.coutSpecialite, 2) + " pour une pensée de sa spécialité en général. Une notion apprise garde " + fr(M.routesMetier, 1) + " routes, pour " + fr(M.largeurMetier, 1) + " de largeur ; un de ses appuis, né sentier (largeur 1), a " + fr(M.appuisLargeur, 1) + " de largeur en moyenne, pour un maximum de 4." })] : null,
       h("h4", { class: "figm-t", text: "Selon le degré de spécialisation" }),
       h("div", { class: "figr", role: "table", "aria-label": "Dépense, et coût d’une question, selon le degré de spécialisation" },
         tete(g5, ["Besoins qui tiennent à la spécialité", "Par artic.", "Écart", "Question de la spécialité", "Question quelconque"]),
         rang(g5, "Aucun : un généraliste", [fr(G.parArticulation, 3), "référence", fr(M.question.generaliste, 2), fr(G.quelconque.apres, 2)], false),
-        Q.moyennes.map((x) => rang(g5, pcent(x.specialisation), [fr(x.parArticulation, 3), E(x.ecartG), fr(x.question.apres, 2), fr(x.quelconque.apres, 2)], x.depart, pcent(x.specialisation) + " : " + pm(x.ecartG) + " de dépense ; " + pcent(x.partSpecialite + x.partAlentours) + " des pensées restent dans la spécialité ou ses alentours ; " + pcent(x.largeurSpecialite) + " de la largeur des routes est dans la spécialité, où " + pcent(x.pleinsSpecialite) + " des notions ont atteint leur limite ; " + fr(x.baseSentiers, 0) + " liens de base sur " + fr(x.baseRoutes, 0) + " ne sont plus que des sentiers."))),
-      h("p", { class: "muted", text: "Moyenne des " + Q.lignes.length + " spécialistes à chaque degré. Plus on se spécialise, moins on dépense, et plus une question quelconque coûte cher : le système a fermé ce qui ne lui servait pas." }),
+        Q.moyennes.map((x) => rang(g5, pcent(x.specialisation), [fr(x.parArticulation, 3), E(x.ecartG), fr(x.question.apres, 2), fr(x.quelconque.apres, 2)], x.depart, pcent(x.specialisation) + " : " + pm(x.ecartG) + " de dépense ; " + pcent(x.partSpecialite + x.partAlentours) + " des pensées restent dans la spécialité ou ses alentours ; " + pcent(x.largeurSpecialite) + " de la largeur des routes est dans la spécialité, où " + pcent(x.pleinsSpecialite) + " des notions ont atteint leur limite ; " + fr(x.baseSentiers, 0) + " liens de base sur " + fr(x.baseRoutes, 0) + " ne sont plus que des sentiers" + (x.apprises != null ? " ; " + fr(x.apprises, 1) + " notions apprises sur " + Q.parSavoir + (Number.isFinite(x.derniereApprise) ? ", la dernière au tour " + fr(x.derniereApprise, 0) : "") : "") + "."))),
+      h("p", { class: "muted", text: "Moyenne des " + Q.lignes.length + " spécialistes à chaque degré. Plus on se spécialise, plus une question quelconque coûte cher : le système a rétréci ce qui ne lui servait pas." + (S ? " Et plus on pratique, plus vite on apprend : le détail est dans les infobulles." : "") }),
       mec.length ? [h("h4", { class: "figm-t", text: "Ce que rapporte chaque mécanisme" }),
         h("div", { class: "figr", role: "table", "aria-label": "Ce que rapporte chaque mécanisme, pour un généraliste et pour un spécialiste" },
           tete(g3, ["Ce qu’on retire", "Un généraliste", "Un spécialiste"]),
@@ -954,20 +1055,27 @@
   /* L'aide : qui pense. Ce qu'est un profil, d'où viennent sa spécialité et ses alentours, ce qu'est une question. */
   function aideProfil() {
     const m = mq.monde, D = MQ.DEFAUTS.monde, carte = VOC.carte(MQ_TAILLES[mq.taille]), ex = carte.profils.find((p) => p.id === "boulanger") || carte.profils[0];
-    const s0 = mq.qui ? mq.specialisation : D.specialisation;
+    const s0 = mq.qui ? mq.specialisation : D.specialisation, sv = ex && ex.savoir ? ex.savoir : null;
+    // l'exemple d'une notion apprise et de ses deux appuis, pris dans la carte
+    const appui = (a) => (a[0] >= 0 ? carte.domaines[a[0]].notions[a[1] - 1] : sv.notions[a[1] - 1]);
     return [
-      h("p", { text: "Jusqu’ici, celui qui pensait était un généraliste : ses besoins naissaient dans les " + m.D + " domaines, autant dans l’un que dans l’autre. C’est le cas d’une intelligence à qui l’on demande de tout. Mais un boulanger, un bûcheron, un physicien ne pensent pas aux mêmes choses : chacun revient sans cesse à quelques domaines." }),
+      h("p", { text: "Jusqu’ici, celui qui pensait était un généraliste : ses besoins naissaient dans les " + m.DP + " domaines, autant dans l’un que dans l’autre. C’est le cas d’une intelligence à qui l’on demande de tout. Mais un boulanger, un bûcheron, un physicien ne pensent pas aux mêmes choses, et n’ont pas les mêmes notions : chacun revient sans cesse à quelques domaines, et y apprend ce que les autres ignorent." }),
       liste("ul", [
         ex ? [h("b", { text: "Une spécialité. " }), "Deux ou trois domaines où les pensées reviennent bien plus qu’ailleurs. Pour " + ex.un + " : " + ex.specialite.map(nomDomaine).join(", ") + ". Ce monde propose " + carte.profils.length + " profils."] : null,
         [h("b", { text: "Ses alentours. " }), "Les domaines qu’un lien de la carte réunit à la spécialité. Ils ne sont pas choisis : ils viennent de la carte. Un domaine lié par un lien de base compte double."],
         [h("b", { text: "Ses besoins. " }), pcent(s0) + " tiennent à sa spécialité : " + pcent(D.partSpecialite) + " d’entre eux naissent dans ses domaines mêmes, les autres dans ses alentours. Le reste naît n’importe où, comme chez un généraliste. Une pensée à plusieurs domaines s’étend ensuite comme toujours : le plus souvent vers un domaine lié."],
         [h("b", { text: "Son foyer et ses pensées inédites. " }), "Ils suivent la même règle : le foyer se pose le plus souvent dans la spécialité."],
-        [h("b", { text: "Ce qui ne change pas. " }), "Le monde, ses notions, la carte, le réseau de départ, et le nombre de pensées par tour. Un spécialiste pense autant qu’un généraliste, mais pas aux mêmes choses. Personne ne naît boulanger : le réseau de départ est le même pour tous."],
-        [h("b", { text: "Une question. " }), "Une pensée nouvelle, tirée comme le monde tire ses besoins, mais qu’aucun besoin n’a présentée. On relève ce qu’elle coûterait au réseau tel qu’il est, sans qu’il apprenne. Deux jeux : des questions de la spécialité, et des questions quelconques. On pose les mêmes au généraliste."],
-        [h("b", { text: "Sur la sphère. " }), "Un losange plein marque les domaines de la spécialité, entourés d’un halo ; un losange vide, ses alentours."],
+        sv ? [h("b", { text: "Son savoir. " }), "Une spécialité apprend des notions que les autres n’ont pas. Pour " + ex.un + " : « " + sv.notions.slice(0, 4).join(" », « ") + " », et " + (sv.notions.length - 4) + " autres. Il y en a " + sv.notions.length + " par profil, écrites dans la carte. Personne ne les a au départ, pas même lui."] : null,
+        sv ? [h("b", { text: "Apprendre en pratiquant. " }), "Chaque pensée compte pour la part de ses notions qui tient à la spécialité : une pensée toute de la spécialité vaut un pas de pratique, une pensée d’ailleurs ne vaut rien. Quand il s’en est accumulé l’équivalent de " + nombre(D.apprentissage) + (D.apprentissage >= 2 ? " tours" : " tour") + ", la notion suivante est apprise. Plus il est spécialisé, plus il apprend vite."] : null,
+        sv ? [h("b", { text: "Ses appuis. " }), "Une notion apprise repose sur deux notions qu’il a déjà : « " + sv.notions[0] + " », sur « " + sv.appuis[0].map(appui).join(" » et « ") + " ». Les deux liens naissent avec elle, comme des sentiers. Ils s’élargissent à l’usage et, comme les liens de base, ne se ferment pas. Les premières notions apprises servent d’appui aux suivantes."] : null,
+        sv ? [h("b", { text: "Les besoins qui en naissent. " }), "Chaque notion apprise fait naître " + D.besoinsParNotion + " besoins : des pensées qui la réunissent à ses deux appuis et à d’autres notions de la spécialité. Il est seul à les avoir. Ils s’ajoutent aux siens."] : null,
+        sv ? [h("b", { text: "Un domaine nouveau. " }), "Ces notions forment un domaine que la carte ne compte pas : « " + sv.nom + " », pour " + ex.un + ". Il apparaît avec la première notion apprise, au-dessus de la spécialité."] : null,
+        [h("b", { text: "Ce qui ne change pas. " }), "La carte et ses " + milliers(m.nP) + " notions : c’est ce que tout le monde sait. Le réseau de départ, et le nombre de pensées par tour. Personne ne naît boulanger : au départ, un spécialiste a les mêmes notions et les mêmes routes qu’un autre. Ce qui le distingue se construit."],
+        [h("b", { text: "Une question. " }), "Une pensée nouvelle, tirée comme le monde tire ses besoins, mais qu’aucun besoin n’a présentée. On relève ce qu’elle coûterait au réseau tel qu’il est, sans qu’il apprenne. Deux jeux : des questions de la spécialité, et des questions quelconques. On pose les mêmes au généraliste : elles ne réunissent donc que des notions de la carte."],
+        [h("b", { text: "Sur la sphère. " }), "Un losange plein marque les domaines de la spécialité, entourés d’un halo ; un losange vide, ses alentours ; une étoile, un domaine nouveau."],
       ].filter(Boolean)),
       REF && REF.profils ? figProfils() : null,
-      h("p", { class: "muted", text: "À garder en tête. Un spécialiste n’a pas plus de notions dans sa spécialité qu’un autre : chaque domaine en compte " + m.P + ". Dans un esprit, se spécialiser, c’est aussi découper plus fin ; la maquette ne le fait pas. Et la liste des profils est de moi, comme la carte." }),
+      h("p", { class: "muted", text: "À garder en tête. La maquette ne retire aucune notion à personne : un boulanger y connaît « atome » comme un physicien, mais ses routes vers elle sont devenues des sentiers. Un généraliste n’apprend aucun savoir : c’est une simplification. Et les notions de chaque savoir, leurs appuis, le rythme auquel on les apprend et le nombre de besoins qu’elles font naître sont des choix de ma part, comme la carte et la liste des profils." }),
     ];
   }
   /* Mesuré : ce que changent les limites des carrefours. */
@@ -1119,7 +1227,7 @@
      lien de base, un rapprochement, et ce que la carte décide. */
   function aideCarte() {
     const m = mq.monde, parFamille = new Map(), ex = exempleNoms();
-    mq.lieux.forEach((l, d) => { if (!parFamille.has(l.famille)) parFamille.set(l.famille, []); parFamille.get(l.famille).push(d); });
+    mq.lieux.forEach((l, d) => { if (l.savoir) return; if (!parFamille.has(l.famille)) parFamille.set(l.famille, []); parFamille.get(l.famille).push(d); });      // les domaines de la carte ; un savoir n'en fait pas partie
     const N0 = (mq.lieux.find((l) => l.domaine.nom === ex[2]) || mq.lieux[0]).domaine.notions;
     const base = m.relations.filter((q) => q.base), rapp = m.relations.filter((q) => !q.base);
     const dire = (q) => "« " + nomMonde(q.i) + " » et « " + nomMonde(q.j) + " » (" + nomDomaine(m.dom[q.i]) + ", " + nomDomaine(m.dom[q.j]) + ")";
@@ -1127,7 +1235,7 @@
     const exB = avec(base, "farine"), exR = avec(rapp, "miel"), maxLiens = Math.max(...m.apparentes.map((l) => l.length));
     const H = REF && REF.architecture ? REF.architecture.find((x) => x.id === "hasard") : null;
     return [
-      h("p", { text: "L’architecture de ce monde ne vient ni du hasard ni de la géométrie. Elle vient d’une carte, qui dit quels domaines sont liés, et par quelles notions. Ce monde compte " + m.D + " domaines en " + parFamille.size + " familles. Cliquez un domaine pour ouvrir sa fiche : ses notions, et tout ce à quoi il est lié." }),
+      h("p", { text: "L’architecture de ce monde ne vient ni du hasard ni de la géométrie. Elle vient d’une carte, qui dit quels domaines sont liés, et par quelles notions. Ce monde compte " + m.DP + " domaines en " + parFamille.size + " familles. Cliquez un domaine pour ouvrir sa fiche : ses notions, et tout ce à quoi il est lié." }),
       h("div", { class: "lex" }, [...parFamille].map(([f, l]) => [h("span", { class: "nm", text: f.nom }),
         h("span", null, l.slice().sort((a, b) => nomDomaine(a).localeCompare(nomDomaine(b), "fr")).map((d, x) => [x ? " · " : null, h("button", { class: "lnk", type: "button", title: "Ouvrir la fiche du domaine " + nomDomaine(d), onclick: () => select({ t: "domaine", id: String(d) }) }, nomDomaine(d))]))])),
       liste("ul", [
@@ -1137,7 +1245,8 @@
         [h("b", { text: "Dans un domaine. " }), "Les " + m.P + " notions ont un rang, de la plus centrale à la moins centrale : dans le domaine " + ex[2] + ", « " + N0[0] + " », puis « " + N0[1] + " », « " + N0[2] + " », jusqu’à « " + N0[N0.length - 1] + " ». " + (m.p.depart === "centre" ? "Au départ, les routes du domaine partent de sa notion centrale." : "Au réglage actuel, les routes du domaine partent au départ d’une notion quelconque.")],
         [h("b", { text: "Sur la sphère. " }), "Deux domaines liés sont placés aussi près que possible l’un de l’autre. Tous ne peuvent pas être voisins : un domaine a jusqu’à " + maxLiens + " liens. Les longs traits gris qui traversent le monde sont des liens de base entre domaines éloignés sur la sphère."],
         [h("b", { text: "Les pensées. " }), "Une pensée à plusieurs domaines prend le plus souvent des domaines liés, et passe de l’un à l’autre par les deux notions du lien. Parfois elle prend un domaine à deux pas, que seul un troisième relie au sien ; rarement, un domaine pris n’importe où."],
-        [h("b", { text: "Les idées. " }), "Une idée porte le nom des deux notions que le système n’arrivait pas à articuler quand elle est née : « " + ex[0] + " × " + ex[1] + " », par exemple."],
+        [h("b", { text: "Les idées. " }), "Une notion créée par le système porte un nom qui dit d’où elle vient : une des deux notions qu’il a rapprochées, et le domaine de l’autre. Née de « " + ex[0] + " » et de « " + ex[1] + " », une notion du domaine " + ex[3] + ", elle s’appelle « " + (VOC ? VOC.nomIdee(ex[0], ex[3]) : ex[0]) + " ». Sa fiche donne les deux notions, et la façon dont elle est née."],
+        [h("b", { text: "Les domaines nouveaux. " }), "La carte n’est pas figée : des domaines s’y ajoutent en cours de route, marqués d’une étoile. Le savoir d’une spécialité, qui apparaît quand sa première notion est apprise. Et un domaine né de notions créées : quand le système a créé et gardé deux notions entre les deux mêmes domaines, elles forment un domaine, qui porte le nom des deux (« " + (VOC ? VOC.nomDomaineNe(ex[2], ex[3]) : ex[2] + " et " + ex[3]) + " », par exemple)."],
       ].filter(Boolean)),
       h("p", { class: "muted", text: "À garder en tête : cette carte est de moi. J’ai choisi les domaines, leurs notions, et jugé ce qui va de soi et ce qui n’est qu’un rapprochement possible. Le moteur ne comprend pas le sens des mots : il reçoit la carte et s’en sert." + (H ? " Une carte tirée au hasard, avec autant de liens, donne une dépense de " + fr(H.total, 2) + " par pas, contre " + fr(REF.architecture[0].total, 2) + " avec la carte écrite : les mesures ne tiennent pas au détail de mes choix." : "") }),
     ];
@@ -1152,14 +1261,15 @@
     refs.juste.replaceChildren(figJuste());
     return h("div", { class: "bloc note aide" }, h("h3", { text: "Comprendre la maquette" }),
       aide("voir", "Que représentent les points et les traits ?", [lex([
-        ["Un point", "Une notion, une connaissance. Ce monde en compte " + milliers(m.n) + ". Survolez un point pour lire son nom ; cliquez-le pour ouvrir sa fiche. Chaque point représente un petit ensemble d’unités, pas une unité isolée."],
-        ["Un amas", "Un domaine : " + m.P + " notions qui vont ensemble. Il y en a " + m.D + ", répartis sur une sphère, chacun avec son nom. Les domaines d’une même famille, dont le nom est écrit en capitales, sont voisins."],
+        ["Un point", "Une notion, une connaissance. Ce monde en compte " + milliers(nbTenues()) + ". Survolez un point pour lire son nom ; cliquez-le pour ouvrir sa fiche. Chaque point représente un petit ensemble d’unités, pas une unité isolée."],
+        ["Un amas", "Un domaine : " + m.P + " notions qui vont ensemble. Il y en a " + m.DP + ", répartis sur une sphère, chacun avec son nom. Les domaines d’une même famille, dont le nom est écrit en capitales, sont voisins."],
         ["Un nom près d’un point", "À l’arrêt, les notions de la dernière pensée sont nommées sur la sphère. Quand vous choisissez une notion, ses voisines le sont aussi. En marche, seulement à vitesse lente."],
         ["Un gros point", "Une notion centrale : les pensées y reviennent souvent, et les autres notions s’articulent autour d’elle. La plus centrale de chaque domaine est au milieu de son amas. Tout point grossit aussi avec le trafic qu’il traite ; chargé au-delà de sa capacité, il ressort plus clair."],
         ["Les routes de départ", "En gris. Dans un domaine, elles partent de sa notion centrale : c’est autour d’elle que ce savoir est organisé. Entre deux domaines, chaque lien de base de la carte est une route : les longs traits gris relient des domaines que leurs notions rapprochent, même s’ils sont loin sur la sphère."],
         ["Le nom d’un domaine", "Cliquez-le : sa fiche donne ses notions, ses liens de base, et les rapprochements que le système peut encore trouver."],
         ["Ce qui va de soi reste relié", "Une route de base ne se ferme pas : si plus aucune pensée ne l’emprunte, elle rétrécit jusqu’à un sentier, et reste. La case « Liens de base toujours ouverts », dans « L’entretien des routes », permet de voir ce qui se passe autrement."],
-        ["Un point orange", "Une notion créée par le système. Elle porte le nom des deux notions qu’elle rapproche. Elle se tient juste au-dessus de la surface, entre les notions qu’elle réunit, et plus haut si elles sont éloignées. Petite et pâle tant qu’elle n’a aucune route."],
+        ["Un point orange", "Une notion créée par le système. Son nom dit d’où elle vient : une des deux notions qu’elle rapproche, et le domaine de l’autre. Elle se tient juste au-dessus de la surface, entre les notions qu’elle réunit, et plus haut si elles sont éloignées. Petite et pâle tant qu’elle n’a aucune route."],
+        ["Une étoile", "Un domaine nouveau, que la carte ne comptait pas : le savoir d’une spécialité, qui apparaît avec sa première notion apprise, ou un domaine né de notions créées. Cliquez son nom pour ouvrir sa fiche."],
         ["Un trait", "Une route entre deux notions : une association. Une pensée en emprunte beaucoup à la fois."],
         ["Son épaisseur", "La largeur de la route. Plus elle est large, moins elle coûte à traverser."],
         ["Sa couleur", "Gris : réseau de départ. Orange : liaison trouvée par l’activité libre. Vert : route construite par un chantier. Bleu : chantier en cours."],
@@ -1239,10 +1349,12 @@
           [h("b", { text: "Elle fait le pont, puis davantage. " }), "Entre deux notions que rien ne peut relier directement, elle offre d’abord un passage en deux travées. Dès qu’elle les a, elle se relie aussi, si cela en vaut la peine, aux autres notions dont elle est née ; plus tard, d’autres viennent s’y relier en tâtonnant. Une idée n’articule donc pas seulement deux notions : elle devient un nœud où plusieurs se tiennent."],
           [h("b", { text: "Elle devient une notion à part entière. " }), "Les pensées passent par elle, les marches aussi. Les notions qui partagent ses unités peuvent s’y relier, et elle peut à son tour entrer dans une idée nouvelle."],
           [h("b", { text: "Sa portée est limitée. " }), "Elle ne touche que les domaines dont elle tient des unités : deux ou trois le plus souvent. Et comme tout carrefour, elle ne peut ni traiter ni distribuer sans limite."],
+          [h("b", { text: "Elle a un nom. " }), "Il dit d’où elle vient : une des deux notions rapprochées (la moins centrale, celle que le nom distingue le mieux), et le domaine de l’autre. Si une notion créée porte déjà ce nom, les rôles s’échangent."],
+          [h("b", { text: "Elle peut former un domaine. " }), "Quand le système a créé et gardé deux notions entre les deux mêmes domaines, elles forment un domaine nouveau, qui porte le nom des deux. Comme dans tout domaine, ses notions ont une unité en commun : elles peuvent être reliées entre elles, et le système se demande une fois, pour chaque paire, si cela vaut une route. Le domaine se défait s’il ne lui reste qu’une notion. Le monde, lui, ne demande rien à ce domaine : aucun besoin n’y naît."],
         ]),
         h("p", { text: "Son sort se joue comme celui d’une liaison trouvée. La projection juge d’abord le pont, ses deux travées ensemble : s’il vaut son entretien, un chantier s’ouvre, et elle juge ensuite une à une les travées vers les autres notions dont l’idée est née. Sinon l’idée reste en réserve, sans route, donc sans frais ; elle sera réexaminée quand une articulation pénible reviendra entre les domaines qu’elle touche. Une idée restée " + G0.memoireIdee + " tours sans aucune route est oubliée." }),
-        I ? mesure("Dans le monde de départ, " + milliers(I.creations) + " notions naissent par monde en " + P.tours + " tours : " + milliers(I.creationsTatonnement) + " en tâtonnant, " + milliers(I.creationsExploration) + " en explorant, " + milliers(I.creationsDivagation) + " en divaguant. " + milliers(I.gardees) + " reçoivent une route (" + milliers(I.gardeesTatonnement) + ", " + milliers(I.gardeesExploration) + " et " + milliers(I.gardeesDivagation) + "). En moyenne, " + milliers(I.ideesReliees) + " idées sont reliées au réseau, et " + fr(100 * I.parIdee, 1) + " % des pensées passent par l’une d’elles au moins. À la fin, une idée reliée a " + fr(I.traveesParIdee, 1) + " routes en moyenne, et " + fr(100 * I.ideesATrois, 0) + " % en ont trois ou plus. Retirer la création " + lire(refV("sans-creation")) + " ; ne plus créer en tâtonnant " + lire(refV("creation-libre")) + " ; faire naître les idées simples ponts, sans les relier aussitôt aux autres notions dont elles sont nées, " + lire(refV("idees-ponts")) + ".") : null,
-        h("p", { text: "La limite est importante. Dans la maquette, une idée n’est qu’un relais : elle ne vaut que par les articulations qu’elle raccourcit. Penser une idée ne dispense pas de parcourir les notions qu’elle réunit, et elle n’ouvre aucune question nouvelle. Ce qu’une idée apporte de plus dans un esprit, la maquette ne le compte pas." }),
+        I ? mesure("Dans le monde de départ, " + milliers(I.creations) + " notions naissent par monde en " + P.tours + " tours : " + milliers(I.creationsTatonnement) + " en tâtonnant, " + milliers(I.creationsExploration) + " en explorant, " + milliers(I.creationsDivagation) + " en divaguant. " + milliers(I.gardees) + " reçoivent une route (" + milliers(I.gardeesTatonnement) + ", " + milliers(I.gardeesExploration) + " et " + milliers(I.gardeesDivagation) + "). En moyenne, " + milliers(I.ideesReliees) + " idées sont reliées au réseau, et " + fr(100 * I.parIdee, 1) + " % des pensées passent par l’une d’elles au moins. À la fin, une idée reliée a " + fr(I.traveesParIdee, 1) + " routes en moyenne, et " + fr(100 * I.ideesATrois, 0) + " % en ont trois ou plus. Retirer la création " + lire(refV("sans-creation")) + " ; ne plus créer en tâtonnant " + lire(refV("creation-libre")) + " ; faire naître les idées simples ponts, sans les relier aussitôt aux autres notions dont elles sont nées, " + lire(refV("idees-ponts")) + "." + (I.domainesNes != null ? " Il se forme " + fr(I.domainesNes, 1) + " domaines nouveaux par monde, et il en reste " + fr(I.domainesFin, 1) + " à la fin ; ne pas laisser les notions créées former de domaine " + lire(refV("sans-domaines")) + "." + (I.nesNb ? " Dans " + I.nesMondes + " mondes regardés après 150 tours, " + I.nesNb + " de ces domaines existent, et " + (I.nesRoutes ? I.nesRoutes + (I.nesRoutes > 1 ? " routes relient" : " route relie") + " leurs notions entre elles." : "aucune route ne relie leurs notions entre elles : ce sont des regroupements, qui ont un nom et une unité commune, pas encore des structures qui servent.") : "") : "")) : null,
+        h("p", { text: "La limite est importante. Dans la maquette, une idée n’est qu’un relais : elle ne vaut que par les articulations qu’elle raccourcit. Penser une idée ne dispense pas de parcourir les notions qu’elle réunit, et elle n’ouvre aucune question nouvelle : le monde ne demande que ce qu’il connaît. Seules les notions qu’une spécialité apprend font naître des besoins. Ce qu’une idée apporte de plus dans un esprit, la maquette ne le compte pas." }),
       ]),
       aide("regulation", "Qu’est-ce que la régulation : dosage, curiosité, métacognition ?", [
         h("p", { text: "C’est la troisième couche du modèle : ce qui règle la circulation et les chantiers. Dans la maquette, six régulateurs travaillent en permanence, chacun avec sa case à cocher. Le sixième, la pondération de l’ébullition, a sa propre section plus bas." }),
@@ -1330,12 +1442,14 @@
   /* ---- l'activité : la pensée qui vient de passer, et la dernière activité libre ---- */
   /* À quel point les domaines d'une pensée sont éloignés : 1, tous liés par la carte ; 2, l'un n'est qu'à deux pas ; 3, l'un n'a aucun lien avec les autres. */
   const ecartDomaines = (notions) => {
-    const m = mq.monde, doms = domainesDe(notions);
+    const m = mq.monde, doms = domainesDe(notions), S = m.savoir;
+    // un savoir tient aux domaines de sa spécialité : ses notions s'y appuient
+    const lies = (a, b) => m.lienDe.has(a < b ? a * m.D + b : b * m.D + a) || (!!S && ((a === S.domaine && S.attaches.includes(b)) || (b === S.domaine && S.attaches.includes(a))));
     let pire = 0;
-    for (let x = 1; x < doms.length; x++) { let mieux = 3; for (let y = 0; y < x; y++) { const a = doms[x], b = doms[y]; mieux = Math.min(mieux, m.lienDe.has(a < b ? a * m.D + b : b * m.D + a) ? 1 : m.deuxPas[a].includes(b) ? 2 : 3); } pire = Math.max(pire, mieux); }
+    for (let x = 1; x < doms.length; x++) { let mieux = 3; for (let y = 0; y < x; y++) { const a = doms[x], b = doms[y]; mieux = Math.min(mieux, lies(a, b) ? 1 : m.deuxPas[a].includes(b) ? 2 : 3); } pire = Math.max(pire, mieux); }
     return pire;
   };
-  const direEcart = (notions) => ["", ", domaines liés par la carte", ", pensée lointaine : un de ses domaines n’est qu’à deux pas des autres", ", pensée très lointaine : un de ses domaines n’a aucun lien avec les autres"][ecartDomaines(notions)];
+  const direEcart = (notions) => ["", ", domaines liés entre eux", ", pensée lointaine : un de ses domaines n’est qu’à deux pas des autres", ", pensée très lointaine : un de ses domaines n’a aucun lien avec les autres"][ecartDomaines(notions)];
   const lienCarte = (i, j) => mq.relDe.get(Math.min(i, j) * mq.monde.n + Math.max(i, j));
   const complexite = (notions, liens) => { const doms = domainesDe(notions); return notions.length + " notions " + (doms.length > 1 ? "de " + doms.length + " domaines" : "d’un même domaine") + " (" + doms.map(nomDomaine).join(", ") + ") · " + liens.length + (liens.length > 1 ? " articulations" : " articulation"); };
   /* Ce qu'une pensée a traversé en plus de ses propres notions, et combien de ses articulations ont dû faire un détour. */
@@ -1361,25 +1475,28 @@
     const vivante = so.trajets.every((tr) => tr.noeuds.every((i) => i < s.n || s.cree.has(i)));
     const suite = (x) => (x.trouvee ? "liaison trouvée." : x.idee ? "liaison impossible. Une notion nouvelle est née de ce rapprochement : l’idée « " + x.idee + " »." : "liaison impossible.");
     r.activite.replaceChildren(...[
-      h("p", null, h("b", { raw: "Tenir ensemble " + enumerer(t.notions, 8) }), h("span", { raw: " · " + complexite(t.notions, t.liens) + direEcart(t.notions) + (t.type === "inedite" ? ", pensée inédite" : t.type === "recente" ? ", besoin récent" : "") + (t.focal ? ", pensée du foyer" : "") })),
+      h("p", null, h("b", { raw: "Tenir ensemble " + enumerer(t.notions, 8) }), h("span", { raw: " · " + complexite(t.notions, t.liens) + direEcart(t.notions) + (t.type === "inedite" ? ", pensée inédite" : t.type === "recente" ? ", besoin récent" : "") + (t.focal ? ", pensée du foyer" : "") + (so.savoir >= 0 ? ", née d’une notion apprise" : "") })),
       vivante ? figPensee(t.notions, t.liens, so.trajets) : null,
+      so.savoir >= 0 ? h("p", { class: "muted", text: "Cette pensée est née de " + cite(so.savoir) + ", une notion de son savoir : " + (mq.qui ? mq.qui.un : "lui") + " est seul à l’avoir." }) : null,
+      mq.appris && mq.monde.t - mq.appris.t <= 2 * mq.monde.tour ? h("p", { class: "muted", text: "Il y a " + (mq.monde.t - mq.appris.t) + " pas, il a appris " + mq.appris.notions.map((z) => cite(z) + ", appuyée sur " + appuisDe(z).map(cite).join(" et ")).join(" ; ") + ". Des besoins en naissent." }) : null,
       h("p", { class: "muted", text: (pv ? "La pensée revient " + pv.deg + " fois à " + cite(pv.i) + ", " + direRang(pv.i) + ". " : "") + "Effort " + fr(so.effort) + " pour " + so.trajets.length + (so.trajets.length > 1 ? " articulations : " : " articulation : ") + direTraversee(v, so.trajets.length) + "." }),
       d.ev.indice ? h("p", { class: "muted", text: "Indice : une pensée à venir, qui articulera " + cite(d.ev.indice.a) + " et " + cite(d.ev.indice.b) + ", est annoncée." }) : null,
       l ? h("p", { class: "muted", text: "Dernière activité libre, il y a " + (mq.monde.t - l.t) + " pas : " + (l.marche ? "une marche partie de " + l.noms[0] + " et arrivée à " + l.noms[1] + ", en passant par " + (l.longueur - 1) + (l.longueur > 2 ? " autres notions" : " autre notion") + (l.essai ? ", puis un rapprochement de ces deux notions : " + suite(l) : ", sans suite : ce rapprochement était déjà connu.") : "un essai entre " + l.noms[0] + " et " + l.noms[1] + " : " + suite(l)) }) : null,
     ].filter(Boolean));
   }
   function mqBesoins() {
-    const m = mq.monde, r = mq.refs, t = m.t;
-    r.etat.textContent = typo(m.actives.length + " besoins en vie, " + m.attente.length + " à naître, annoncés par des indices. Depuis le début : " + m.naissances + " naissances, " + m.morts + " disparitions.");
-    const cle = [mq.graine, mq.taille, m.foyer, m.actives.length, Math.floor(enTours(t) / 2)].join("|");
+    const m = mq.monde, r = mq.refs, t = m.t, appris = m.savoir ? m.actives.filter((q) => q.savoir != null) : [];
+    r.etat.textContent = typo(m.actives.length + " besoins en vie, " + m.attente.length + " à naître, annoncés par des indices." + (m.savoir ? " " + appris.length + " sont nés d’une notion apprise." : "") + " Depuis le début : " + m.naissances + " naissances, " + m.morts + " disparitions.");
+    const cle = [mq.graine, mq.taille, m.foyer, m.actives.length, appris.length, Math.floor(enTours(t) / 2)].join("|");
     if (cle === mq.cleBesoins && r.besoins.firstChild) return;
     mq.cleBesoins = cle;
     const liste = m.actives.filter((q) => q.domaines.includes(m.foyer)).sort((x, y) => MQ.poidsDe(y, t) - MQ.poidsDe(x, t)).slice(0, 12);
-    const pilule = (q) => h("button", { class: "pill", type: "button", title: complexite(q.notions, q.liens) + ". Né il y a " + fr(enTours(t - q.naissance), 0) + " tours", onclick: () => select({ t: "tache", id: String(q.id) }) },
-      enumerer(q.notions, 4), h("span", { class: "muted", raw: " · " + q.liens.length + " artic." }), t - q.naissance < MQ.DEFAUTS.regles.jeune * m.tour ? h("span", { class: "badge", text: "récent" }) : null);
+    const pilule = (q) => h("button", { class: "pill", type: "button", title: complexite(q.notions, q.liens) + ". Né il y a " + fr(enTours(t - q.naissance), 0) + " tours" + (q.savoir != null ? ", de la notion apprise « " + nomMonde(q.savoir) + " »" : ""), onclick: () => select({ t: "tache", id: String(q.id) }) },
+      enumerer(q.notions, 4), h("span", { class: "muted", raw: " · " + q.liens.length + " artic." }), q.savoir != null ? h("span", { class: "badge", text: "savoir" }) : null, t - q.naissance < MQ.DEFAUTS.regles.jeune * m.tour ? h("span", { class: "badge", text: "récent" }) : null);
     r.besoins.replaceChildren(h("div", { class: "idx" },
       h("div", { class: "grp" }, h("h3", { raw: "Foyer du moment · " + nomDomaine(m.foyer) + " · " + liste.length + " besoins" }), liste.map(pilule)),
-      h("p", { class: "muted", text: "Chaque besoin est une pensée : des notions à tenir ensemble, et une toile d’articulations entre elles. Cliquez-en un pour voir sa toile et comment le système s’y prendrait. Le foyer change en moyenne tous les " + m.p.dureeFocus + " tours." })));
+      appris.length ? h("div", { class: "grp" }, h("h3", { raw: "Nés d’une notion apprise · " + appris.length }), appris.slice().sort((x, y) => MQ.poidsDe(y, t) - MQ.poidsDe(x, t)).slice(0, 12).map(pilule)) : null,
+      h("p", { class: "muted", text: "Chaque besoin est une pensée : des notions à tenir ensemble, et une toile d’articulations entre elles. Cliquez-en un pour voir sa toile et comment le système s’y prendrait. Le foyer change en moyenne tous les " + m.p.dureeFocus + " tours." + (appris.length ? " Un besoin marqué « savoir » est né d’une notion apprise : il la réunit à ses deux appuis et à d’autres notions de la spécialité." : "") })));
   }
   /* Ce que ferait un système d'un besoin, maintenant : chaque articulation par le chemin le moins coûteux. */
   function parcoursDe(s, q) {
@@ -1397,16 +1514,16 @@
     const centre = q.notions.slice().sort((x, y) => degre.get(y) - degre.get(x))[0];
     return h("article", { class: "fiche" },
       back("← La maquette", () => select(null)),
-      h("div", { class: "eyebrow" }, "Besoin habituel · " + complexite(q.notions, q.liens) + direEcart(q.notions)),
+      h("div", { class: "eyebrow" }, (q.savoir != null ? "Besoin né d’une notion apprise · " : "Besoin habituel · ") + complexite(q.notions, q.liens) + direEcart(q.notions)),
       h("h2", { text: "Tenir ensemble " + enumerer(q.notions, 8) }),
-      h("p", { class: "lead", text: (m.t < q.naissance ? "Cette pensée n’est pas encore née : elle est annoncée par des indices." : "Née il y a " + fr(enTours(m.t - q.naissance), 0) + " tours. Elle disparaîtra dans " + fr(enTours(q.fin - m.t), 0) + " tours, ce que le système ignore.") + " Sa notion la plus articulée, " + cite(centre) + ", tient à " + degre.get(centre) + (degre.get(centre) > 1 ? " autres." : " autre.") }),
+      h("p", { class: "lead", text: (m.t < q.naissance ? "Cette pensée n’est pas encore née : elle est annoncée par des indices." : "Née il y a " + fr(enTours(m.t - q.naissance), 0) + " tours. Elle disparaîtra dans " + fr(enTours(q.fin - m.t), 0) + " tours, ce que le système ignore.") + " Sa notion la plus articulée, " + cite(centre) + ", tient à " + degre.get(centre) + (degre.get(centre) > 1 ? " autres." : " autre.") + (q.savoir != null ? " Elle est née de " + cite(q.savoir) + ", une notion de son savoir : " + (mq.qui ? mq.qui.un : "lui") + " est seul à l’avoir." : "") }),
       h("div", { class: "bloc note" }, h("h3", { raw: "Sa toile, si elle se présentait maintenant · tour " + fr(enTours(m.t), 1) }),
         figPensee(q.notions, q.liens, va.trajets),
         lex([["Votre système", "effort " + fr(va.cout) + " · " + direTraversee(ta, q.liens.length)], ["Témoin", "effort " + fr(vb.cout) + " · " + direTraversee(tb, q.liens.length)]]),
         ta.idees.length ? h("p", { class: "muted", text: "Votre système passe par " + (ta.idees.length > 1 ? "des notions qu’il a créées" : "une notion qu’il a créée") + " : " + ta.idees.map(nomCourt).join(", ") + "." }) : null),
       h("p", { text: "Sur le schéma, les notions de la pensée sont en bleu et les routes que votre système prendrait sont mises en évidence. Elles changent quand le réseau change : relancez la simulation, puis rouvrez cette fiche." }),
       h("div", { class: "bloc note" }, h("h3", { raw: "Ses articulations · " + q.liens.length }), h("div", { class: "scores" }, va.trajets.map((tr) => [
-        h("span", { raw: nomCourt(tr.a) + " — " + nomCourt(tr.b) + (m.dom[tr.a] !== m.dom[tr.b] ? " · entre deux domaines" + (lienCarte(tr.a, tr.b) ? (lienCarte(tr.a, tr.b).base ? " (lien de base)" : " (rapprochement)") : "") : "") }),
+        h("span", { raw: nomCourt(tr.a) + " — " + nomCourt(tr.b) + (m.dom[tr.a] !== m.dom[tr.b] ? " · entre deux domaines" + (lienCarte(tr.a, tr.b) ? (lienCarte(tr.a, tr.b).base ? " (lien de base)" : " (rapprochement)") : "") : "") + (estAppui(tr.a, tr.b) ? " · une notion apprise et son appui" : "") }),
         h("span", { raw: (tr.noeuds.length > 2 ? "par " + tr.noeuds.slice(1, -1).map(nomCourt).join(", ") : "route directe") + " · effort " + fr(tr.cout) })]))),
       h("div", { class: "bloc note" }, h("h3", { raw: "Ses notions · " + q.notions.length }), h("div", { class: "idx" }, h("div", { class: "grp" }, q.notions.map((i) => h("button", { class: "pill", type: "button", title: "S’articule avec " + degre.get(i) + (degre.get(i) > 1 ? " autres notions" : " autre notion") + " dans cette pensée", onclick: () => select({ t: "notion", id: String(i) }) }, nomNotion(i), h("span", { class: "muted", raw: " · " + degre.get(i) })))),
         h("p", { class: "muted", text: "Le chiffre dit avec combien d’autres notions chacune s’articule dans cette pensée." }))));
@@ -1414,7 +1531,7 @@
 
   /* ---- comparer les variantes : les résultats de référence ---- */
   const MQ_GROUPES = [
-    ["Création et activité libre", ["sans-creation", "creation-libre", "idees-ponts", "sans-tatonnement", "sans-exploration", "sans-divagation", "habitudes"]],
+    ["Création et activité libre", ["sans-creation", "creation-libre", "idees-ponts", "sans-domaines", "sans-tatonnement", "sans-exploration", "sans-divagation", "habitudes"]],
     ["Régulation (couche 3)", ["sans-regulation", "sans-metaapprentissage", "sans-metacognition", "sans-ponderation", "sans-dosage", "sans-curiosite", "sans-metaplasticite"]],
     ["Projection, réserve, anticipation", ["sans-projection", "sans-reserve", "sans-anticipation"]],
     ["Carrefours", ["sans-carrefours"]],
@@ -1480,8 +1597,8 @@
   /* De quels domaines viennent les unités d'une notion ? « 4 du domaine Boulangerie, 2 du domaine Fromagerie ». */
   function origineUnites(i) {
     const m = mq.monde, parDom = new Map();
-    for (const u of MQ.unitesDe(mq.sys, i)) { const d = Math.floor(u / m.uD); parDom.set(d, (parDom.get(d) || 0) + 1); }
-    return [...parDom].sort((a, b) => b[1] - a[1]).map((x) => x[1] + " du domaine " + nomDomaine(x[0])).join(", ");
+    for (const u of MQ.unitesDe(mq.sys, i)) { const d = u >= m.D * m.uD ? -1 : Math.floor(u / m.uD); parDom.set(d, (parDom.get(d) || 0) + 1); }      // −1 : l'unité d'un domaine né de notions créées
+    return [...parDom].sort((a, b) => b[1] - a[1]).map((x) => (x[0] < 0 ? x[1] + " d’un domaine nouveau, né de notions créées" : x[1] + " du domaine " + nomDomaine(x[0]))).join(", ");
   }
   /* Ce qui porte une notion, ce qu'elle traite et ce qu'elle distribue. */
   function etatNoeud(i) {
@@ -1494,7 +1611,7 @@
       i < s.n ? [h("span", null, "Centralité"), h("span", { raw: direRang(i).charAt(0).toUpperCase() + direRang(i).slice(1) })] : null,
       i < s.n ? [h("span", null, "Les pensées y reviennent"), h("span", { raw: fr(MQ.sollicitationsDe(s, i), 0) + " fois par tour · elle figure dans " + besoins + (besoins > 1 ? " besoins en vie" : " besoin en vie") + ", qui l’articulent avec " + partenaires.size + (partenaires.size > 1 ? " notions différentes" : " notion") })] : null,
       h("span", null, "Ce qui la porte"), h("span", { raw: MQ.unitesDe(s, i).length + " unités : " + origineUnites(i) }),
-      h("span", null, "Trafic qu’elle traite"), h("span", { raw: fr(charge, 0) + " passages par tour" + (o.carrefours ? " · capacité " + o.capTraitement + (charge > o.capTraitement ? " : saturée, chaque passage coûte " + fr(s.cn[i], 2) + " de plus" : "") : "") }),
+      h("span", null, "Trafic qu’elle traite"), h("span", { raw: passages(charge) + (o.carrefours ? " · capacité " + o.capTraitement + (charge > o.capTraitement ? " : saturée, chaque passage coûte " + fr(s.cn[i], 2) + " de plus" : "") : "") }),
       h("span", null, "Ce qu’elle distribue"), h("span", { raw: fr(s.lw[i], 1) + " de largeur de routes" + (o.carrefours ? " · limite " + o.capDistribution + (s.lw[i] > o.capDistribution - 0.5 ? " : atteinte" : "") : "") }));
   }
   /* Où en est un lien de la carte, pour le système : une route, un chantier, une liaison connue sans route, ou rien encore. */
@@ -1516,6 +1633,8 @@
      que le système peut encore trouver, et où il en est. */
   function ficheDomaine(d) {
     const m = mq.monde, s = mq.sys, P = m.P;
+    if (d >= MQ_NES) return ficheDomaineNe(d - MQ_NES);
+    if (m.savoir && d === m.savoir.domaine) return ficheSavoir();
     if (!(d >= 0 && d < m.D)) return h("article", { class: "fiche" }, back("← La maquette", () => select(null)), h("h2", { text: "Domaine inconnu" }));
     const notions = Array.from({ length: P }, (_, x) => m.deRang[d * P + x]);
     const base = m.relations.filter((q) => q.base && (q.a === d || q.b === d)), rapp = m.relations.filter((q) => !q.base && (q.a === d || q.b === d));
@@ -1539,34 +1658,119 @@
         h("span", null, "Routes dans le domaine"), h("span", { raw: dedans + " · " + (2 * (P - 1)) + " au départ" }),
         h("span", null, "Routes vers d’autres domaines"), h("span", { raw: dehors + " · " + m.voisins[d].length + " au départ" }),
         h("span", null, "Routes vers des idées"), h("span", { raw: String(versIdees) }),
+        m.savoir && m.zone[d] === 2 ? [h("span", null, "Notions qui servent d’appui à son savoir"), h("span", { raw: appuisDans(d) })] : null,
         h("span", null, "Domaines liés"), h("span", { raw: String(m.apparentes[d].length) }),
-        h("span", null, "Domaines à deux pas"), h("span", { raw: m.deuxPas[d].length + " sur " + m.D }),
+        h("span", null, "Domaines à deux pas"), h("span", { raw: m.deuxPas[d].length + " sur " + m.DP }),
         h("span", null, "Besoins en vie qui le concernent"), h("span", { raw: String(besoins.length) })),
       h("p", { class: "muted", text: "Sur le schéma, les notions du domaine sont nommées, ainsi que celles d’en face pour ses liens de base. Ces valeurs sont celles du tour " + fr(enTours(m.t), 1) + "." }));
   }
+  /* Les notions d'un domaine de la spécialité sur lesquelles s'appuie ce qui est appris du savoir. */
+  function appuisDans(d) {
+    const m = mq.monde, S = m.savoir, l = [];
+    for (let x = 0; x < S.apprises; x++) for (const a of S.appuis[x]) if (m.dom[a] === d && !l.includes(a)) l.push(a);
+    return l.length ? l.length + " : " + l.map(nomMonde).join(", ") : "aucune pour l’instant";
+  }
+  /* Le savoir d'une spécialité : un domaine que la carte ne compte pas. Ses notions, dans l'ordre où elles s'apprennent,
+     chacune avec ses deux appuis ; ce qui reste à apprendre ; les besoins qui en sont nés. */
+  function ficheSavoir() {
+    const m = mq.monde, s = mq.sys, S = m.savoir, d = S.domaine, Q = mq.qui, apprises = [], avenir = [];
+    for (let x = 0; x < S.total; x++) (m.tenue[S.base + x] ? apprises : avenir).push(S.base + x);
+    const nes = m.taches.filter((q) => q.savoir != null), enVie = nes.filter((q) => m.t >= q.naissance).length;
+    let dedans = 0, versSpe = 0, loin = 0, versIdees = 0;
+    for (const e of s.routes) { const a = s.la[e], b = s.lb[e], da = a < s.n && m.dom[a] === d, db = b < s.n && m.dom[b] === d; if (!da && !db) continue; if (da && db) dedans++; else { const y = da ? b : a; if (y >= s.n) versIdees++; else if (m.zone[m.dom[y]] === 2) versSpe++; else loin++; } }
+    const etat = (i, a) => { const e = MQ.connue(s, i, a); return e !== undefined && s.w[e] > 0 ? classeLargeur(s.w[e]).toLowerCase() + " " + fr(s.w[e], 1) : "sans route"; };
+    return h("article", { class: "fiche" },
+      back("← La maquette", () => select(null)),
+      h("div", { class: "eyebrow" }, "Domaine nouveau · le savoir d’une spécialité", h("span", { class: "badge", text: "Spécialité" })),
+      h("h2", { text: nomDomaine(d) }),
+      h("p", { class: "lead", text: "Ce que sa spécialité apprend à " + Q.un + " : " + S.total + " notions que les autres n’ont pas. Personne ne les a au départ, et la carte ne les compte pas. Il les acquiert une à une, en pratiquant : chaque pensée compte pour la part de ses notions qui tient à sa spécialité, et il lui faut l’équivalent de " + nombre(m.p.apprentissage) + (m.p.apprentissage >= 2 ? " tours" : " tour") + " de pratique pour apprendre une notion de plus. " + (apprises.length ? apprises.length + " sur " + S.total + " sont apprises. " : "Rien n’est encore appris : ce domaine n’existe pas encore. ") + attenteApprise() }),
+      apprises.length ? h("div", { class: "bloc note" }, h("h3", { raw: "Notions apprises · " + apprises.length }),
+        h("p", { class: "muted", text: "Chacune repose sur deux notions qu’il avait déjà : ses appuis. Les deux liens naissent avec elle, comme des sentiers ; ils s’élargissent à l’usage et ne se ferment pas." }),
+        h("div", { class: "rels" }, apprises.map((i) => h("button", { class: "rel", type: "button", title: "Ouvrir la fiche de « " + nomMonde(i) + " »", onclick: () => select({ t: "notion", id: String(i) }) },
+          h("span", { class: "dot" }), h("span", { class: "nm", text: nomNotion(i) + " · tour " + fr(enTours(S.dates[i - S.base]), 1) }), h("span", { class: "vb", text: appuisDe(i).map((a) => nomMonde(a) + " (" + etat(i, a) + ")").join(" + ") }))))) : null,
+      avenir.length ? h("div", { class: "bloc note" }, h("h3", { raw: "À apprendre · " + avenir.length }),
+        h("p", { class: "muted", text: "Dans cet ordre. Tant qu’une notion n’est pas apprise, elle n’existe pas pour lui : aucune pensée ne la réunit, rien ne peut s’y relier." }),
+        h("div", { class: "scores" }, avenir.map((i) => [h("span", null, capitale(nomMonde(i))), h("span", { raw: "s’appuiera sur " + appuisDe(i).map(cite).join(" et ") })]))) : null,
+      h("div", { class: "scores" },
+        h("span", null, "Routes entre ses notions"), h("span", { raw: String(dedans) }),
+        h("span", null, "Routes vers sa spécialité"), h("span", { raw: String(versSpe) }),
+        h("span", null, "Routes vers d’autres domaines"), h("span", { raw: String(loin) }),
+        h("span", null, "Routes vers des idées"), h("span", { raw: String(versIdees) }),
+        h("span", null, "Besoins nés de ces notions"), h("span", { raw: enVie + " en vie" + (nes.length > enVie ? " · " + (nes.length - enVie) + " à naître" : "") + " · " + m.p.besoinsParNotion + " par notion apprise" }),
+        h("span", null, "Sa pratique"), h("span", { raw: m.t > 0 ? pct1(S.pratique / m.t) + " de ses pensées, en moyenne, tiennent à sa spécialité" : "—" })),
+      h("p", { class: "muted", text: "Les notions de ce savoir et leurs appuis sont écrits dans la carte, à la main, comme le reste. Ces valeurs sont celles du tour " + fr(enTours(m.t), 1) + "." }));
+  }
+  /* Une notion apprise : quand, sur quoi elle s'appuie, ce qui s'appuie sur elle, les besoins qui en sont nés. */
+  function ficheApprise(i) {
+    const m = mq.monde, s = mq.sys, S = m.savoir, x = i - S.base, d = S.domaine, Q = mq.qui;
+    const domaine = h("button", { class: "lnk", type: "button", title: "Ouvrir la fiche du domaine", onclick: () => select({ t: "domaine", id: String(d) }) }, nomDomaine(d));
+    if (!m.tenue[i]) return h("article", { class: "fiche" }, back("← La maquette", () => select(null)), h("div", { class: "eyebrow" }, domaine, " · notion à apprendre"), h("h2", { text: nomNotion(i) }),
+      h("p", { class: "lead", text: "Cette notion n’est pas encore apprise : elle n’existe pas pour lui. Elle s’appuiera sur " + appuisDe(i).map(avecDomaine).join(" et ") + ". " + (x === S.apprises ? "C’est la prochaine. " + attenteApprise() : "Il lui reste " + (x - S.apprises) + " notions à apprendre avant elle.") }));
+    const ap = appuisDe(i), voies = s.adj[i].filter((e) => s.w[e] > 0).sort((a, b) => s.w[b] - s.w[a]), chantiers = s.adj[i].filter((e) => s.reste[e] > 0 && !(s.w[e] > 0));
+    const nes = m.taches.filter((q) => q.savoir === i), autres = m.actives.filter((q) => q.savoir !== i && q.notions.includes(i)), portes = porteesPar(i);
+    const route = (j, e) => h("button", { class: "rel", type: "button", onclick: () => select({ t: "voie-mq", id: cleVoie(s, e) }) }, h("span", { class: "dot" }), h("span", { class: "nm", text: nomNotion(j) + sorteDe(j) }), h("span", { class: "vb", text: s.w[e] > 0 ? classeLargeur(s.w[e]) + " · largeur " + fr(s.w[e], 1) : "en construction, jusqu’à la largeur " + fr(s.cible[e], 0) }));
+    return h("article", { class: "fiche" },
+      back("← La maquette", () => select(null)),
+      h("div", { class: "eyebrow" }, domaine, " · notion apprise", h("span", { class: "badge", text: "Apprise au tour " + fr(enTours(S.dates[x]), 1) })),
+      h("h2", { text: nomNotion(i) }),
+      h("p", { class: "lead", text: "Une notion que sa spécialité a apprise à " + Q.un + ", " + direRang(i) + ". Les autres ne l’ont pas. Elle s’appuie sur " + ap.map(avecDomaine).join(" et ") + " : ces liens sont nés avec elle, et ne se ferment pas." + (portes.length ? " " + portes.length + (portes.length > 1 ? " notions apprises ensuite s’appuient" : " notion apprise ensuite s’appuie") + " sur elle : " + portes.map(cite).join(", ") + "." : "") + (nes.length ? " " + nes.length + " besoins sont nés d’elle : des pensées qu’il est seul à avoir." : "") }),
+      etatNoeud(i),
+      h("div", { class: "bloc note" }, h("h3", { raw: "Ses appuis · " + ap.length }), h("div", { class: "rels" }, ap.map((a) => { const e = MQ.connue(s, i, a); return h("button", { class: "rel", type: "button", title: "Ouvrir la fiche de « " + nomMonde(a) + " »", onclick: () => select({ t: "notion", id: String(a) }) }, h("span", { class: "dot" }), h("span", { class: "nm", text: nomNotion(a) + " · " + nomDomaine(m.dom[a]) }), h("span", { class: "vb", text: e !== undefined && s.w[e] > 0 ? classeLargeur(s.w[e]).toLowerCase() + " · largeur " + fr(s.w[e], 1) : "sans route" })); }))),
+      h("div", { class: "bloc note" }, h("h3", { raw: "Routes en ce moment · " + voies.length }), h("div", { class: "rels" }, voies.map((e) => route(s.la[e] === i ? s.lb[e] : s.la[e], e)))),
+      chantiers.length ? h("div", { class: "bloc note" }, h("h3", { raw: "En chantier · " + chantiers.length }), h("div", { class: "rels" }, chantiers.map((e) => route(s.la[e] === i ? s.lb[e] : s.la[e], e)))) : null,
+      nes.length ? h("div", { class: "bloc note" }, h("h3", { raw: "Besoins nés d’elle · " + nes.length }),
+        h("p", { class: "muted", text: "Chacun la réunit à ses appuis et à d’autres notions de la spécialité. " + capitale(Q.un) + " est seul à les avoir." }),
+        h("div", { class: "idx" }, h("div", { class: "grp" }, nes.map((q) => h("button", { class: "pill", type: "button", onclick: () => select({ t: "tache", id: String(q.id) }) }, enumerer(q.notions, 5), m.t < q.naissance ? h("span", { class: "badge", text: "à naître" }) : null))))) : null,
+      autres.length ? h("div", { class: "bloc note" }, h("h3", { raw: "Autres besoins qui la réunissent · " + autres.length }), h("div", { class: "idx" }, h("div", { class: "grp" }, autres.map((q) => h("button", { class: "pill", type: "button", onclick: () => select({ t: "tache", id: String(q.id) }) }, enumerer(q.notions, 5)))))) : null,
+      h("p", { class: "muted", text: "Ces valeurs sont celles du tour " + fr(enTours(m.t), 1) + ". Elles changent tant que la simulation tourne." }));
+  }
+  /* Un domaine né de notions créées : deux notions au moins, créées et gardées entre les deux mêmes domaines. */
+  function ficheDomaineNe(cle) {
+    const m = mq.monde, s = mq.sys, G = neDe(cle);
+    if (!G) return h("article", { class: "fiche" }, back("← La maquette", () => select(null)), h("div", { class: "eyebrow" }, "Domaine nouveau"), h("h2", { text: "Domaine défait" }), h("p", { class: "lead", text: "Ce domaine n’existe plus : il ne lui restait qu’une notion, les autres ont été oubliées." }));
+    const bouton = (d) => h("button", { class: "lnk", type: "button", title: "Ouvrir la fiche du domaine " + nomDomaine(d), onclick: () => select({ t: "domaine", id: String(d) }) }, nomDomaine(d));
+    const paires = [];
+    for (let x = 0; x < G.membres.length; x++) for (let y = x + 1; y < G.membres.length; y++) { const e = MQ.connue(s, G.membres[x], G.membres[y]); paires.push({ a: G.membres[x], b: G.membres[y], e }); }
+    const routes = paires.filter((p) => p.e !== undefined && s.w[p.e] > 0).length;
+    return h("article", { class: "fiche" },
+      back("← La maquette", () => select(null)),
+      h("div", { class: "eyebrow" }, "Domaine nouveau · né de notions créées"),
+      h("h2", { text: nomDomaineNe(G) }),
+      h("p", { class: "lead", text: "Un domaine que la carte ne prévoyait pas. Il s’est formé au tour " + fr(enTours(G.ne), 1) + ", quand le système a gardé une deuxième notion créée entre les domaines " + nomDomaine(G.a) + " et " + nomDomaine(G.b) + ". Il en réunit " + G.membres.length + ". Comme les notions de tout domaine, elles portent une unité en commun : elles peuvent être reliées entre elles." }),
+      h("p", null, "Ses deux domaines d’origine : ", bouton(G.a), " et ", bouton(G.b), "."),
+      h("div", { class: "bloc note" }, h("h3", { raw: "Ses notions · " + G.membres.length }), h("div", { class: "rels" }, G.membres.map((z) => { const f = s.cree.get(z), nb = s.adj[z].filter((e) => s.w[e] > 0).length; return h("button", { class: "rel", type: "button", title: "Ouvrir la fiche de cette notion", onclick: () => select({ t: "notion", id: String(z) }) }, h("span", { class: "dot" }), h("span", { class: "nm", text: nomNotion(z) }), h("span", { class: "vb", text: "née de « " + nomCourt(f.i) + " » et « " + nomCourt(f.j) + " » · " + nb + (nb > 1 ? " routes" : " route") })); }))),
+      h("div", { class: "bloc note" }, h("h3", { raw: "Entre ses notions · " + routes + (routes > 1 ? " routes" : " route") }),
+        h("p", { class: "muted", text: "Leurs liaisons sont connues, comme dans tout domaine. Le système s’est demandé une fois, pour chacune, si elle valait une route." + (REF && REF.idees && REF.idees.nesNb && !REF.idees.nesRoutes ? " Dans les " + REF.idees.nesMondes + " mondes mesurés, il n’en a construit aucune, pour " + REF.idees.nesNb + " domaines de ce genre." : "") }),
+        h("div", { class: "scores" }, paires.map((p) => [h("span", null, nomNotion(p.a) + " — " + nomNotion(p.b)), h("span", { raw: p.e === undefined ? "liaison oubliée" : s.w[p.e] > 0 ? classeLargeur(s.w[p.e]).toLowerCase() + " · largeur " + fr(s.w[p.e], 1) : s.reste[p.e] > 0 ? "en chantier" : "connue, sans route" })]))),
+      h("p", { class: "muted", text: "Le monde ne demande rien à ce domaine : aucun besoin n’y naît. Il se défera s’il ne lui reste qu’une notion. Ces valeurs sont celles du tour " + fr(enTours(m.t), 1) + "." }));
+  }
   function ficheNotion(i) {
     if (estIdee(i)) return ficheIdee(i);
+    if (estApprise(i)) return ficheApprise(i);
     const m = mq.monde, s = mq.sys, hub = m.moyeu[m.dom[i]] === i, central = m.p.centralite > 0 && m.rang[i] <= 3;
     const liensCarte = m.relations.filter((q) => q.i === i || q.j === i);
     const voies = s.adj[i].filter((e) => s.w[e] > 0).sort((x, y) => s.w[y] - s.w[x]);
     const chantiers = s.adj[i].filter((e) => s.reste[e] > 0 && !(s.w[e] > 0));          // des routes en construction, pas encore ouvertes
-    const besoins = m.actives.filter((q) => q.notions.includes(i));
+    const besoins = m.actives.filter((q) => q.notions.includes(i)), portes = porteesPar(i);
     return h("article", { class: "fiche" },
       back("← La maquette", () => select(null)),
       h("div", { class: "eyebrow" }, h("button", { class: "lnk", type: "button", title: "Ouvrir la fiche du domaine", onclick: () => select({ t: "domaine", id: String(m.dom[i]) }) }, nomDomaine(m.dom[i])), nomFamille(m.dom[i]) ? " · " + nomFamille(m.dom[i]) : "", central ? h("span", { class: "badge", text: m.rang[i] === 1 ? "Notion centrale" : "Centrale, rang " + m.rang[i] }) : null, hub ? h("span", { class: "badge", text: "Carrefour de départ" }) : null),
       h("h2", { text: nomNotion(i) }),
-      h("p", { class: "lead", text: (m.p.centralite > 0 ? (m.rang[i] === 1 ? "La notion la plus centrale du domaine " + nomDomaine(m.dom[i]) + " : presque toutes les pensées qui le touchent y reviennent, et les autres notions s’articulent autour d’elle." : m.rang[i] <= 3 ? "Une des notions centrales du domaine " + nomDomaine(m.dom[i]) + " : les pensées y reviennent souvent." : "Une notion ordinaire du domaine " + nomDomaine(m.dom[i]) + ", parmi " + milliers(m.n) + ". Les pensées l’articulent à d’autres, le plus souvent à " + direCentrale(m.dom[i]) + ".") : "Une notion du domaine " + nomDomaine(m.dom[i]) + ", parmi " + milliers(m.n) + ". Les pensées l’articulent à d’autres, dans son domaine ou ailleurs.") + (hub ? " Au départ, toutes les routes de son domaine partent d’elle." : "") + (liensCarte.length ? " C’est par elle que son domaine tient à " + [...new Set(liensCarte.map((q) => nomDomaine(m.dom[q.i === i ? q.j : q.i])))].join(", ") + "." : "") }),
+      h("p", { class: "lead", text: (m.p.centralite > 0 ? (m.rang[i] === 1 ? "La notion la plus centrale du domaine " + nomDomaine(m.dom[i]) + " : presque toutes les pensées qui le touchent y reviennent, et les autres notions s’articulent autour d’elle." : m.rang[i] <= 3 ? "Une des notions centrales du domaine " + nomDomaine(m.dom[i]) + " : les pensées y reviennent souvent." : "Une notion ordinaire du domaine " + nomDomaine(m.dom[i]) + ", parmi " + milliers(nbTenues()) + ". Les pensées l’articulent à d’autres, le plus souvent à " + direCentrale(m.dom[i]) + ".") : "Une notion du domaine " + nomDomaine(m.dom[i]) + ", parmi " + milliers(nbTenues()) + ". Les pensées l’articulent à d’autres, dans son domaine ou ailleurs.") + (hub ? " Au départ, toutes les routes de son domaine partent d’elle." : "") + (liensCarte.length ? " C’est par elle que son domaine tient à " + [...new Set(liensCarte.map((q) => nomDomaine(m.dom[q.i === i ? q.j : q.i])))].join(", ") + "." : "") }),
       etatNoeud(i),
       h("div", { class: "bloc note" }, h("h3", { raw: "Routes en ce moment · " + voies.length }), h("div", { class: "rels" }, voies.map((e) => {
         const j = s.la[e] === i ? s.lb[e] : s.la[e];
-        return h("button", { class: "rel", type: "button", onclick: () => select({ t: "voie-mq", id: cleVoie(s, e) }) }, h("span", { class: "dot" }), h("span", { class: "nm", text: nomNotion(j) }), h("span", { class: "vb", text: classeLargeur(s.w[e]) + " · largeur " + fr(s.w[e], 1) }));
+        return h("button", { class: "rel", type: "button", onclick: () => select({ t: "voie-mq", id: cleVoie(s, e) }) }, h("span", { class: "dot" }), h("span", { class: "nm", text: nomNotion(j) + sorteDe(j) }), h("span", { class: "vb", text: classeLargeur(s.w[e]) + " · largeur " + fr(s.w[e], 1) }));
       }))),
       liensCarte.length ? h("div", { class: "bloc note" }, h("h3", { raw: "Ses liens avec d’autres domaines · " + liensCarte.length }),
         h("p", { class: "muted", text: "Ce que la carte lui donne : " + liensCarte.filter((q) => q.base).length + " de base, " + liensCarte.filter((q) => !q.base).length + " à découvrir." }),
         lignesLiens(liensCarte.slice().sort((a, b) => (b.base ? 1 : 0) - (a.base ? 1 : 0)), m.dom[i], false)) : null,
+      portes.length ? h("div", { class: "bloc note" }, h("h3", { raw: "Appui de son savoir · " + portes.length }),
+        h("p", { class: "muted", text: "Des notions apprises s’appuient sur elle. Ces liens sont nés avec elles, et ne se ferment pas." }),
+        h("div", { class: "rels" }, portes.map((z) => { const e = MQ.connue(s, i, z); return h("button", { class: "rel", type: "button", onclick: () => select({ t: "notion", id: String(z) }) }, h("span", { class: "dot" }), h("span", { class: "nm", text: nomNotion(z) + " · apprise" }), h("span", { class: "vb", text: e !== undefined && s.w[e] > 0 ? classeLargeur(s.w[e]) + " · largeur " + fr(s.w[e], 1) : "sans route" })); }))) : null,
       chantiers.length ? h("div", { class: "bloc note" }, h("h3", { raw: "Routes en chantier · " + chantiers.length }), h("div", { class: "rels" }, chantiers.map((e) => {
         const j = s.la[e] === i ? s.lb[e] : s.la[e];
-        return h("button", { class: "rel", type: "button", onclick: () => select({ t: "voie-mq", id: cleVoie(s, e) }) }, h("span", { class: "dot" }), h("span", { class: "nm", text: nomNotion(j) }), h("span", { class: "vb", text: "en construction, jusqu’à la largeur " + fr(s.cible[e], 0) }));
+        return h("button", { class: "rel", type: "button", onclick: () => select({ t: "voie-mq", id: cleVoie(s, e) }) }, h("span", { class: "dot" }), h("span", { class: "nm", text: nomNotion(j) + sorteDe(j) }), h("span", { class: "vb", text: "en construction, jusqu’à la largeur " + fr(s.cible[e], 0) }));
       }))) : null,
       besoins.length ? h("div", { class: "bloc note" }, h("h3", { raw: "Besoins qui la concernent · " + besoins.length }), h("div", { class: "idx" }, h("div", { class: "grp" }, besoins.map((q) => h("button", { class: "pill", type: "button", onclick: () => select({ t: "tache", id: String(q.id) }) }, enumerer(q.notions, 5)))))) : null);
   }
@@ -1579,28 +1783,30 @@
     for (const e of voies) { const j = s.la[e] === z ? s.lb[e] : s.la[e]; if (j < s.n) doms.add(m.dom[j]); MQ.usage(s, e); passages += (s.u[e] / s.tauU) * T0; }
     const vivants = f.origine.filter((p) => p < s.n || s.cree.has(p));
     let portee = 0;                                                   // les notions du monde qui partagent au moins une unité avec elle
-    for (let i = 0; i < m.n; i++) if (MQ.communes(m.unites[i], f.unites) > 0) portee++;
-    const reste = (s.o.reserve ? s.g.memoireIdee : s.g.essaiVoie) - enTours(m.t - f.utile);
+    for (let i = 0; i < m.n; i++) if (m.tenue[i] && MQ.communes(m.unites[i], f.unites) > 0) portee++;
+    const reste = (s.o.reserve ? s.g.memoireIdee : s.g.essaiVoie) - enTours(m.t - f.utile), G = domaineDeIdee(z);
     return h("article", { class: "fiche" },
       back("← La maquette", () => select(null)),
-      h("div", { class: "eyebrow" }, "Notion créée par le système", h("span", { class: "badge", text: voies.length ? "Reliée" : chantiers ? "En chantier" : "En réserve" })),
+      h("div", { class: "eyebrow" }, "Notion créée par le système", h("span", { class: "badge", text: voies.length ? "Reliée" : chantiers ? "En chantier" : "En réserve" }), G ? h("span", { class: "badge", text: "Domaine nouveau" }) : null),
       h("h2", { text: nomNotion(z) }),
-      h("p", { class: "lead", text: "Née il y a " + fr(enTours(m.t - f.ne), 0) + " tours, " + MQ_FORMES[f.forme] + ", d’une articulation impossible entre " + avecDomaine(f.i) + " et " + avecDomaine(f.j) + (f.origine.length > 2 ? ", parmi " + f.origine.length + " notions réunies à ce moment-là." : ".") + " Elle porte le nom de ce rapprochement. Elle tient quelque chose de " + f.sources.length + " de ces notions, une ou deux unités à chacune : sa portée s’arrête là. C’est la " + f.num + (f.num === 1 ? "re" : "e") + " notion créée par ce système." }),
+      h("p", { class: "lead", text: "Née il y a " + fr(enTours(m.t - f.ne), 0) + " tours, " + MQ_FORMES[f.forme] + ", du rapprochement de " + origineIdee(f) + ", qui ne pouvaient pas être reliées directement" + (f.origine.length > 2 ? ", parmi " + f.origine.length + " notions réunies à ce moment-là." : ".") + (f.tete >= 0 ? " Son nom dit d’où elle vient : « " + nomMonde(f.tete) + " », et le domaine de l’autre notion, " + nomDomaine(m.dom[f.face]) + "." + (f.doublon ? " Une autre notion créée portait déjà ce nom : celui-ci précise l’autre notion entre parenthèses." : "") : "") + " Elle tient quelque chose de " + f.sources.length + " de ces notions, une ou deux unités à chacune : sa portée s’arrête là. C’est la " + f.num + (f.num === 1 ? "re" : "e") + " notion créée par ce système." }),
       h("div", { class: "scores" },
         h("span", null, "Routes"), h("span", { raw: voies.length + (chantiers ? " · " + chantiers + " en chantier" : "") }),
         h("span", null, "Ce qui la porte"), h("span", { raw: f.unites.length + " unités : " + origineUnites(z) }),
-        h("span", null, "Notions qu’elle pourrait relier"), h("span", { raw: portee + " sur " + milliers(m.n) + " · " + s.adj[z].length + " déjà essayées avec succès" }),
-        h("span", null, "Trafic qu’elle traite"), h("span", { raw: fr(MQ.chargeDe(s, z), 0) + " passages par tour" + (mq.o.carrefours ? " · capacité " + mq.o.capTraitement : "") }),
+        h("span", null, "Notions qu’elle pourrait relier"), h("span", { raw: portee + " sur " + milliers(nbTenues()) + " · " + s.adj[z].length + " déjà essayées avec succès" }),
+        h("span", null, "Trafic qu’elle traite"), h("span", { raw: passages(MQ.chargeDe(s, z)) + (mq.o.carrefours ? " · capacité " + mq.o.capTraitement : "") }),
         h("span", null, "Domaines reliés par elle"), h("span", { raw: String(doms.size) }),
         h("span", null, "Passages"), h("span", { raw: voies.length ? fr(passages / 2, 1) + " par tour" : "aucun" }),
         h("span", null, "Entretien de ses routes"), h("span", { raw: voies.length ? fr(voies.reduce((a, e) => a + mq.o.prixLargeur * s.w[e] + mq.o.forfait, 0), 2) + " par tour" : "aucun : pas de route" })),
+      G ? h("p", null, "Elle fait partie d’un domaine nouveau, ", h("button", { class: "lnk", type: "button", onclick: () => select({ t: "domaine", id: String(MQ_NES + G.cle) }) }, "✦ " + nomDomaineNe(G)), " : " + G.membres.length + " notions créées entre les deux mêmes domaines. Elles portent une unité en commun, et peuvent être reliées entre elles.") : null,
       h("p", { text: voies.length >= 3 ? "Elle est devenue un nœud d’articulation : " + voies.length + " notions s’y tiennent, et des pensées passent par elle pour les articuler entre elles. Comme tout carrefour, elle a ses limites."
+        : voies.length === 2 ? "Elle fait le pont entre deux notions : des pensées passent par elle pour aller de l’une à l’autre."
         : voies.length ? "Elle a une route, mais pas encore de quoi faire un pont : il lui en faut au moins deux."
         : chantiers ? "Le système construit ses premières routes : la projection a jugé que le pont valait son entretien."
         : "Elle n’a aucune route : elle est en réserve et ne coûte rien. Si une articulation pénible revient entre les domaines qu’elle touche, le système la réexaminera. " + (reste > 0 ? "Sans cela, elle sera oubliée dans " + fr(reste, 0) + " tours." : "Elle sera bientôt oubliée.") }),
       voies.length ? h("div", { class: "bloc note" }, h("h3", { raw: "Ses routes · " + voies.length }), h("div", { class: "rels" }, voies.map((e) => {
         const j = s.la[e] === z ? s.lb[e] : s.la[e];
-        return h("button", { class: "rel", type: "button", onclick: () => select({ t: "voie-mq", id: cleVoie(s, e) }) }, h("span", { class: "dot" }), h("span", { class: "nm", text: nomNotion(j) }), h("span", { class: "vb", text: classeLargeur(s.w[e]) + " · largeur " + fr(s.w[e], 1) }));
+        return h("button", { class: "rel", type: "button", onclick: () => select({ t: "voie-mq", id: cleVoie(s, e) }) }, h("span", { class: "dot" }), h("span", { class: "nm", text: nomNotion(j) + sorteDe(j) }), h("span", { class: "vb", text: classeLargeur(s.w[e]) + " · largeur " + fr(s.w[e], 1) }));
       }))) : null,
       h("div", { class: "bloc note" }, h("h3", { raw: "Les notions dont elle est née · " + f.origine.length }), h("div", { class: "idx" }, h("div", { class: "grp" }, vivants.map((p) => h("button", { class: "pill", type: "button", onclick: () => select({ t: "notion", id: String(p) }) }, nomNotion(p))))),
         vivants.length < f.origine.length ? h("p", { class: "muted", text: (f.origine.length - vivants.length) + " d’entre elles étaient des idées, oubliées depuis." }) : null),
@@ -1615,7 +1821,7 @@
       back("← La maquette", () => select(null)),
       h("div", { class: "eyebrow" }, "Voie · " + (w > 0 ? classeLargeur(w) : s.reste[e] > 0 ? "en chantier" : "en réserve")),
       h("h2", null, nomNotion(i), h("span", { class: "arrow", raw: " — " }), nomNotion(j)),
-      h("p", { class: "lead", text: estIdee(i) || estIdee(j) ? "Une travée entre une notion et une idée que le système a créée." : m.dom[i] === m.dom[j] ? "Une voie à l’intérieur d’un domaine." : "Une liaison directe entre deux domaines." }),
+      h("p", { class: "lead", text: estIdee(i) && estIdee(j) ? "Une liaison entre deux notions créées" + (domaineDeIdee(i) && domaineDeIdee(i) === domaineDeIdee(j) ? " d’un même domaine nouveau." : ".") : estAppui(i, j) ? "Le lien d’une notion apprise avec un de ses appuis. Il est né avec elle : il s’élargit à l’usage, et ne se ferme pas." : estIdee(i) || estIdee(j) ? "Une travée entre une notion et une idée que le système a créée." : m.dom[i] === m.dom[j] ? "Une voie à l’intérieur d’un domaine." : "Une liaison directe entre deux domaines." }),
       h("div", { class: "scores" },
         h("span", null, "Largeur"), h("span", { raw: fr(w, 2) + " sur 4" }),
         h("span", null, "Origine"), h("span", { text: MQ_ORIGINES[s.origine[e]] || "Réseau de départ" }),
@@ -1638,6 +1844,6 @@
     const grp = (...k) => h("div", { class: "grp" }, k);
     elLegend.append(
       grp(it(glyph("w4"), "réseau de départ"), it(glyph("w4", "c"), "trouvée par l’activité libre"), it(glyph("w4", "a"), "construite par chantier"), it(glyph("w4", "b"), "chantier en cours")), h("span", { class: "sep" }),
-      grp(it(glyph("dot", "n"), "notion, articulation en cours"), it(glyph("dot", "b"), "notion de la pensée en cours"), it(glyph("dot", "c"), "notion créée, marche libre, essai")));
-    if (mq.qui) elLegend.append(h("span", { class: "sep" }), grp(it(h("b", { text: "◆" }), "domaine de la spécialité"), it(h("b", { text: "◇" }), "ses alentours")));
+      grp(it(glyph("dot", "n"), "notion, articulation en cours"), it(glyph("dot", "b"), "notion de la pensée en cours"), it(glyph("dot", "c"), "notion créée, marche libre, essai"), it(glyph("dot", "a"), "notion qui vient d’être apprise")));
+    elLegend.append(h("span", { class: "sep" }), mq.qui ? grp(it(h("b", { text: "◆" }), "domaine de la spécialité"), it(h("b", { text: "◇" }), "ses alentours"), it(h("b", { text: "✦" }), "domaine nouveau")) : grp(it(h("b", { text: "✦" }), "domaine nouveau")));
   }
