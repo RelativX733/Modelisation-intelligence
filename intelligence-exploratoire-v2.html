@@ -286,7 +286,7 @@ ul, ol { padding: 0; list-style: none; }
 /* la maquette : le nom d'une famille de domaines, d'un domaine, d'une notion qu'on regarde */
 .lab.fam { font-family: var(--display); font-size: 11.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
 .lab.dom { font-size: 12px; font-weight: 600; color: var(--ink-2); }
-.lab.dom.spe { font-weight: 700; color: var(--ink); }
+.lab.dom.spe { font-size: 13.5px; font-weight: 700; color: var(--ink); padding: 1px 6px; border: 1px solid var(--line-2); border-radius: 5px; background: var(--surface); }
 .lab.dom.alen { color: var(--ink); }
 .lab.dom.neuf { font-style: italic; font-weight: 700; color: var(--ink); }
 .lab.not { font-size: 12.5px; font-weight: 600; color: var(--ink); }
@@ -569,6 +569,7 @@ details .in b { color: var(--ink); font-weight: 600; }
   color: var(--ink);
 }
 .muted { color: var(--ink-3); font-size: 14px; }
+.fiche p.regard { margin: 10px 0; padding: 8px 10px; border-left: 3px solid var(--b); background: var(--surface-2); border-radius: 0 6px 6px 0; font-size: 14px; font-weight: 600; color: var(--ink); }
 .back { align-self: flex-start; border: 0; background: transparent; color: var(--ink-3); padding: 0; font-size: 14px; text-decoration: underline; text-underline-offset: 2px; }
 .back:hover { color: var(--ink); }
 
@@ -5341,11 +5342,13 @@ const RESULTATS = {"protocole":{"mondes":6,"mondesBalayages":3,"tours":150,"tour
   const VOC = typeof VOCABULAIRE !== "undefined" ? VOCABULAIRE : null;
   // Les tailles proposées : les mondes de 3, 5 ou 10 familles de la carte (288, 480 ou 960 notions).
   const MQ_TAILLES = VOC ? VOC.tailles : [10];
-  const mq = { graine: 1, taille: MQ_TAILLES.length - 1, joue: false, vitesse: 1, monde: null, sys: null, temoin: null, o: null, m: null, acc: 0, fen: 400, pasSerie: 40, compterLibre: true, profil: "", specialisation: 0.7, apprend: true, appris: null, qui: null, questions: null, q0: null, qVal: null, qT: -1, halosSpe: [],
+  const mq = { graine: 1, taille: MQ_TAILLES.length - 1, joue: false, vitesse: 1, monde: null, sys: null, temoin: null, o: null, m: null, acc: 0, fen: 400, pasSerie: 40, compterLibre: true, profil: "", specialisation: 0.7, apprend: true, montrer: "forme", formation: null, appris: null, qui: null, questions: null, q0: null, qVal: null, qT: -1, halosSpe: [],
     fenA: [], fenB: [], somA: 0, somB: 0, serie: [], refs: null, vu: 0, survol: -1, derniere: null, libre: null, ouverts: new Set(["voir"]), cleBesoins: "",
     traits: [], vecs: [], gN: null, gE: null, halo: null, labFoyer: null, capE: 0, lieux: null, lieuxD: 0, ideesVues: 0, labDom: [], labFam: [], labNot: [], labNes: [], haloSavoir: null, cleNouveaux: "" };
   // la vitesse se compte en pensées par seconde : un pas traite une pensée entière
   const MQ_VITESSES = [{ nom: "Lente", n: 2 }, { nom: "Normale", n: 12 }, { nom: "Rapide", n: 100 }, { nom: "Très rapide", n: 600 }];
+  // Quand on choisit qui pense, la maquette le montre après ce nombre de tours : au tour 0, tout le monde a le même réseau.
+  const MQ_FORMATION = 40;
   const MQ_TEMOIN = { tatonnement: 0, exploration: 0, divagation: 0, anticipation: false, ponderation: false };
   const MQ_AMPLEURS = [[2, "Deux : de simples paires"], [4, "Quatre en moyenne"], [7, "Sept en moyenne"], [10, "Dix en moyenne"], [16, "Seize en moyenne : très amples"]];
   const MQ_TISSAGES = [[0, "Aucune : un arbre"], [0.4, "Quelques-unes"], [1, "Autant que de notions"], [2, "Deux fois plus"]];
@@ -5448,7 +5451,7 @@ const RESULTATS = {"protocole":{"mondes":6,"mondesBalayages":3,"tours":150,"tour
     mq.lieux = carte ? carte.domaines.map((d) => ({ famille: d.famille, domaine: d })) : null;
     // ce que le métier apprend : un domaine de plus, que la carte ne compte pas, et qui n'existe que chez celui qui pense
     if (mq.lieux && mq.monde.savoir && mq.qui && mq.qui.savoir) mq.lieux.push({ famille: mq.qui.savoir.famille, domaine: { nom: mq.qui.savoir.nom, notions: mq.qui.savoir.notions }, savoir: true });
-    mq.appris = null; mq.cleNouveaux = "";
+    mq.appris = null; mq.cleNouveaux = ""; mq.formation = null;
     mq.relDe = new Map();                              // (notion, notion) → le lien de la carte qui les réunit
     for (const q of mq.monde.relations) mq.relDe.set(q.i * mq.monde.n + q.j, q);
     mq.ideesVues = 0;
@@ -5567,6 +5570,14 @@ const RESULTATS = {"protocole":{"mondes":6,"mondesBalayages":3,"tours":150,"tour
     if (montrer && G.ready && mq.traits.length < 150) mqTraits(sortie);
   }
   function tickMaquette(dt) {
+    if (mq.formation && mq.sys) {
+      // en accéléré : autant de pas que le temps d'une image le permet, sans tracer les pensées une à une
+      const Fm = mq.formation, t0 = performance.now();
+      while (mq.monde.t < Fm.cible && performance.now() - t0 < 70) mqPas(false);
+      styleMaquette();
+      if (mq.monde.t >= Fm.cible) mqFormerFin(); else mqLive(false);
+      return true;
+    }
     if (!mq.joue || !mq.sys) return mq.traits.length > 0;
     const v = MQ_VITESSES[mq.vitesse];
     mq.acc += dt * v.n;
@@ -5578,7 +5589,25 @@ const RESULTATS = {"protocole":{"mondes":6,"mondesBalayages":3,"tours":150,"tour
     if (faits) { styleMaquette(); mqLive(false); }
     return true;
   }
-  function mqJouer(oui) { mq.joue = oui; if (oui) { lastT = 0; request(); } renderTools(); mqLive(true); }
+  function mqJouer(oui) { mq.formation = null; mq.joue = oui; if (oui) { lastT = 0; request(); } renderTools(); mqLive(true); }
+  /* Montrer celui qui pense après quelques dizaines de tours : la maquette avance d'elle-même, en accéléré, puis s'arrête.
+     Au tour 0, un boulanger et un physicien ont le même réseau ; c'est ce temps de pratique qui les distingue. */
+  function mqFormer(tours) {
+    if (!mq.sys) return;
+    mq.joue = false;
+    mq.formation = { cible: Math.round(tours * mq.monde.tour), tours };
+    lastT = 0; request(); renderTools(); mqLive(true);
+  }
+  function mqFormerFin() { mq.formation = null; renderTools(); styleMaquette(); mqLive(true); request(); }
+  /* Ce que l'on regarde en ce moment : qui, et après combien de tours. */
+  function mqEtat() {
+    const m = mq.monde, S = m.savoir, Fm = mq.formation, t = enTours(m.t), Q = mq.qui, un = Q ? Q.un : "un généraliste";
+    const appris = S ? (S.apprises >= S.total ? "tout son savoir est appris (" + S.total + " notions)" : S.apprises + " sur " + S.total + " notions apprises") : "";
+    if (Fm) return capitale(un) + " pratique, en accéléré : tour " + fr(t, 0) + " sur " + Fm.tours + (S ? " · " + appris : "") + ". La maquette s’arrêtera d’elle-même.";
+    if (m.t === 0) return Q ? "Vous voyez " + un + " à ses débuts, au tour 0 : il a encore le réseau de tout le monde, mêmes notions et mêmes routes. C’est en pratiquant qu’il s’en fait un à lui."
+      : "Vous voyez un généraliste au tour 0 : le réseau de départ, tel que la carte le donne.";
+    return "Vous voyez " + un + (t < 0.95 ? " au tour " + fr(t, 1) : " après " + fr(t, 0) + (Math.round(t) > 1 ? " tours" : " tour")) + (S ? " : " + appris : "") + ".";
+  }
 
   /* ---- la scène : des centaines de points et de traits, dessinés d'un bloc ---- */
   const mqTmp = { m: null, q: null, s: null, a: null, y: null, c: null };
@@ -5605,8 +5634,8 @@ const RESULTATS = {"protocole":{"mondes":6,"mondesBalayages":3,"tours":150,"tour
     // les domaines de la spécialité de celui qui pense : un halo qui reste
     mq.halosSpe = []; mq.haloSavoir = null;
     if (mq.qui) for (const d of mq.qui.specialite.concat(m.savoir ? [m.savoir.domaine] : [])) {
-      const c = m.centres[d], hl = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 18), new THREE.MeshBasicMaterial({ color: T["ink"].clone(), transparent: true, opacity: 0.085, depthWrite: false }));
-      hl.position.set(c[0], c[1], c[2]); hl.scale.setScalar(3.5); hl.renderOrder = -2;
+      const c = m.centres[d], hl = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 18), new THREE.MeshBasicMaterial({ color: T["ink"].clone(), transparent: true, opacity: 0.16, depthWrite: false }));
+      hl.position.set(c[0], c[1], c[2]); hl.scale.setScalar(3.9); hl.renderOrder = -2;
       world.add(hl); mq.halosSpe.push(hl);
       if (m.savoir && d === m.savoir.domaine) { hl.visible = false; mq.haloSavoir = hl; }      // il n'apparaît qu'avec la première notion apprise
     }
@@ -5619,7 +5648,8 @@ const RESULTATS = {"protocole":{"mondes":6,"mondesBalayages":3,"tours":150,"tour
       for (let d = 0; d < m.D; d++) {
         const c = m.centres[d], l = mq.lieux[d];
         const z = m.zone[d];                                            // 2 : un domaine de la spécialité de celui qui pense ; 1 : ses alentours
-        mq.labDom.push(addLabel({ text: (l.savoir ? "✦ " : z === 2 ? "◆ " : z === 1 ? "◇ " : "") + l.domaine.nom, pos: new THREE.Vector3(c[0], c[1], c[2]), cls: "dom" + (z === 2 ? " spe" : z === 1 ? " alen" : "") + (l.savoir ? " neuf" : ""), pr: z === 2 ? 5 : 4, rayon: 2.2, si: devant, marge: 5 }));
+        // pr : plus il est petit, plus le nom passe avant les autres quand la place manque. Ceux de la spécialité passent avant les familles.
+        mq.labDom.push(addLabel({ text: (l.savoir ? "✦ " : z === 2 ? "◆ " : z === 1 ? "◇ " : "") + l.domaine.nom, pos: new THREE.Vector3(c[0], c[1], c[2]), cls: "dom" + (z === 2 ? " spe" : z === 1 ? " alen" : "") + (l.savoir ? " neuf" : ""), pr: z === 2 ? 2 : 4, rayon: 2.2, si: devant, marge: 5 }));
         if (l.savoir) continue;                                         // un domaine appris ne déplace pas le nom de sa famille
         if (!parFamille.has(l.famille)) parFamille.set(l.famille, new THREE.Vector3());
         parFamille.get(l.famille).add(mqTmp.a.set(c[0], c[1] / 0.72, c[2]));        // 0,72 : l'écrasement vertical du monde, comme dans le moteur
@@ -5632,6 +5662,15 @@ const RESULTATS = {"protocole":{"mondes":6,"mondesBalayages":3,"tours":150,"tour
     for (let x = 0; x < 10; x++) { const l = addLabel({ text: "", pos: new THREE.Vector3(), cls: "dom neuf", pr: 4.5, rayon: 0.9, si: devant, marge: 5 }); l.masque = true; l.ne = null; mq.labNes.push(l); }
     mq.traits = [];
     CAMS.maquette.r = clamp(3.25 * Math.sqrt(m.DP) * 2.9, 20, 165);
+    // La vue de départ fait face à la spécialité de celui qui pense : sinon, une fois sur deux, elle est de l'autre côté de la
+    // sphère, et changer de profil ne change rien à ce que l'on voit. Pour un généraliste, la vue d'ensemble habituelle.
+    let theta = 0.3, phi = 1.2;
+    if (mq.qui) {
+      const v = new THREE.Vector3();
+      for (const d of mq.qui.specialite) v.add(mqTmp.a.set(m.centres[d][0], m.centres[d][1], m.centres[d][2]));
+      if (v.lengthSq() > 1e-6) { v.normalize(); theta = Math.atan2(v.x, v.z); phi = clamp(Math.acos(clamp(v.y, -1, 1)), 0.45, 2.6); }
+    }
+    CAMS.maquette.theta = theta; CAMS.maquette.phi = phi;
   }
   function styleMaquette() {
     if (!mq.sys || !G.ready || !mq.gE) return;
@@ -5726,7 +5765,8 @@ const RESULTATS = {"protocole":{"mondes":6,"mondesBalayages":3,"tours":150,"tour
     mq.halo.position.set(cf[0], cf[1], cf[2]); mq.halo.scale.setScalar(3.1);
     mq.halo.visible = !focus || !!pensee;
     mq.labFoyer.pos.set(cf[0], cf[1] + 3.6, cf[2]);
-    setLabelText(mq.labFoyer, "Foyer · " + nomDomaine(foyer));
+    // le nom du foyer remplace celui du domaine : il garde la marque de la spécialité ou de ses alentours
+    setLabelText(mq.labFoyer, "Foyer · " + (m.zone[foyer] === 2 ? "◆ " : m.zone[foyer] === 1 ? "◇ " : "") + nomDomaine(foyer));
     // Les noms des notions qu'on regarde : celles de la pensée montrée, puis ce qu'elle traverse (les idées d'abord) ; ou la
     // notion choisie et ses voisines, les routes les plus larges d'abord ; ou les deux bouts de la voie choisie. En marche,
     // seulement à vitesse lente : au-delà, les pensées passent trop vite pour qu'on lise.
@@ -5754,7 +5794,8 @@ const RESULTATS = {"protocole":{"mondes":6,"mondesBalayages":3,"tours":150,"tour
     // le domaine du foyer est déjà nommé par l'étiquette du foyer
     const domsVus = new Set();
     for (const i of aNommer) if (i < n) domsVus.add(m.dom[i]);
-    mq.labDom.forEach((l, d) => { l.attenue = aNommer.length > 0 && !courante && !domsVus.has(d); l.masque = (d === foyer && mq.halo.visible) || (!!m.savoir && d === m.savoir.domaine && !m.savoir.apprises); });      // un savoir n'a pas de nom tant que rien n'en est appris
+    // le nom d'un domaine s'estompe quand on regarde autre chose ; pas ceux de la spécialité, qui disent qui pense
+    mq.labDom.forEach((l, d) => { l.attenue = aNommer.length > 0 && !courante && !domsVus.has(d) && m.zone[d] !== 2; l.masque = (d === foyer && mq.halo.visible) || (!!m.savoir && d === m.savoir.domaine && !m.savoir.apprises); });      // un savoir n'a pas de nom tant que rien n'en est appris
     for (const l of mq.labFam) l.attenue = aNommer.length > 0;
     if (mq.haloSavoir) mq.haloSavoir.visible = m.savoir.apprises > 0;
     // les domaines nés de notions créées : un nom au milieu de leurs notions
@@ -5888,9 +5929,9 @@ const RESULTATS = {"protocole":{"mondes":6,"mondesBalayages":3,"tours":150,"tour
     const eb = h("div", { class: "gauge eb", role: "meter", "aria-label": "Jauge d’ébullition intellectuelle", "aria-valuemin": 0, "aria-valuemax": 100, title: "Jauge d’ébullition : l’activité qui cherche et qui invente, de 0 à 100. La zone grise est celle que la pondération vise." }, h("span", { class: "label", text: "Ébullition" }), h("span", { class: "track" }, ebZone, ebFill, ebMark), ebVal);
     elTools.append(
       h("div", { class: "stepper mq" },
-        h("button", { class: "btn small primary", type: "button", id: "mq-jouer", onclick: () => mqJouer(!mq.joue) }, mq.joue ? "❚❚ Pause" : "▶ Lancer"),
-        h("button", { class: "btn small", type: "button", title: "Avancer d’un pas", disabled: mq.joue, onclick: () => { mqPas(true); styleMaquette(); mqLive(true); request(); } }, "Un pas"),
-        h("button", { class: "btn small", type: "button", title: "Avancer d’un tour entier", disabled: mq.joue, onclick: () => { const nb = Math.round(mq.monde.tour); for (let i = 0; i < nb; i++) mqPas(i > nb - 12); styleMaquette(); mqLive(true); request(); } }, "Un tour"),
+        h("button", { class: "btn small primary", type: "button", id: "mq-jouer", onclick: () => (mq.formation ? mqFormerFin() : mqJouer(!mq.joue)) }, mq.formation ? "❚❚ Arrêter là" : mq.joue ? "❚❚ Pause" : "▶ Lancer"),
+        h("button", { class: "btn small", type: "button", title: "Avancer d’un pas", disabled: mq.joue || !!mq.formation, onclick: () => { mqPas(true); styleMaquette(); mqLive(true); request(); } }, "Un pas"),
+        h("button", { class: "btn small", type: "button", title: "Avancer d’un tour entier", disabled: mq.joue || !!mq.formation, onclick: () => { const nb = Math.round(mq.monde.tour); for (let i = 0; i < nb; i++) mqPas(i > nb - 12); styleMaquette(); mqLive(true); request(); } }, "Un tour"),
         h("label", { class: "field", for: "mq-vitesse" }, h("span", { class: "label", text: "Vitesse" }), vit),
         h("button", { class: "btn small", type: "button", title: "Tirer un autre monde au hasard et repartir de zéro", onclick: () => { mqInit(true); mq.refs = null; st.sel = null; buildScene(); refresh(); } }, "Nouveau monde"),
         etape),
@@ -5907,7 +5948,7 @@ const RESULTATS = {"protocole":{"mondes":6,"mondesBalayages":3,"tours":150,"tour
     mq.vu = now;
     const s = mq.sys, m = mq.monde, o = mq.outils, r = mq.refs;
     if (o && o.etape.isConnected) {
-      o.etape.textContent = typo("tour " + fr(enTours(m.t), 1) + " · pas " + milliers(m.t));
+      o.etape.textContent = typo(mq.formation ? "en accéléré : tour " + fr(enTours(m.t), 0) + " sur " + mq.formation.tours : "tour " + fr(enTours(m.t), 1) + " · pas " + milliers(m.t));
       o.val.textContent = typo(milliers(s.largeurTotale) + " sur " + milliers(MQ.plafondDe(s)) + " · " + milliers(s.routes.length) + " routes · " + s.reliees.length + (s.reliees.length > 1 ? " idées" : " idée") + (m.savoir ? " · " + m.savoir.apprises + (m.savoir.apprises > 1 ? " notions apprises" : " notion apprise") : ""));
       const E = s.ebullition, niv = mq.o.niveauEbullition, tol = mq.o.toleranceEbullition;
       o.ebFill.style.width = clamp(E, 0, 100).toFixed(1) + "%";
@@ -5918,7 +5959,9 @@ const RESULTATS = {"protocole":{"mondes":6,"mondesBalayages":3,"tours":150,"tour
       o.eb.setAttribute("aria-valuenow", Math.round(E));
     }
     if (!r || !r.racine.isConnected) return;
-    r.jouer.textContent = mq.joue ? "❚❚ Mettre en pause" : "▶ Lancer la simulation";
+    r.jouer.textContent = mq.formation ? "❚❚ Arrêter là" : mq.joue ? "❚❚ Mettre en pause" : "▶ Lancer la simulation";
+    if (r.regard) r.regard.textContent = typo(mqEtat());
+    if (mq.formation && !force) return;                 // en accéléré, le reste du panneau attend la fin
     const a = mq.fenA.length ? mq.somA / mq.fenA.length : NaN, b = mq.fenB.length ? mq.somB / mq.fenB.length : NaN;
     r.a.textContent = fr(a); r.b.textContent = fr(b);
     r.e.textContent = Number.isFinite(a) && b > 0 ? (a <= b ? "−" : "+") + fr(Math.abs((100 * (a - b)) / b), 0) + " %" : "—";
@@ -6101,7 +6144,7 @@ const RESULTATS = {"protocole":{"mondes":6,"mondesBalayages":3,"tours":150,"tour
     svg.addEventListener("pointermove", mqSurvol);
     svg.addEventListener("pointerleave", () => { mq.survol = -1; mqChart(); });
     const refs = { svg, a: h("b"), b: h("b"), e: h("b"), depense: h("div", { class: "dep" }), lecture: h("p", { class: "muted" }), compteurs: h("div", { class: "scores" }), juste: h("div"),
-      jouer: h("button", { class: "btn primary", type: "button", onclick: () => mqJouer(!mq.joue) }),
+      jouer: h("button", { class: "btn primary", type: "button", onclick: () => (mq.formation ? mqFormerFin() : mqJouer(!mq.joue)) }),
       activite: h("div", { class: "tache-live" }), besoins: h("div"), etat: h("p", { class: "muted" }), eb: h("div", { class: "ebu" }) };
     refs.divagation = curseur("mq-divagation", 0, 0.15, 0.005, o.divagation, pct1, (v) => { o.divagation = v; });
     refs.exploration = curseur("mq-explo", 0, 0.07, 0.001, o.exploration, pct1, (v) => { o.exploration = v; });
@@ -6116,15 +6159,19 @@ const RESULTATS = {"protocole":{"mondes":6,"mondesBalayages":3,"tours":150,"tour
     refs.plafond = curseur("mq-plafond", 1.5, 10, 0.5, o.plafond, enTout, (v) => { o.plafond = v; apres(); });
     const ent = h("select", { id: "mq-entretien", onchange: (e) => { o.entretien = e.target.value; apres(); } }, MQ_ENTRETIENS.map((x) => h("option", { value: x[0] }, x[1])));
     ent.value = o.entretien; refs.ent = ent;
-    const renaitre = () => { mqInit(false); mq.refs = null; st.sel = null; buildScene(); camTo(CAMS.maquette, false); refresh(); };
+    // « qui » : c'est celui qui pense qui change. La maquette le montre alors comme le réglage « Le montrer » le demande.
+    const renaitre = (qui) => { mqInit(false); mq.refs = null; st.sel = null; buildScene(); camTo(CAMS.maquette, true); refresh(); if (qui === true && mq.montrer === "forme") mqFormer(MQ_FORMATION); };
     const choix = (id, liste, valeur, poser) => { const el = h("select", { id, onchange: (e) => { poser(e.target.value); renaitre(); } }, liste.map((x) => h("option", { value: x[0] }, x[1]))); el.value = valeur; return el; };
     const profils = mq.lieux && VOC ? VOC.carte(MQ_TAILLES[mq.taille]).profils : [];
-    const qui = h("select", { id: "mq-profil", onchange: (e) => { mq.profil = e.target.value; renaitre(); } }, [h("option", { value: "" }, "Un généraliste : on lui demande de tout")].concat(profils.map((p) => h("option", { value: p.id }, capitale(p.un) + " : " + p.specialite.map(nomDomaine).join(", ")))));
+    const qui = h("select", { id: "mq-profil", onchange: (e) => { mq.profil = e.target.value; renaitre(true); } }, [h("option", { value: "" }, "Un généraliste : on lui demande de tout")].concat(profils.map((p) => h("option", { value: p.id }, capitale(p.un) + " : " + p.specialite.map(nomDomaine).join(", ")))));
     qui.value = mq.profil;
-    const degre = h("select", { id: "mq-specialisation", onchange: (e) => { mq.specialisation = +e.target.value; renaitre(); } }, MQ_DEGRES.map((x) => h("option", { value: x[0] }, x[1])));
+    const degre = h("select", { id: "mq-specialisation", onchange: (e) => { mq.specialisation = +e.target.value; renaitre(true); } }, MQ_DEGRES.map((x) => h("option", { value: x[0] }, x[1])));
     degre.value = mq.specialisation; degre.disabled = !mq.qui;
     refs.qui = h("div", { class: "scores" });
-    const apprend = coche("mq-apprend", "Il apprend en pratiquant", "Cochée : à force de pratiquer sa spécialité, il acquiert des notions que les autres n’ont pas, une à une. Chacune tient à deux notions qu’il a déjà, et fait naître des besoins qu’il est seul à avoir. Décochée : ses notions sont celles de tout le monde, seuls ses besoins diffèrent. Changer tire un monde neuf.", mq.apprend, (v) => { mq.apprend = v; renaitre(); });
+    refs.regard = h("p", { class: "regard", text: typo(mqEtat()) });      // ce que l'on regarde en ce moment : qui, et après combien de tours
+    const montrer = h("select", { id: "mq-montrer", onchange: (e) => { mq.montrer = e.target.value; renaitre(true); } }, [["forme", "Après " + MQ_FORMATION + " tours : déjà formé"], ["debut", "À ses débuts : au tour 0"]].map((x) => h("option", { value: x[0] }, x[1])));
+    montrer.value = mq.montrer;
+    const apprend = coche("mq-apprend", "Il apprend en pratiquant", "Cochée : à force de pratiquer sa spécialité, il acquiert des notions que les autres n’ont pas, une à une. Chacune tient à deux notions qu’il a déjà, et fait naître des besoins qu’il est seul à avoir. Décochée : ses notions sont celles de tout le monde, seuls ses besoins diffèrent. Changer tire un monde neuf.", mq.apprend, (v) => { mq.apprend = v; renaitre(true); });
     apprend.querySelector("input").disabled = !mq.qui || !mq.qui.savoir;
     refs.nouveaux = h("div");
     const taille = h("select", { id: "mq-taille", onchange: (e) => { mq.taille = +e.target.value; renaitre(); } }, MQ_TAILLES.map((f, i) => h("option", { value: i }, milliers(f * 96) + " notions · " + f * 8 + " domaines · " + f + " familles")));
@@ -6154,9 +6201,11 @@ const RESULTATS = {"protocole":{"mondes":6,"mondesBalayages":3,"tours":150,"tour
       mq.qui ? h("p", { text: "Ici, c’est " + mq.qui.un + " qui pense : " + pcent(mq.specialisation) + " de ses besoins tiennent à sa spécialité (" + mq.qui.specialite.map(nomDomaine).join(", ") + "), marquée d’un losange plein sur la sphère, ou à ses alentours, marqués d’un losange vide." + (mq.monde.savoir ? " En pratiquant, il acquiert aussi son savoir : " + mq.monde.savoir.total + " notions que les autres n’ont pas. Elles apparaissent une à une au-dessus de sa spécialité et forment un domaine nouveau, « " + nomDomaine(mq.monde.savoir.domaine) + " », marqué d’une étoile. De chacune naissent des besoins qu’il est seul à avoir." : "") }) : null,
       h("div", { class: "row" }, refs.jouer),
       h("div", { class: "bloc note" }, h("h3", { text: "Qui pense ?" }),
-        reglage("mq-profil", "Profil", "Un généraliste a des besoins dans tous les domaines. Un spécialiste revient sans cesse à deux ou trois domaines, et à ceux que la carte leur relie. Changer tire un monde neuf.", qui),
+        reglage("mq-profil", "Profil", "Un généraliste a des besoins dans tous les domaines. Un spécialiste revient sans cesse à deux ou trois domaines, et à ceux que la carte leur relie. Changer tire un monde neuf, et tourne la sphère vers sa spécialité.", qui),
         reglage("mq-specialisation", "Spécialisation", "La part de ses besoins qui tiennent à sa spécialité. Les autres naissent n’importe où, comme chez un généraliste. Changer tire un monde neuf.", degre),
-        apprend, mqQuiTexte(), refs.qui,
+        apprend,
+        reglage("mq-montrer", "Le montrer", "Au tour 0, tout le monde a le même réseau : un boulanger et un physicien ne se distinguent qu’en pratiquant. « Après " + MQ_FORMATION + " tours » : quand vous choisissez qui pense, la maquette avance d’elle-même, en accéléré, puis s’arrête (dix à vingt secondes, selon l’appareil). « À ses débuts » : elle reste au tour 0, pour le regarder apprendre.", montrer),
+        refs.regard, mqQuiTexte(), refs.qui,
         h("p", { class: "muted", text: "Une question est une pensée nouvelle, qu’aucun besoin n’a présentée. On relève ce qu’elle coûterait au réseau tel qu’il est, sans qu’il apprenne : les mêmes " + MQ_QUESTIONS + " questions à chaque tour." + (mq.qui ? "" : " Choisissez un profil pour voir ce qu’une spécialité change.") })),
       h("div", { class: "bloc note" }, h("h3", { text: "Notions et domaines nouveaux" }), refs.nouveaux),
       comprendre(refs),
@@ -6406,7 +6455,8 @@ const RESULTATS = {"protocole":{"mondes":6,"mondesBalayages":3,"tours":150,"tour
         sv ? [h("b", { text: "Un domaine nouveau. " }), "Ces notions forment un domaine que la carte ne compte pas : « " + sv.nom + " », pour " + ex.un + ". Il apparaît avec la première notion apprise, au-dessus de la spécialité."] : null,
         [h("b", { text: "Ce qui ne change pas. " }), "La carte et ses " + milliers(m.nP) + " notions : c’est ce que tout le monde sait. Le réseau de départ, et le nombre de pensées par tour. Personne ne naît boulanger : au départ, un spécialiste a les mêmes notions et les mêmes routes qu’un autre. Ce qui le distingue se construit."],
         [h("b", { text: "Une question. " }), "Une pensée nouvelle, tirée comme le monde tire ses besoins, mais qu’aucun besoin n’a présentée. On relève ce qu’elle coûterait au réseau tel qu’il est, sans qu’il apprenne. Deux jeux : des questions de la spécialité, et des questions quelconques. On pose les mêmes au généraliste : elles ne réunissent donc que des notions de la carte."],
-        [h("b", { text: "Sur la sphère. " }), "Un losange plein marque les domaines de la spécialité, entourés d’un halo ; un losange vide, ses alentours ; une étoile, un domaine nouveau."],
+        [h("b", { text: "Sur la sphère. " }), "Un losange plein marque les domaines de la spécialité, entourés d’un halo ; un losange vide, ses alentours ; une étoile, un domaine nouveau. Quand vous changez de profil, la sphère se tourne vers sa spécialité."],
+        [h("b", { text: "Au tour 0. " }), "Tout le monde part du même réseau, celui que la carte donne : un spécialiste ne se distingue d’un autre qu’en pratiquant. C’est pourquoi, quand vous choisissez qui pense, la maquette avance d’elle-même de " + MQ_FORMATION + " tours, en accéléré, avant de s’arrêter : vous le voyez déjà formé. Le réglage « Le montrer » permet de le voir à ses débuts, et de le regarder apprendre."],
       ].filter(Boolean)),
       REF && REF.profils ? figProfils() : null,
       h("p", { class: "muted", text: "À garder en tête. La maquette ne retire aucune notion à personne : un boulanger y connaît « atome » comme un physicien, mais ses routes vers elle sont devenues des sentiers. Un généraliste n’apprend aucun savoir : c’est une simplification. Et les notions de chaque savoir, leurs appuis, le rythme auquel on les apprend et le nombre de besoins qu’elles font naître sont des choix de ma part, comme la carte et la liste des profils." }),

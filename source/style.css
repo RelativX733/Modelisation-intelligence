@@ -275,7 +275,7 @@ ul, ol { padding: 0; list-style: none; }
 /* la maquette : le nom d'une famille de domaines, d'un domaine, d'une notion qu'on regarde */
 .lab.fam { font-family: var(--display); font-size: 11.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
 .lab.dom { font-size: 12px; font-weight: 600; color: var(--ink-2); }
-.lab.dom.spe { font-weight: 700; color: var(--ink); }
+.lab.dom.spe { font-size: 13.5px; font-weight: 700; color: var(--ink); padding: 1px 6px; border: 1px solid var(--line-2); border-radius: 5px; background: var(--surface); }
 .lab.dom.alen { color: var(--ink); }
 .lab.dom.neuf { font-style: italic; font-weight: 700; color: var(--ink); }
 .lab.not { font-size: 12.5px; font-weight: 600; color: var(--ink); }
@@ -558,6 +558,7 @@ details .in b { color: var(--ink); font-weight: 600; }
   color: var(--ink);
 }
 .muted { color: var(--ink-3); font-size: 14px; }
+.fiche p.regard { margin: 10px 0; padding: 8px 10px; border-left: 3px solid var(--b); background: var(--surface-2); border-radius: 0 6px 6px 0; font-size: 14px; font-weight: 600; color: var(--ink); }
 .back { align-self: flex-start; border: 0; background: transparent; color: var(--ink-3); padding: 0; font-size: 14px; text-decoration: underline; text-underline-offset: 2px; }
 .back:hover { color: var(--ink); }
 
